@@ -30,7 +30,7 @@ img { display: block; max-width: 100%; height: auto; }
 .header-layout { min-height: 77px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-size: .79rem; font-weight: 750; letter-spacing: .12em; text-decoration: none; }
 .navigation { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
-.navigation a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: .9rem; text-decoration: none; }
+.navigation a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding-inline: 4px; font-size: .9rem; text-decoration: none; }
 .navigation .nav-contact { color: var(--accent); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 68px); padding: clamp(34px, 4.7vw, 75px) 0; }
@@ -74,7 +74,7 @@ img { display: block; max-width: 100%; height: auto; }
 .project-row { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.45fr) minmax(0, .75fr); align-items: center; gap: clamp(14px, 3vw, 42px); padding: 19px 0; border-top: 1px solid var(--line); }
 .project-row:last-child { padding-bottom: 0; }
 .project-name { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 24px); }
-.project-name img { flex: 0 0 auto; width: clamp(52px, 5.6vw, 72px); border: 1px solid var(--line); }
+.project-name img { flex: 0 0 auto; width: clamp(52px, 5.6vw, 72px); height: clamp(52px, 5.6vw, 72px); aspect-ratio: 1; border: 1px solid var(--line); }
 .project-name h3 { font-size: clamp(1.45rem, 3.25vw, 2.9rem); line-height: 1.12; letter-spacing: -.065em; font-weight: 620; }
 .project-row > p { color: var(--muted); }
 .project-catalog { margin-top: 21px; }
