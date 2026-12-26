@@ -32,7 +32,7 @@
   <p>El desarrollador no recoge ningún dato. APK Explorer no usa analítica, no muestra anuncios y no incluye rastreadores de terceros.</p>
 
   <h2>Dónde se guardan y cuánto tiempo</h2>
-  <p>En el almacenamiento privado de la app, dentro de tu móvil, hasta que tú las borras o desinstalas la app. No entran en la copia de seguridad de Android ni pasan a un móvil nuevo al transferir los datos. Durante el trabajo se usa además una carpeta temporal del sistema, <code>/data/local/tmp/apk-explorer/</code>.</p>
+  <p>En el almacenamiento privado de la app, dentro de tu móvil, hasta que tú las borras o desinstalas la app. No entran en la copia de seguridad de Android ni pasan a un móvil nuevo al transferir los datos. Durante el trabajo se usa además una carpeta temporal del sistema, <code>/data/local/tmp/apk-explorer/</code>, donde queda una copia de la última sesión de cada app para poder recuperarla hasta que la borras.</p>
 
   <h2>Cuándo salen datos de la app</h2>
   <p>Solo cuando tú exportas: eliges las capturas, si se incluyen los datos técnicos y dónde se guarda el ZIP. A partir de ahí, ese archivo queda bajo tu control.</p>
@@ -47,6 +47,7 @@
 
   <h2>Cómo borrar tus datos</h2>
   <ul>
+    <li>En Sesiones puedes borrar una sola: se elimina también su copia de la carpeta temporal o, si Shizuku no está en marcha, la próxima vez que se conecte.</li>
     <li>«Borrar todo», en el menú, elimina todas las sesiones y sus capturas. Con Shizuku en marcha, vacía también la carpeta temporal.</li>
     <li>Al desinstalar la app, Android elimina todos sus datos privados. La carpeta temporal del sistema no se borra al desinstalar: usa antes «Borrar todo».</li>
     <li>Los ZIP que hayas exportado siguen donde los guardaste: bórralos tú.</li>
@@ -75,7 +76,7 @@
   <p>The developer collects no data. APK Explorer uses no analytics, shows no ads and includes no third-party trackers.</p>
 
   <h2>Where it is stored, and for how long</h2>
-  <p>In the app's private storage on your phone, until you delete it or uninstall the app. It is excluded from Android backups and from transfers to a new phone. While working, the app also uses a temporary system folder, <code>/data/local/tmp/apk-explorer/</code>.</p>
+  <p>In the app's private storage on your phone, until you delete it or uninstall the app. It is excluded from Android backups and from transfers to a new phone. While working, the app also uses a temporary system folder, <code>/data/local/tmp/apk-explorer/</code>, which keeps a copy of the last session of each app so it can be recovered until you delete it.</p>
 
   <h2>When data leaves the app</h2>
   <p>Only when you export: you choose the captures, whether technical data is included and where the ZIP is saved. From that point, that file is under your control.</p>
@@ -90,6 +91,7 @@
 
   <h2>How to delete your data</h2>
   <ul>
+    <li>In Sessions you can delete a single one: its copy in the temporary folder is removed too or, if Shizuku is not running, the next time it connects.</li>
     <li>“Delete everything”, in the menu, removes every session and its captures. With Shizuku running, it also empties the temporary folder.</li>
     <li>When you uninstall the app, Android removes all its private data. The temporary system folder is not removed on uninstall: use “Delete everything” first.</li>
     <li>ZIPs you exported stay where you saved them: delete them yourself.</li>
