@@ -1,631 +1,259 @@
 <!doctype html>
-<html lang="es" data-motion="on" data-nav="paper">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vidal Domínguez, enfermero que hace software | egodivergente</title>
+<meta name="description" content="Enfermero en Madrid. Diseño y programo apps con IA: Tino, NoteShot, APK Explorer, Brújula y Nexus. También hago cine de animación.">
 <link rel="canonical" href="https://egodivergente.com/">
+<link rel="alternate" hreflang="es" href="https://egodivergente.com/">
+<link rel="alternate" hreflang="en" href="https://egodivergente.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://egodivergente.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="egodivergente">
 <meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="Egodivergente Studio">
 <meta property="og:url" content="https://egodivergente.com/">
-<meta property="og:title" content="Egodivergente Studio · Software, diseño y vídeo por encargo">
-<meta property="og:description" content="Aplicaciones, automatizaciones, webs y vídeos a medida para particulares y empresas. Trabajamos en remoto desde Madrid.">
-<meta property="og:image" content="https://egodivergente.com/assets/studio-social.jpg">
+<meta property="og:title" content="Vidal Domínguez, enfermero que hace software | egodivergente">
+<meta property="og:description" content="Enfermero en Madrid. Diseño y programo apps con IA: Tino, NoteShot, APK Explorer, Brújula y Nexus. También hago cine de animación.">
+<meta property="og:image" content="https://egodivergente.com/assets/web/og/inicio-es.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Egodivergente Studio. Software, diseño y vídeo por encargo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eeece4">
-<title>Egodivergente Studio · Software, diseño y vídeo por encargo</title>
-<meta name="description" content="Estudio independiente de software, diseño y audiovisual. Aplicaciones y automatizaciones, webs nuevas o rediseñadas, demos y PDF, vídeos a medida y piezas para redes, para particulares y empresas.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='9' fill='%23d6ef70'/%3E%3Cpath d='M9 29c5 0 6-13 12-13 5 0 5 16 11 16 4 0 6-6 7-11' fill='none' stroke='%23181b13' stroke-width='3.3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/css/estilos.css">
-<script src="/assets/js/portada.js" defer></script>
+<meta name="theme-color" content="#fffefc">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/web/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/web/img/retrato-900.webp" imagesrcset="/assets/web/img/retrato-560.webp 560w, /assets/web/img/retrato-900.webp 900w" imagesizes="(min-width: 60rem) 56vw, 110vw">
+<link rel="stylesheet" href="/assets/web/web.css?v=e7094913">
+<script src="/assets/web/web.js?v=2b8764a2" type="module"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://egodivergente.com/#vidal","name":"Vidal Domínguez","url":"https://egodivergente.com/","image":"https://egodivergente.com/assets/web/img/retrato-900.webp","jobTitle":["Enfermero","Desarrollador de software"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad de Alcalá"}],"knowsLanguage":["es","en","no"],"sameAs":["https://www.linkedin.com/in/vidal-dominguez-rodriguez/","https://github.com/egodivergente","https://www.instagram.com/vidal_dr/"]},{"@type":"WebSite","@id":"https://egodivergente.com/#web","url":"https://egodivergente.com/","name":"egodivergente","inLanguage":["es","en"],"publisher":{"@id":"https://egodivergente.com/#vidal"}}]}</script>
 </head>
-<body>
-<a class="skip" href="#contenido">Ir al contenido</a>
-
-<header class="nav" id="nav">
-  <a class="brand" href="#inicio" aria-label="Egodivergente Studio, inicio">
-    <svg class="brand-mark" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="9"/><path d="M9 29c5 0 6-13 12-13 5 0 5 16 11 16 4 0 6-6 7-11"/></svg>
-    <span class="brand-name">Egodivergente <i>Studio</i></span>
-  </a>
-  <nav class="nav-links" aria-label="Secciones">
-    <a href="#encargos">Encargos</a>
-    <a href="#nexus">Nexus</a>
-    <a href="#proceso">Proceso</a>
-    <a href="/portfolio/">Portfolio</a>
-  </nav>
-  <div class="nav-actions">
-    <button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" aria-label="Pausar el movimiento">
-      <span class="mt-ico" aria-hidden="true"><i></i><i></i></span><span class="mt-txt">Movimiento</span>
-    </button>
-    <a class="btn btn-ink nav-cta" href="#proyecto"><span class="cta-l">Contar un proyecto</span><span class="cta-s">Tu proyecto</span> <span class="arr" aria-hidden="true">→</span></a>
-  </div>
+<body class="p-inicio">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cab">
+<a class="cab__logo" href="/" aria-label="egodivergente, inicio"><img src="/assets/web/img/logo.svg" width="1257" height="280" alt="egodivergente"></a>
+<nav class="cab__nav" aria-label="Principal"><a href="/#proyectos">Proyectos</a><a href="/cine/">Cine</a><a href="/sobre-mi/">Sobre mí</a><a href="/parte/">Parte</a><a href="/#contacto">Contacto</a></nav>
+<a class="idioma" href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+<button class="cab__menu" type="button" popovertarget="menu">Menú</button>
 </header>
-
+<div class="menu" id="menu" popover>
+<button class="menu__cerrar" type="button" popovertarget="menu" popovertargetaction="hide">Cerrar</button>
+<nav aria-label="Menú"><a href="/#proyectos">Proyectos</a><a href="/cine/">Cine</a><a href="/sobre-mi/">Sobre mí</a><a href="/parte/">Parte</a><a href="/#contacto">Contacto</a></nav>
+</div>
 <main id="contenido">
-
-<!-- ───────────── Portada ───────────── -->
-<section class="hero paper" id="inicio" data-nav="paper" aria-labelledby="h-inicio">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker"><i aria-hidden="true"></i>Estudio independiente · Para particulares y empresas</p>
-      <h1 class="h-xl" id="h-inicio">
-        <span class="ln"><span>Software,</span></span>
-        <span class="ln"><span>diseño y vídeo</span></span>
-        <span class="ln"><span><em class="mark">por encargo.</em></span></span>
-      </h1>
-      <p class="lede">Aplicaciones y automatizaciones. Webs nuevas o rediseñadas, demos y PDF. Vídeos a medida y piezas para redes.</p>
-      <div class="hero-cta">
-        <a class="btn btn-ink" href="#proyecto">Contar un proyecto <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link hero-more" href="#encargos">Ver encargos <span aria-hidden="true">↓</span></a>
-        <a class="link hero-portfolio" href="/portfolio/">Ver portfolio <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-
-    <ul class="tiles" aria-label="Lo que se puede encargar">
-      <li class="tile tile-soft"><a href="#e-software">
-        <span class="tile-n">01</span>
-        <svg class="art" viewBox="0 0 200 130" aria-hidden="true">
-          <path class="s flow" d="M10 36h32c9 0 9 30 18 30h12"/>
-          <path class="s flow f2" d="M128 66h12c9 0 9 30 18 30h32"/>
-          <circle class="node" cx="10" cy="36" r="5.5"/>
-          <circle class="node n2" cx="190" cy="96" r="5.5"/>
-          <rect class="body" x="72" y="5" width="56" height="120" rx="11"/>
-          <rect class="f b1" x="81" y="17" width="20" height="4.5" rx="2.2"/>
-          <rect class="lm b2" x="81" y="29" width="38" height="27" rx="5"/>
-          <rect class="f b3" x="81" y="64" width="38" height="4.5" rx="2.2"/>
-          <rect class="f b4" x="81" y="74" width="27" height="4.5" rx="2.2"/>
-          <rect class="f b5" x="81" y="84" width="33" height="4.5" rx="2.2"/>
-          <rect class="ik b6" x="81" y="100" width="38" height="14" rx="7"/>
-        </svg>
-        <span class="tile-t">Software</span>
-        <span class="tile-s">Apps y automatizaciones</span>
-      </a></li>
-      <li class="tile tile-web"><a href="#e-diseno">
-        <span class="tile-n">02</span>
-        <svg class="art" viewBox="0 0 200 130" aria-hidden="true">
-          <rect class="s" x="22" y="6" width="156" height="118" rx="9"/>
-          <path class="s" d="M22 24h156"/>
-          <circle class="ik" cx="32" cy="15" r="2.4"/><circle class="ik" cx="40" cy="15" r="2.4"/><circle class="ik" cx="48" cy="15" r="2.4"/>
-          <rect class="ik w1" x="34" y="38" width="66" height="11" rx="2"/>
-          <rect class="ik w2" x="34" y="57" width="54" height="4.5" rx="2.2"/>
-          <rect class="ik w3" x="34" y="66" width="42" height="4.5" rx="2.2"/>
-          <rect class="ik w4" x="34" y="84" width="36" height="13" rx="6.5"/>
-          <rect class="pp w5" x="114" y="36" width="52" height="74" rx="6"/>
-        </svg>
-        <span class="tile-t">Webs, demos y PDF</span>
-        <span class="tile-s">Diseño y rediseño</span>
-      </a></li>
-      <li class="tile tile-video"><a href="#e-video">
-        <span class="tile-n">03</span>
-        <svg class="art" viewBox="0 0 200 130" aria-hidden="true">
-          <rect class="s" x="34" y="3" width="132" height="74" rx="7"/>
-          <g class="sc sc1"><circle class="lm" cx="72" cy="32" r="11"/><path class="s" d="M46 58h108"/></g>
-          <g class="sc sc2"><circle class="s" cx="118" cy="40" r="21"/><circle class="pp" cx="84" cy="50" r="9"/></g>
-          <g class="sc sc3"><path class="pp" d="M46 68l36-38 24 25 16-14 32 27z"/></g>
-          <rect class="pp c1" x="34" y="92" width="42" height="12" rx="3"/>
-          <rect class="pp c2" x="79" y="92" width="39" height="12" rx="3"/>
-          <rect class="pp c3" x="121" y="92" width="45" height="12" rx="3"/>
-          <rect class="pp c4" x="34" y="109" width="132" height="7" rx="3"/>
-          <g class="head"><path class="lmf" d="M30 84h8v5l-4 4-4-4z"/><path class="lms" d="M34 90v32"/></g>
-        </svg>
-        <span class="tile-t">Vídeo a medida</span>
-        <span class="tile-s">De tus imágenes o desde cero</span>
-      </a></li>
-      <li class="tile tile-redes"><a href="#e-redes">
-        <span class="tile-n">04</span>
-        <svg class="art" viewBox="0 0 200 130" aria-hidden="true">
-          <path class="s guide" d="M30 14v-8h8M162 6h8v8M170 100v8h-8M38 108h-8v-8"/>
-          <rect class="s frame" x="68" y="25" width="64" height="64"/>
-          <circle class="lm" cx="100" cy="57" r="11"/>
-          <text class="fl fl1" x="100" y="126" text-anchor="middle">9:16</text>
-          <text class="fl fl2" x="100" y="126" text-anchor="middle">1:1</text>
-          <text class="fl fl3" x="100" y="126" text-anchor="middle">16:9</text>
-        </svg>
-        <span class="tile-t">Piezas para redes</span>
-        <span class="tile-s">Vertical, cuadrado y horizontal</span>
-      </a></li>
-    </ul>
-  </div>
+<section class="portada">
+<canvas class="portada__pintura" aria-hidden="true"></canvas>
+<canvas class="portada__dedo" aria-hidden="true"></canvas>
+<div class="portada__texto">
+<h1>Soy enfermero. <span>Cuando algo me estorba, hago una&nbsp;app.</span></h1>
+<p>Me llamo Vidal Domínguez y vivo en Madrid. Diseño y programo herramientas con IA, empezando por las que echo en falta en el trabajo.</p>
+<p class="portada__ir"><a class="boton boton--tinta" href="#proyectos">Ver lo que hago<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a><a class="enlace" href="#contacto">Contacto</a></p>
+</div>
+<figure class="portada__foto">
+<ol class="notas">
+<li class="nota nota--1"><b>1</b> Diez años de enfermero, en España y en Noruega</li>
+<li class="nota nota--2"><b>2</b> Aquí dentro hay seis apps a la vez</li>
+<li class="nota nota--3"><b>3</b> Dos premios por un corto hecho con IA</li>
+</ol>
+<div class="portada__cara">
+<img src="/assets/web/img/retrato-900.webp" srcset="/assets/web/img/retrato-560.webp 560w, /assets/web/img/retrato-900.webp 900w" sizes="(min-width: 60rem) 56vw, 110vw" width="900" height="845" alt="Retrato de Vidal Domínguez en blanco y negro" fetchpriority="high">
+<span class="marca" style="left:59%;top:41%" aria-hidden="true">1</span><span class="marca" style="left:51%;top:20%" aria-hidden="true">2</span><span class="marca" style="left:28.5%;top:83.5%" aria-hidden="true">3</span>
+</div>
+</figure>
+<i class="borde borde--1" aria-hidden="true"></i>
 </section>
-
-<!-- ───────────── Encargos ───────────── -->
-<section class="encargos paper" id="encargos" data-nav="paper" aria-labelledby="h-encargos">
-  <div class="wrap">
-    <header class="sec-head" data-reveal>
-      <p class="slug">01 — Qué se encarga</p>
-      <h2 class="h-lg" id="h-encargos">¿Qué tienes <em>en mente?</em></h2>
-    </header>
-
-    <div class="enc-grid">
-      <aside class="enc-rail" data-reveal>
-        <div class="switch" id="audSwitch" role="group" aria-label="Para quién es el encargo" data-aud="p">
-          <button type="button" data-aud="p" aria-pressed="true">Particulares</button>
-          <button type="button" data-aud="e" aria-pressed="false">Empresas</button>
-        </div>
-        <nav class="enc-index" aria-label="Tipos de encargo">
-          <a href="#e-software" class="is-on"><span>01</span>Software</a>
-          <a href="#e-diseno"><span>02</span>Diseño y rediseño</a>
-          <a href="#e-video"><span>03</span>Vídeo a medida</a>
-          <a href="#e-redes"><span>04</span>Piezas para redes</a>
-        </nav>
-        <p class="combo"><b>Se pueden combinar.</b> <span data-copy="combo">¿Una boda de película? Una invitación digital con el tráiler de vuestra historia y un botón para confirmar la asistencia.</span></p>
-      </aside>
-
-      <div class="enc-list">
-
-        <article class="enc" id="e-software">
-          <header class="enc-head" data-reveal>
-            <span class="enc-n">01</span>
-            <h3 class="h-md">Software <small>Aplicaciones y automatizaciones</small></h3>
-          </header>
-          <figure class="enc-fig fig-soft" data-reveal>
-            <div class="soft-stage">
-              <div class="win">
-                <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Nexus Desktop</span></div>
-                <img src="/assets/img/nexus-desktop.webp" alt="Nexus Desktop en Windows: catálogo de familias de modelos de ArtBox." width="1500" height="844" loading="lazy" decoding="async">
-              </div>
-              <div class="ph"><img src="/assets/img/m-cut-clip.webp" alt="Nexus en Android: el editor Nexus Cut con un clip seleccionado en la línea de tiempo." width="560" height="1272" loading="lazy" decoding="async"></div>
-            </div>
-            <figcaption>
-              <span><b>Nexus</b>, en Android y en Windows. Proyecto propio, privado y en desarrollo. <a class="link-s" href="#nexus">Verlo por dentro <span aria-hidden="true">↓</span></a></span>
-              <span class="relevo"><img src="/assets/img/relevo.png" alt="" width="40" height="40" loading="lazy"><span><b>Relevo</b>, para organizar turnos y coordinar intercambios. Proyecto propio, en desarrollo.</span></span>
-            </figcaption>
-          </figure>
-          <div class="enc-body" data-reveal>
-            <p class="enc-desc" data-copy="software.d">De la primera idea a una aplicación que puedas probar en tu móvil o en tu ordenador.</p>
-            <ul class="enc-ex" data-copy="software.x">
-              <li>Una app para organizar tus turnos o tus aficiones</li>
-              <li>Un prototipo para probar tu idea</li>
-              <li>Una automatización que te quite una tarea repetida</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="enc" id="e-diseno">
-          <header class="enc-head" data-reveal>
-            <span class="enc-n">02</span>
-            <h3 class="h-md">Diseño y rediseño <small>Webs, demos y PDF</small></h3>
-          </header>
-          <figure class="enc-fig fig-ba" data-reveal>
-            <div class="ba-tabs" role="group" aria-label="Formato del ejemplo">
-              <button type="button" data-mode="web" aria-pressed="true">Web</button>
-              <button type="button" data-mode="demo" aria-pressed="false">Demo</button>
-              <button type="button" data-mode="pdf" aria-pressed="false">PDF</button>
-              <span class="ba-tag">Lumbre · Ejemplo ficticio</span>
-            </div>
-            <div class="ba" id="ba" data-mode="web" style="--x:42">
-              <div class="ba-pair" data-pair="web" aria-hidden="true">
-                <div class="ba-old o-web">
-                  <div class="o-nav">Inicio | Quiénes somos | Actividades | Galería | Contacto</div>
-                  <b>Bienvenidos a nuestro espacio</b>
-                  <p>Ofrecemos distintas opciones para descubrir la cerámica. Entre las actividades disponibles se incluye un taller de dos horas en Madrid para crear tu primer cuenco. El precio es de 45 € y se puede consultar el calendario para reservar.</p>
-                  <span class="o-btn">Más información</span>
-                </div>
-                <div class="ba-new n-web">
-                  <div class="n-nav"><b>Lumbre</b><span>Talleres</span><span>Fechas</span><span class="n-pill">Reservar</span></div>
-                  <strong>Crea tu primer<br>cuenco.</strong>
-                  <span class="n-meta">Taller de cerámica <span class="n-sep">· </span><span class="n-nb">2 h · 45 €</span></span>
-                  <span class="n-cta">Ver fechas y reservar →</span>
-                  <i class="bowl"></i>
-                </div>
-              </div>
-              <div class="ba-pair" data-pair="demo" aria-hidden="true">
-                <div class="ba-old o-demo">
-                  <ul><li>Inicio</li><li>Plataforma</li><li>Actividades</li><li>Talleres</li><li>Ayuda</li></ul>
-                  <div>
-                    <b>Cómo acceder al sistema de reservas</b>
-                    <p>Primero veremos el menú principal y los diferentes apartados de nuestra plataforma. En la sección de actividades se accede a los talleres. Elige el de cerámica, selecciona una fecha para tu primer cuenco y confirma la plaza por 45 €.</p>
-                  </div>
-                </div>
-                <div class="ba-new n-demo">
-                  <div class="n-side"><small>Lumbre · Demo de reserva</small><strong>Tres toques<br>y tienes plaza.</strong></div>
-                  <div class="n-phone">
-                    <small>Tu primer cuenco</small>
-                    <strong>Elige un día.</strong>
-                    <span class="n-chip on">Sáb 18 · 11 h</span>
-                    <span class="n-chip">Dom 19 · 11 h</span>
-                    <span class="n-chip">Sáb 25 · 17 h</span>
-                    <span class="n-price">Una plaza · 45 €</span>
-                    <span class="n-cta">Reservar plaza →</span>
-                  </div>
-                </div>
-              </div>
-              <div class="ba-pair" data-pair="pdf" aria-hidden="true">
-                <div class="ba-old o-pdf">
-                  <b>INFORMACIÓN DE LOS CURSOS DE INICIACIÓN</b>
-                  <p>El curso en el que cada persona crea su primer cuenco dura dos horas y cuesta 45 € por participante. No hace falta experiencia previa. Se incluyen los materiales y la cocción de la pieza. El taller tiene lugar en Madrid. Para cualquier consulta adicional puede dirigirse al personal del centro en el horario habitual de atención.</p>
-                </div>
-                <div class="ba-new n-pdf">
-                  <div class="n-page">
-                    <small>Lumbre · Ficha 01</small>
-                    <strong>Tu primer<br>cuenco.</strong>
-                    <div class="n-cols"><span><b>Para quién</b>Sin experiencia previa</span><span><b>Incluye</b>Materiales y cocción</span></div>
-                    <div class="n-band"><span>2 h</span><span>45 € por persona</span></div>
-                  </div>
-                </div>
-              </div>
-              <span class="ba-lab ba-lab-old" aria-hidden="true">Antes</span>
-              <span class="ba-lab ba-lab-new" aria-hidden="true">Después</span>
-              <span class="ba-handle" aria-hidden="true"><i>‹ ›</i></span>
-              <input class="ba-range" id="baRange" type="range" min="4" max="96" value="42" aria-label="Comparar el antes y el después del ejemplo">
-            </div>
-            <figcaption class="ba-cap">
-              <span><b>Antes.</b> <span id="baOld">La actividad y el precio quedan enterrados en el párrafo de bienvenida.</span></span>
-              <span><b>Después.</b> <span id="baNew">La propuesta, el coste y el siguiente paso se leen juntos.</span></span>
-            </figcaption>
-          </figure>
-          <div class="enc-body" data-reveal>
-            <p class="enc-desc" data-copy="diseno.d">Una web, una demo o un documento que enseñe de un vistazo lo que sabes hacer.</p>
-            <ul class="enc-ex" data-copy="diseno.x">
-              <li>Tu web personal o tu portfolio</li>
-              <li>Una demo de tu idea o de tu aplicación</li>
-              <li>Tu CV, tu presentación o tu dossier en PDF</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="enc" id="e-video">
-          <header class="enc-head" data-reveal>
-            <span class="enc-n">03</span>
-            <h3 class="h-md">Vídeo a medida <small>Producción y edición</small></h3>
-          </header>
-          <figure class="enc-fig fig-video" data-reveal>
-            <div class="reel" id="reel">
-              <img class="reel-f is-on" src="/assets/img/luces-altas-0.webp" alt="Un hombre asomado a un balcón sobre una calle estrecha con las farolas encendidas." width="1280" height="720" loading="lazy" decoding="async">
-              <img class="reel-f" src="/assets/img/luces-altas-1.webp" alt="Una mujer se seca la cara frente a un espejo." width="1280" height="720" loading="lazy" decoding="async">
-              <img class="reel-f" src="/assets/img/luces-altas-2.webp" alt="Dos personas se dan la mano en un vagón de tren." width="1280" height="720" loading="lazy" decoding="async">
-              <img class="reel-f" src="/assets/img/luces-altas-3.webp" alt="Un hombre con camisa azul en una avenida al atardecer." width="1280" height="720" loading="lazy" decoding="async">
-              <img class="reel-f" src="/assets/img/luces-altas-4.webp" alt="Una persona de uniforme ata un lazo arcoíris a una maleta en una calle llena de gente." width="1280" height="719" loading="lazy" decoding="async">
-              <div class="reel-ui" aria-hidden="true">
-                <span class="reel-name">«Luces Altas» · 16:9 · 3 min 55 s</span>
-                <span class="reel-bars"><i class="is-on"></i><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-            <figcaption class="video-cap">
-              <span><b>«Luces Altas»</b>, videoclip propio. Fotogramas de su montaje en Nexus Cut.</span>
-              <span class="award"><img src="/assets/img/madrid-1936.webp" alt="Fotograma de Madrid, 1936: una niña con un oso de peluche en un portal y dos soldados al fondo." width="640" height="358" loading="lazy" decoding="async"><span><b>Madrid, 1936</b>, cortometraje propio de animación creado con IA. Premio a la mejor animación y segundo premio general en Sin Cámara 2026.</span></span>
-            </figcaption>
-          </figure>
-          <div class="enc-body" data-reveal>
-            <p class="enc-desc" data-copy="video.d">Una historia a partir de tus fotos y vídeos, o una pieza original desde cero.</p>
-            <ul class="enc-ex" data-copy="video.x">
-              <li>Un tráiler de cumpleaños o de despedida</li>
-              <li>Una historia de pareja o un homenaje familiar</li>
-              <li>Un videoclip o una pieza de ficción</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="enc" id="e-redes">
-          <header class="enc-head" data-reveal>
-            <span class="enc-n">04</span>
-            <h3 class="h-md">Piezas para redes <small>Campañas y formatos</small></h3>
-          </header>
-          <figure class="enc-fig fig-redes" data-reveal>
-            <div class="formats">
-              <div class="fmt fmt-v"><img src="/assets/img/luces-altas-0.webp" alt="El mismo fotograma, reencuadrado en vertical." width="1280" height="720" loading="lazy" decoding="async"><span>9:16 <b>Vertical</b></span></div>
-              <div class="fmt fmt-s"><img src="/assets/img/luces-altas-0.webp" alt="El mismo fotograma, reencuadrado en cuadrado." width="1280" height="720" loading="lazy" decoding="async"><span>1:1 <b>Cuadrado</b></span></div>
-              <div class="fmt fmt-h"><img src="/assets/img/luces-altas-0.webp" alt="El mismo fotograma, en horizontal." width="1280" height="720" loading="lazy" decoding="async"><span>16:9 <b>Horizontal</b></span></div>
-            </div>
-            <figcaption>Una misma pieza, reencuadrada para cada formato. Fotograma de «Luces Altas».</figcaption>
-          </figure>
-          <div class="enc-body" data-reveal>
-            <p class="enc-desc" data-copy="redes.d">Lo que quieres compartir, pensado para verse bien en el móvil.</p>
-            <ul class="enc-ex" data-copy="redes.x">
-              <li>Una invitación animada</li>
-              <li>El resumen de un viaje o de un año, en vertical</li>
-              <li>Carteles y portadas para tu proyecto personal</li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </div>
+<section class="hilo" aria-label="Lo que une mis proyectos">
+<p>En una planta de hospital se aprende a <a href="#tino" data-foto="/assets/web/img/tino-tres.webp">cubrir a un compañero</a>, <a href="#noteshot" data-foto="/assets/web/img/noteshot-nota.webp">dejarlo todo anotado</a>, <a href="#apk-explorer" data-foto="/assets/web/img/apk-galeria.webp">hacer la ronda</a>, <a href="#brujula" data-foto="/assets/web/img/brujula-tour-6.webp">avisar a tiempo</a>, <a href="#nexus" data-foto="/assets/img/m-lanzadera.webp">seguir un caso hasta el final</a> y <a href="#ego">pasar el relevo</a>. Mis proyectos hacen eso mismo, con software.</p>
 </section>
-
-<!-- ───────────── Nexus ───────────── -->
-<section class="nexus" id="nexus" data-nav="dark" aria-labelledby="h-nexus">
-  <div class="nx-glow" aria-hidden="true"></div>
-  <header class="nx-head wrap">
-    <div class="nx-top" data-reveal>
-      <p class="slug">02 — Proyecto propio</p>
-      <p class="nx-badge"><i aria-hidden="true"></i>Privado · En desarrollo</p>
-    </div>
-    <div class="nx-brand" data-reveal>
-      <img src="/assets/img/nexus-lobo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
-      <span class="nx-word" aria-label="Nexus">NE<b>X</b>US</span>
-    </div>
-    <h2 class="h-lg" id="h-nexus" data-reveal>De la idea al montaje, <br>sin salir del <em>móvil.</em></h2>
-    <p class="nx-lede" data-reveal>Nexus es un agente de IA y un estudio creativo para Android. Conversación, imagen, vídeo, audio, guion y edición trabajan sobre el mismo proyecto.</p>
-  </header>
-
-  <div class="guion" id="guion">
-    <div class="g-bar wrap" data-reveal>
-      <p class="g-title">Guion <span>3 escenas · 9 planos</span></p>
-      <div class="g-scenes" role="group" aria-label="Escenas">
-        <button type="button" data-go="0" aria-current="true">1. La idea</button>
-        <button type="button" data-go="3">2. El plano</button>
-        <button type="button" data-go="6">3. El montaje</button>
-      </div>
-      <div class="g-nav">
-        <span class="g-count" aria-hidden="true"><b id="gNow">01</b> / 09</span>
-        <button type="button" id="gPrev" aria-label="Plano anterior">←</button>
-        <button type="button" id="gNext" aria-label="Plano siguiente">→</button>
-      </div>
-    </div>
-
-    <div class="g-stage" id="gStage" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Nexus en nueve planos. Usa las flechas para moverte.">
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="1 de 9: Nexus">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 1 · Plano 1 <span>Nexus</span></p>
-          <h3>Un proyecto.<br>Seis <em>espacios.</em></h3>
-          <p>El agente y las herramientas visuales trabajan sobre los mismos proyectos. Guion, Biblioteca y Cut comparten su contexto: el material pasa de la planificación al montaje sin rehacer su organización.</p>
-          <p class="pl-note">ArtBox · Guion · Agente · Cut · Flow · Biblioteca</p>
-        </div>
-        <div class="pl-vis v-trio">
-          <div class="ph ph-a"><img src="/assets/img/m-cut.webp" alt="Nexus Cut: línea de tiempo multipista bajo un fotograma del videoclip." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="ph ph-b"><img src="/assets/img/m-artbox.webp" alt="ArtBox: catálogo de familias de modelos de vídeo." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="ph ph-c"><img src="/assets/img/m-agente.webp" alt="Inicio del Agente: el logo de Nexus y la pregunta «¿Qué quieres crear hoy?»." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <img class="zm zm-barra" src="/assets/img/z-barra.webp" alt="La barra de navegación, ampliada: ArtBox, Guion, Agente, Cut, Flow y Biblioteca." width="1100" height="147" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="2 de 9: Agente">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 1 · Plano 2 <span>Agente</span></p>
-          <h3>Un agente que conoce tu <em>proyecto.</em></h3>
-          <p>Conversa con adjuntos, consulta tus proyectos, busca materiales y ejecuta herramientas, con seguimiento de cada tarea.</p>
-          <p class="pl-note">Tú eliges el cerebro: el modelo se cambia desde la propia barra del Agente.</p>
-        </div>
-        <div class="pl-vis v-zoom v-agente">
-          <div class="ph ph-a"><img src="/assets/img/m-agente.webp" alt="Inicio del Agente, con tres propuestas para empezar." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <img class="zm zm-tall" src="/assets/img/z-cerebro.webp" alt="El selector de cerebro, ampliado: una lista de modelos para elegir." width="520" height="767" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="3 de 9: Guion">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 1 · Plano 3 <span>Guion</span></p>
-          <h3>La historia, escena a <em>escena.</em></h3>
-          <p>Guion organiza la historia en escenas y planos, con sus personajes y referencias. Cada plano lleva su descripción, su duración y su material.</p>
-          <p class="pl-note">En la captura, un guion de prueba: 8 escenas y 18 planos.</p>
-        </div>
-        <div class="pl-vis v-zoom v-guion">
-          <div class="ph ph-a"><img src="/assets/img/m-guion.webp" alt="Guion: la historia, sus escenas y el primer plano de la escena «Tormenta»." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <img class="zm zm-wide" src="/assets/img/z-plano.webp" alt="Un plano de la escena «Tormenta», ampliado: general de calle, 8 segundos, con acceso al storyboard." width="880" height="533" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="4 de 9: Storyboard">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 2 · Plano 1 <span>Storyboard</span></p>
-          <h3>Del texto al <em>plano.</em></h3>
-          <p>El storyboard reúne en cada plano su clip, su duración, su descripción y sus archivos. Material es la mesa de trabajo del proyecto.</p>
-          <p class="pl-note">Uno de los archivos hace de portada del plano.</p>
-        </div>
-        <div class="pl-vis v-duo">
-          <div class="ph ph-a"><img src="/assets/img/m-storyboard.webp" alt="Storyboard: un plano con su clip, su duración y sus archivos asociados." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="ph ph-b"><img src="/assets/img/m-material.webp" alt="Material: las imágenes y los vídeos del proyecto, con buscador." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="5 de 9: ArtBox">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 2 · Plano 2 <span>ArtBox</span></p>
-          <h3>Todos los modelos, en un <em>catálogo.</em></h3>
-          <p>ArtBox reúne las familias de modelos de varios proveedores, cada una con su logo y el número de variantes que ofrece.</p>
-          <p class="pl-note">También se busca por tarea: edición, upscale, sincronización labial o extender un vídeo.</p>
-        </div>
-        <div class="pl-vis v-duo v-artbox">
-          <div class="ph ph-a"><img src="/assets/img/m-artbox.webp" alt="ArtBox, pestaña Vídeos: familias de modelos con su logo." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="ph ph-b"><img src="/assets/img/m-artbox-imagenes.webp" alt="ArtBox, pestaña Imágenes." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <img class="zm zm-sq" src="/assets/img/z-herramientas.webp" alt="La pestaña Herramientas, ampliada: nueve categorías con el número de modelos de cada una." width="700" height="634" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="6 de 9: Lanzadera">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 2 · Plano 3 <span>Lanzadera</span></p>
-          <h3>Antes de generar, sabes lo que <em>cuesta.</em></h3>
-          <p>La Lanzadera prepara cada generación: modelo, versión, proveedor, modo, prompt, referencias, duración y formato.</p>
-          <p class="pl-note">La estimación acompaña al botón de generar: aquí, ≈ 135 créditos.</p>
-        </div>
-        <div class="pl-vis v-zoom v-coste">
-          <div class="ph ph-a"><img src="/assets/img/m-lanzadera.webp" alt="Lanzadera: modelo, prompt, referencias y salida de una generación de vídeo." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <img class="zm zm-bar" src="/assets/img/z-coste.webp" alt="El coste, ampliado: «≈ 135 créditos» junto al botón «Generar vídeo»." width="880" height="142" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="7 de 9: Nexus Cut">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 3 · Plano 1 <span>Nexus Cut</span></p>
-          <h3>Montaje multipista, en la <em>mano.</em></h3>
-          <p>Nexus Cut monta sobre una línea de tiempo con pistas de vídeo y de audio: recortar, dividir, reordenar, previsualizar y exportar.</p>
-          <p class="pl-note">En la ampliación, dos pistas de vídeo y dos de audio, con su forma de onda.</p>
-        </div>
-        <div class="pl-vis v-zoom v-cut">
-          <div class="ph ph-a"><img src="/assets/img/m-cut-clip.webp" alt="Nexus Cut con un clip seleccionado y sus acciones: dividir, inicio aquí, final aquí, eliminar y transformar." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <img class="zm zm-tl" src="/assets/img/z-timeline.webp" alt="La línea de tiempo, ampliada: clips de vídeo y de audio con el cabezal en 00:47." width="960" height="790" loading="lazy" decoding="async" draggable="false">
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="8 de 9: Agente y exportación">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 3 · Plano 2 <span>Agente y exportación</span></p>
-          <h3>Pídeselo al agente. Luego, <em>exporta.</em></h3>
-          <p>El agente está dentro del editor. Lo dice la propia app: «Veo el montaje, la selección y el cabezal; cada cambio se puede deshacer».</p>
-          <p class="pl-note">1920 × 1080 · H.264 · 5,2 Mbps. El tamaño estimado aparece antes de exportar.</p>
-        </div>
-        <div class="pl-vis v-duo">
-          <div class="ph ph-a"><img src="/assets/img/m-cut-agente.webp" alt="El agente dentro del editor, con atajos: revisar montaje, quitar silencios y añadir título." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="ph ph-b"><img src="/assets/img/m-exportar.webp" alt="Panel de exportación con resolución, códec y tamaño estimado." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-        </div>
-      </article>
-
-      <article class="pl" role="group" aria-roledescription="plano" aria-label="9 de 9: Biblioteca">
-        <div class="pl-text">
-          <p class="pl-slug">Esc. 3 · Plano 3 <span>Biblioteca</span></p>
-          <h3>Todo lo que has hecho, a un <em>toque.</em></h3>
-          <p>La Biblioteca reúne lo importado y lo generado. Se filtra por tipo y por origen, y se busca por nombre, proyecto o etiqueta.</p>
-          <p class="pl-note">El montaje exportado vuelve aquí, con el resto del proyecto.</p>
-        </div>
-        <div class="pl-vis v-duo">
-          <div class="ph ph-a"><img src="/assets/img/m-biblioteca.webp" alt="Biblioteca: búsqueda «Luces Altas» con filtros y una cuadrícula de imágenes y vídeos." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="ph ph-b"><img src="/assets/img/m-visor.webp" alt="Visor de un fotograma con sus acciones: información, llevar al chat, editar, descargar, compartir y eliminar." width="560" height="1272" loading="lazy" decoding="async" draggable="false"></div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="wrap">
-      <div class="g-tl" id="gTl" data-reveal>
-        <button type="button" class="tl-play" id="gPlay" aria-label="Reproducir el recorrido" aria-pressed="false"><span aria-hidden="true"></span></button>
-        <span class="tl-tc"><b id="gTc">00:00</b> / 01:03</span>
-        <div class="tl-track" id="gTrack">
-          <div class="tl-ruler" aria-hidden="true"></div>
-          <div class="tl-clips">
-            <button type="button" class="clip" data-go="0" style="--i:0" aria-current="true"><span>1<b> Nexus</b></span></button>
-            <button type="button" class="clip" data-go="1" style="--i:1"><span>2<b> Agente</b></span></button>
-            <button type="button" class="clip" data-go="2" style="--i:2"><span>3<b> Guion</b></span></button>
-            <button type="button" class="clip" data-go="3" style="--i:3"><span>4<b> Storyboard</b></span></button>
-            <button type="button" class="clip" data-go="4" style="--i:4"><span>5<b> ArtBox</b></span></button>
-            <button type="button" class="clip" data-go="5" style="--i:5"><span>6<b> Lanzadera</b></span></button>
-            <button type="button" class="clip" data-go="6" style="--i:6"><span>7<b> Cut</b></span></button>
-            <button type="button" class="clip" data-go="7" style="--i:7"><span>8<b> Exporta</b></span></button>
-            <button type="button" class="clip" data-go="8" style="--i:8"><span>9<b> Biblioteca</b></span></button>
-          </div>
-          <div class="tl-head" id="gHead" aria-hidden="true"></div>
-        </div>
-      </div>
-      <p class="sr" id="gLive" aria-live="polite"></p>
-    </div>
-  </div>
-
-  <div class="ficha wrap">
-    <p class="slug" data-reveal>Ficha técnica</p>
-    <div class="stats">
-      <p class="stat" data-reveal><b data-n="1021">1&#8201;021</b><span>commits en la rama de trabajo, desde el 6 de octubre de 2026</span></p>
-      <p class="stat" data-reveal><b data-n="1349">1&#8201;349</b><span>archivos Kotlin; 534 son de prueba</span></p>
-      <p class="stat" data-reveal><b data-n="1217">1&#8201;217</b><span>pruebas JVM superadas en la versión mostrada</span></p>
-      <p class="stat" data-reveal><b data-n="182">182</b><span>contratos de modelo compartidos por Android y Windows</span></p>
-    </div>
-    <dl class="creditos" data-reveal>
-      <div><dt>Android</dt><dd>Kotlin y Jetpack Compose. El agente y la edición viven en núcleos independientes de la interfaz.</dd></div>
-      <div><dt>Windows</dt><dd>Nexus Desktop lleva los mismos espacios al escritorio: host Python, interfaz web y agente JVM.</dd></div>
-      <div><dt>Capturas</dt><dd>Versión 1.9.232, vista previa. Agente, ArtBox, Guion, Cut y Biblioteca funcionan como en las capturas.</dd></div>
-      <div><dt>En curso</dt><dd>Más editor: transiciones, color, ecualizador y curvas de velocidad. Una edición pública para Google Play.</dd></div>
-      <div><dt>Falta</dt><dd>Todavía no hay versión pública: Nexus no se puede descargar.</dd></div>
-    </dl>
-    <div class="nx-bridge" data-reveal>
-      <p>Esto hace el estudio cuando el encargo es propio. <em>El tuyo puede ser mucho más pequeño.</em></p>
-      <a class="btn btn-lime" href="#proyecto">Contar un proyecto <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <p class="legal">Capturas reales de la app y cifras del repositorio, tomadas del dossier de producto de diciembre de 2026. La barra de estado de los teléfonos es decorativa. Los nombres y logos de modelos y proveedores pertenecen a sus titulares y aparecen como en la app. «pokemadrid» es un guion de aficionado usado como material de prueba; Pokémon es una marca de sus titulares.</p>
-  </div>
+<div class="proyectos" id="proyectos">
+<article class="pro pro--tino" id="tino">
+<i class="borde borde--2" aria-hidden="true"></i>
+<div class="pro__texto">
+<p class="verbo">Cubrir a un compañero</p>
+<h2 style="view-transition-name:t-tino">Tino</h2>
+<p class="lema">Pides librar un día y te busca quién te lo cubre.</p>
+<p>Cada persona del equipo marca qué días necesita librar y cuáles puede trabajar. Tino cruza los calendarios y propone el cambio, también entre tres. Nada es firme hasta que lo aceptan todos.</p>
+<p class="estado estado--funciona"><b>Funcionando</b> <span>versión 1.13.0</span></p>
+<p class="pro__ir"><a class="boton boton--tinta" href="/tino/">Conocer a Tino<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p>
+</div>
+<div class="pro__escena">
+<img src="/assets/web/img/zorro-malote.webp" width="367" height="512" alt="Tino, el zorro de la app, con chaleco de enfermero" class="zorro" loading="lazy" decoding="async">
+<figure><div class="clip clip--movil">
+<div class="movil"><video muted loop playsinline preload="none" width="640" height="1386" poster="/assets/web/img/cartel-tino.webp" aria-label="Conversación con Tino: pide librar el sábado 2 de enero y propone un cambio con Ivan y otro entre tres" data-clip data-src="/assets/web/video/tino-charla.mp4"></video></div>
+<button class="pausa" type="button" data-pausa="Pausar" data-sigue="Reproducir">Reproducir</button>
+</div>
+<figcaption>Grabación de la app con un equipo inventado.</figcaption></figure>
+</div>
+</article>
+<article class="pro pro--noteshot" id="noteshot">
+<i class="borde borde--3" aria-hidden="true"></i>
+<div class="pro__texto">
+<p class="verbo">Dejarlo todo anotado</p>
+<h2 style="view-transition-name:t-noteshot">NoteShot</h2>
+<p class="lema">Señala en la pantalla qué hay que cambiar y pásaselo a quien lo arregla.</p>
+<p>Capturas, pones números, escribes una nota en cada uno y lo exportas todo junto: a una persona o a una IA. Pruébalo aquí mismo: toca la captura.</p>
+<p class="estado estado--descarga"><b>Descarga gratuita</b> <span>versión 1.2.0</span></p>
+<p class="pro__ir"><a class="boton boton--tinta" href="https://github.com/egodivergente/noteshot-app/releases/latest" rel="noopener">Descargar para Android<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a><a class="enlace" href="/noteshot/">Cómo funciona</a></p>
+</div>
+<div class="probador" data-probador data-nueva="Escribe qué cambiarías aquí" data-quitar="Quitar la marca" data-titulo="Calendario de enero" data-copiado="Copiado">
+<div class="probador__lienzo movil" data-lienzo><img src="/assets/web/img/tino-calendario.webp" width="640" height="1386" alt="Calendario de enero en Tino, con las noches en azul y el sábado 16 marcado en rojo" loading="lazy" decoding="async">
+<button class="marca" type="button" style="left:75%;top:51%" aria-label="Marca 1. Muévela con las flechas">1</button></div>
+<div class="probador__notas">
+<ol data-notas><li><b>1</b><input type="text" maxlength="90" value="Que se vea mejor este día" aria-label="Nota de la marca 1"></li></ol>
+<button class="enlace" type="button" data-anade>Añadir una marca</button>
+<div class="probador__sale"><p>Así le llega a quien lo arregla:</p>
+<pre data-sale>1. Calendario de enero
+   ① Que se vea mejor este día</pre>
+<button class="enlace" type="button" data-copia>Copiar el texto</button></div>
+</div>
+</div>
+</article>
+<article class="pro pro--apk" id="apk-explorer">
+<i class="borde borde--3" aria-hidden="true"></i>
+<div class="pro__texto">
+<p class="verbo">Hacer la ronda</p>
+<h2 style="view-transition-name:t-apk-explorer">APK Explorer</h2>
+<p class="lema">Recorre una app sola y vuelve con todas sus pantallas.</p>
+<p>Las ordena, las compara con la versión anterior y prepara el paquete para revisarlo. También la manejan agentes de IA, que miran cada captura con sus botones y sus medidas.</p>
+<p class="estado estado--descarga"><b>Descarga gratuita</b> <span>versión 1.1.0</span></p>
+<p class="pro__ir"><a class="boton boton--tinta" href="https://github.com/egodivergente/apk-explorer/releases/latest" rel="noopener">Descargar para Android<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a><a class="enlace" href="/apk-explorer/">Cómo funciona</a></p>
+</div>
+<ol class="ronda" tabindex="0" aria-label="Pantallas de APK Explorer"><li><div class="movil"><img src="/assets/web/img/apk-explorar.webp" width="640" height="1161" alt="" loading="lazy" decoding="async"></div><p>Elegir qué app se recorre</p></li><li><div class="movil"><img src="/assets/web/img/apk-resultados.webp" width="640" height="1161" alt="" loading="lazy" decoding="async"></div><p>Resumen del recorrido</p></li><li><div class="movil"><img src="/assets/web/img/apk-galeria.webp" width="640" height="1161" alt="" loading="lazy" decoding="async"></div><p>Todas las pantallas en orden</p></li><li><div class="movil"><img src="/assets/web/img/apk-comparar.webp" width="640" height="1161" alt="" loading="lazy" decoding="async"></div><p>El antes y el después de cada pantalla</p></li><li><div class="movil"><img src="/assets/web/img/apk-exportar.webp" width="640" height="1161" alt="" loading="lazy" decoding="async"></div><p>Revisión antes de compartir</p></li></ol>
+</article>
+<article class="pro pro--brujula" id="brujula">
+<i class="borde borde--1" aria-hidden="true"></i>
+<div class="pro__escena"><svg class="rumbo" viewBox="-200 -200 400 400" aria-hidden="true">
+<circle r="188" fill="none" stroke="#1c3a46" stroke-width="2"/><circle r="150" fill="none" stroke="#1c3a46" stroke-width="1"/>
+<path d="M-133 133A188 188 0 0 1 -182 -47" fill="none" stroke="#38b59c" stroke-width="7" stroke-linecap="round"/>
+<path d="M133 133A188 188 0 0 0 182 -47" fill="none" stroke="#f0836b" stroke-width="7" stroke-linecap="round"/>
+<g fill="#7fa3a8"><rect x="-1" y="-176" width="2" height="16" transform="rotate(0)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(7.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(15)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(22.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(30)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(37.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(45)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(52.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(60)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(67.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(75)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(82.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(90)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(97.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(105)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(112.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(120)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(127.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(135)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(142.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(150)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(157.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(165)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(172.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(180)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(187.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(195)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(202.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(210)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(217.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(225)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(232.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(240)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(247.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(255)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(262.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(270)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(277.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(285)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(292.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(300)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(307.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(315)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(322.5)"/><rect x="-1" y="-176" width="2" height="16" transform="rotate(330)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(337.5)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(345)"/><rect x="-1" y="-176" width="2" height="8" transform="rotate(352.5)"/></g>
+<text y="-122" text-anchor="middle">N</text><text y="138" text-anchor="middle">S</text><text x="130" y="8" text-anchor="middle">E</text><text x="-130" y="8" text-anchor="middle">O</text>
+<g class="rumbo__aguja"><path d="M0 -128L17 0L0 12L-17 0Z" fill="#e59a3c"/><path d="M0 128L17 0L0 -12L-17 0Z" fill="#efe8da"/><circle r="9" fill="#0b1f27"/></g></svg><div class="movil"><img src="/assets/web/img/brujula-tour-6.webp" width="540" height="1120" alt="Pantalla de Brújula que propone hablar con la enfermera y deja a mano el 112 y el 024" loading="lazy" decoding="async"></div></div>
+<div class="pro__texto">
+<p class="verbo">Avisar a tiempo</p>
+<h2 style="view-transition-name:t-brujula">Brújula</h2>
+<p class="lema">Ofrece ayuda en el momento difícil y, si no basta, te pone delante a una persona.</p>
+<p>Es una propuesta para quienes quieren dejar de consumir en contextos de chemsex. Nació de un trabajo en grupo del Máster en Salud Digital; la app es mía. Cada aviso enseña la regla que lo produjo y todo se queda en el teléfono.</p>
+<p class="estado estado--demo"><b>Demostración</b> <span>versión 1.6.0</span></p>
+<p class="pro__ir"><a class="boton boton--claro" href="/brujula/">Ver cómo decide<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p>
+</div>
+</article>
+<article class="pro pro--nexus" id="nexus">
+<i class="borde borde--2" aria-hidden="true"></i>
+<div class="pro__texto">
+<p class="verbo">Seguir un caso hasta el final</p>
+<h2 style="view-transition-name:t-nexus">Nexus</h2>
+<p class="lema">Del guion al montaje sin cambiar de programa.</p>
+<p>Un estudio de vídeo con IA para Android y Windows. Guion, imagen, vídeo, audio y montaje comparten el mismo proyecto, y un agente trabaja dentro de él.</p>
+<p class="estado estado--desarrollo"><b>En desarrollo</b> <span>versión 1.9.243</span></p>
+<p class="pro__ir"><a class="boton boton--tinta" href="/nexus/">Verlo por dentro<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p>
+</div>
+<div class="pro__escena">
+<div class="pantalla"><img src="/assets/img/nexus-desktop.webp" width="1500" height="844" alt="Nexus en Windows, con el catálogo de modelos de imagen y vídeo" loading="lazy" decoding="async"></div>
+<div class="movil"><img src="/assets/img/m-lanzadera.webp" width="560" height="1272" alt="Nexus en el móvil: un plano listo para generar, con su coste a la vista" loading="lazy" decoding="async"></div>
+</div>
+</article>
+<article class="ego" id="ego">
+<div class="ego__texto">
+<p class="verbo">Pasar el relevo</p>
+<h2>Ego</h2>
+<p class="lema">Varios agentes de IA en varios equipos, pasándose el trabajo como en un cambio de turno.</p>
+<p>Lo manejo desde un chat en el móvil. Es para mí, y con él coordino el resto de proyectos. Esta web, por ejemplo: la montó uno de mis agentes desde un teléfono; yo decido qué se publica.</p>
+<p class="estado estado--propio"><b>Uso propio</b> <span>versión 1.2.1</span></p>
+</div>
+<ol class="relevo">
+<li><b>Móvil</b> recibe el encargo y lo reparte</li>
+<li><b>Servidor</b> investiga y guarda el contexto</li>
+<li><b>Ordenador</b> hace el trabajo pesado</li>
+<li><b>Otro móvil</b> prueba el resultado</li>
+</ol>
+</article>
+</div>
+<section class="cine" id="cine">
+<div class="clip cine__video">
+<video muted loop playsinline preload="none" width="1280" height="712" poster="/assets/web/img/cartel-madrid.webp" aria-label="Fragmentos de Madrid, 1936" data-clip data-movil="/assets/web/video/madrid-movil.mp4" data-src="/assets/web/video/madrid.mp4"></video>
+<button class="pausa" type="button" data-pausa="Pausar" data-sigue="Reproducir">Reproducir</button>
+</div>
+<div class="cine__texto">
+<h2>Madrid, 1936</h2>
+<p class="lema">Una familia separada por la guerra y un oso de peluche que cruza el mar.</p>
+<p>Corto de animación que hice con IA. Mejor película de animación y segundo premio del I Festival Sin Cámara, 2026.</p>
+<p class="pro__ir"><a class="boton boton--claro" href="https://www.sincamara.click/films/6a5a19d8-8fba-493f-92c1-15dd5e23ded2" rel="noopener">Ver el corto<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a><a class="enlace" href="/cine/">Más vídeo</a></p>
+</div>
 </section>
+<section class="parte" id="parte">
+<header><h2>Parte de relevo</h2><p>Al cambiar de turno se deja escrito qué se ha hecho y qué falta. Aquí también.</p></header>
+<ul class="filas"><li class="fila">
+<h3>Nexus</h3>
+<time datetime="2026-12-30">30 dic</time>
+<p>Nexus para Windows estrena diseño de pantalla ancha y usa el mismo motor de montaje que el móvil.</p>
+<p class="fila__falta"><span>Falta</span> Una versión que se pueda descargar.</p>
+</li><li class="fila">
+<h3>APK Explorer</h3>
+<time datetime="2026-12-27">27 dic</time>
+<p>Los agentes de IA ya pueden usarlo: lanzan un recorrido y miran cada captura con sus botones y sus medidas.</p>
+<p class="fila__falta"><span>Falta</span> La auditoría completa, que busca los fallos y los mide. Google Play.</p>
+</li><li class="fila">
+<h3>Ego</h3>
+<time datetime="2026-12-27">27 dic</time>
+<p>En cada encargo se puede elegir cuánto se lo piensa el agente antes de responder.</p>
 
-<!-- ───────────── Proceso ───────────── -->
-<section class="proceso paper" id="proceso" data-nav="paper" aria-labelledby="h-proceso">
-  <div class="wrap">
-    <header class="sec-head" data-reveal>
-      <p class="slug">03 — Cómo funciona un encargo</p>
-      <h2 class="h-lg" id="h-proceso">De la idea a la entrega, <em>sin sorpresas.</em></h2>
-    </header>
-    <ol class="steps" id="steps">
-      <li data-reveal><span class="st-n">1</span><h3>Cuentas la idea</h3><p>Vale una idea a medias, una web que quieras renovar, un PDF difícil de leer o una carpeta de vídeos sin montar.</p></li>
-      <li data-reveal><span class="st-n">2</span><h3>Propuesta por escrito</h3><p>Antes de empezar sabes qué vas a recibir, cuánto cuesta, cuándo estará listo y cuántas revisiones incluye.</p></li>
-      <li data-reveal><span class="st-n">3</span><h3>Primera versión</h3><p>Pruebas una pantalla, ves un primer montaje o revisas una página de muestra. Es el momento de ajustar la dirección.</p></li>
-      <li data-reveal><span class="st-n">4</span><h3>Entrega y revisión</h3><p>Recibes los archivos en los formatos acordados. Si el proyecto va por fases, decides cuándo pasar a la siguiente.</p></li>
-    </ol>
-    <p class="proc-meta" data-reveal><span>En remoto</span><span>En español e inglés</span></p>
-  </div>
+</li><li class="fila">
+<h3>Brújula</h3>
+<time datetime="2026-12-27">27 dic</time>
+<p>La demostración se entiende en un minuto, con un recorrido guiado.</p>
+<p class="fila__falta"><span>Falta</span> Evaluarla. Hoy es una propuesta con datos inventados.</p>
+</li><li class="fila">
+<h3>Tino</h3>
+<time datetime="2026-12-26">26 dic</time>
+<p>Cada equipo tiene su enlace de acceso y se entera cuando entra alguien. Tino, además, es más granuja.</p>
+
+</li><li class="fila">
+<h3>NoteShot</h3>
+<time datetime="2026-12-26">26 dic</time>
+<p>Cada número lleva su nota, y el paquete incluye las marcas como datos para que una IA las entienda.</p>
+<p class="fila__falta"><span>Falta</span> Google Play.</p>
+</li></ul>
+<p><a class="enlace" href="/parte/">El parte completo</a></p>
 </section>
-
-<!-- ───────────── Tu proyecto ───────────── -->
-<section class="brief" id="proyecto" data-nav="lime" aria-labelledby="h-proyecto">
-  <div class="wrap brief-grid">
-    <div class="brief-form">
-      <p class="slug" data-reveal>04 — Tu proyecto</p>
-      <h2 class="h-lg" id="h-proyecto" data-reveal>Cuenta <em>tu proyecto.</em></h2>
-      <p class="brief-lede" data-reveal>Tres toques y una frase bastan para empezar.</p>
-      <noscript><p>Para contar tu idea, <a href="https://www.linkedin.com/in/vidal-dominguez-rodriguez/">escríbenos por LinkedIn</a>.</p></noscript>
-      <form id="briefForm" novalidate data-reveal>
-        <fieldset>
-          <legend>Es para</legend>
-          <div class="chips">
-            <label><input type="radio" name="para" value="Un particular" checked><span>Un particular</span></label>
-            <label><input type="radio" name="para" value="Una empresa"><span>Una empresa</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Necesito</legend>
-          <div class="chips">
-            <label><input type="checkbox" name="que" value="Software"><span>Software</span></label>
-            <label><input type="checkbox" name="que" value="Web"><span>Web</span></label>
-            <label><input type="checkbox" name="que" value="Demo"><span>Demo</span></label>
-            <label><input type="checkbox" name="que" value="PDF"><span>PDF</span></label>
-            <label><input type="checkbox" name="que" value="Vídeo"><span>Vídeo</span></label>
-            <label><input type="checkbox" name="que" value="Piezas para redes"><span>Piezas para redes</span></label>
-            <label><input type="checkbox" name="que" value="Aún no lo sé"><span>Aún no lo sé</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Punto de partida</legend>
-          <div class="chips">
-            <label><input type="radio" name="partida" value="Algo nuevo"><span>Algo nuevo</span></label>
-            <label><input type="radio" name="partida" value="Mejorar lo que ya tengo"><span>Mejorar lo que ya tengo</span></label>
-            <label><input type="radio" name="partida" value="Estoy explorando" checked><span>Estoy explorando</span></label>
-          </div>
-        </fieldset>
-        <div class="fields">
-          <label class="field f-idea"><span>La idea, en una frase</span><textarea name="idea" id="fIdea" rows="3" maxlength="600" placeholder="Me gustaría…"></textarea></label>
-          <label class="field"><span>Para cuándo</span><input name="fecha" id="fFecha" type="text" maxlength="60" placeholder="Sin fecha" autocomplete="off"></label>
-        </div>
-      </form>
-    </div>
-
-    <aside class="sheet-wrap" data-reveal>
-      <div class="sheet" id="sheet">
-        <header><b>Hoja de encargo</b><span>Borrador</span><time id="shDate"></time></header>
-        <dl>
-          <div><dt>Para</dt><dd id="shPara">Un particular</dd></div>
-          <div><dt>Necesito</dt><dd id="shQue" class="is-empty">Por decidir</dd></div>
-          <div><dt>Partida</dt><dd id="shPartida">Estoy explorando</dd></div>
-          <div><dt>Idea</dt><dd id="shIdea" class="is-empty">Escríbela en el formulario</dd></div>
-          <div><dt>Fecha</dt><dd id="shFecha" class="is-empty">Sin fecha</dd></div>
-        </dl>
-        <div class="sheet-act">
-          <button type="button" class="btn btn-ink" id="shCopy">Copiar borrador <span class="arr" aria-hidden="true">→</span></button>
-          <a class="link-s" href="https://www.linkedin.com/in/vidal-dominguez-rodriguez/" rel="noopener noreferrer" target="_blank">Abrir LinkedIn <span aria-hidden="true">↗</span></a>
-          <span class="sheet-msg" id="shMsg" role="status"></span>
-        </div>
-        <p class="sheet-fine">Copia el borrador y pégalo en un mensaje de LinkedIn. La web no guarda ni envía tus datos.</p>
-      </div>
-    </aside>
-  </div>
+<section class="yo">
+<h2>Primero, la planta</h2>
+<div class="yo__texto">
+<p>Estudié Enfermería en Alcalá. Luego fueron tres años en Noruega y después Madrid: geriatría, cirugía, consultas, salud laboral, pediatría. Sigo siendo enfermero.</p>
+<p>Ahora curso el Máster Universitario en Salud Digital de la UOC y construyo lo que ves en esta página. Lo que una app complica lo noto enseguida, porque me ha tocado usarla con prisa y con alguien esperando.</p>
+<p><a class="enlace" href="/sobre-mi/">Mi recorrido completo</a></p>
+</div>
 </section>
-
+<section class="contacto" id="contacto">
+<canvas class="contacto__pintura" aria-hidden="true"></canvas>
+<div class="contacto__dentro">
+<h2>¿Qué te estorba?</h2>
+<div class="contacto__caja" data-recado data-copiado="Copiado. Pégalo en el mensaje de LinkedIn.">
+<label for="recado">Cuéntamelo en una frase</label>
+<textarea id="recado" rows="2" placeholder="En mi servicio perdemos media hora al día con…"></textarea>
+<p class="contacto__ir"><a class="boton boton--tinta" href="https://www.linkedin.com/in/vidal-dominguez-rodriguez/" target="_blank" rel="noopener" data-envia>Copiar y abrir LinkedIn<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p>
+<p class="contacto__nota" role="status" data-aviso>El texto no sale de tu navegador: lo pegas tú en el mensaje.</p>
+</div>
+<ul class="contacto__para">
+<li><b>Salud digital</b> Llevar un problema de planta a una herramienta que se use. O revisar la tuya con ojos de enfermero.</li>
+<li><b>Producto y software</b> Apps Android, webs, automatizaciones y agentes de IA, del boceto a algo que se instala.</li>
+<li><b>Vídeo</b> Cortos, videoclips y piezas animadas con IA, con guion y montaje.</li>
+</ul>
+<p class="contacto__donde">Trabajo en Madrid o en remoto, en español e inglés. También estoy en <a href="https://github.com/egodivergente" rel="noopener">GitHub</a> y en <a href="https://www.instagram.com/vidal_dr/" rel="noopener">Instagram</a>.</p>
+</div>
+</section>
 </main>
-
-<footer class="foot" data-nav="dark">
-  <div class="wrap">
-    <p class="foot-big" aria-hidden="true">Egodivergente <em>Studio</em></p>
-    <div class="foot-row">
-      <p>Software, diseño y vídeo por encargo. Para particulares y empresas.</p>
-      <nav aria-label="Pie">
-        <a href="#encargos">Encargos</a><a href="#nexus">Nexus</a><a href="#proceso">Proceso</a><a href="#proyecto">Tu proyecto</a><a href="/portfolio/">Portfolio</a><a href="#inicio">Arriba ↑</a>
-      </nav>
-    </div>
-    <p class="foot-fine">© 2026 Egodivergente Studio · Madrid, en remoto</p>
-  </div>
+<footer class="pie">
+<a class="pie__logo" href="/" aria-label="egodivergente, inicio"><img src="/assets/web/img/logo-claro.svg" width="1257" height="280" alt="" loading="lazy"></a>
+<div class="pie__cols">
+<ul><li><a href="/tino/">Tino</a></li><li><a href="/noteshot/">NoteShot</a></li><li><a href="/apk-explorer/">APK Explorer</a></li><li><a href="/brujula/">Brújula</a></li><li><a href="/nexus/">Nexus</a></li></ul>
+<ul><li><a href="/cine/">Cine</a></li><li><a href="/sobre-mi/">Sobre mí</a></li><li><a href="/parte/">Parte</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul>
+<ul><li><a href="https://www.linkedin.com/in/vidal-dominguez-rodriguez/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/egodivergente" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/vidal_dr/" rel="noopener">Instagram</a></li><li><a href="https://github.com/egodivergente/egodivergente.github.io" rel="noopener">Código de esta web</a></li></ul>
+</div>
+<p class="pie__fin">© 2026 Vidal Domínguez, Madrid. Esta web no usa cookies ni te sigue.</p>
 </footer>
-
 </body>
 </html>

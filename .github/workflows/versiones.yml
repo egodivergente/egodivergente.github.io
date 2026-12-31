@@ -1,0 +1,37 @@
+# Cada lunes mira si NoteShot o APK Explorer tienen versión nueva. Si la hay, la deja preparada en una rama
+# y abre un aviso con el enlace para revisarla. Nunca toca main: publicar lo decide una persona.
+name: Versiones nuevas
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: versiones
+jobs:
+  proponer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: mira
+        run: node herramientas/versiones.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.mira.outputs.cambios != ''
+        run: |
+          node herramientas/construir.mjs
+          git config user.name 'Vidal Domínguez Rodríguez'
+          git config user.email '247548176+egodivergente@users.noreply.github.com'
+          git switch -c propuesta/versiones
+          git add -A
+          git commit -m "Propuesta: $CAMBIOS"
+          if git fetch origin propuesta/versiones 2>/dev/null && git diff --quiet FETCH_HEAD HEAD -- contenido; then echo 'Ya estaba propuesta'; exit 0; fi
+          git push --force origin propuesta/versiones
+          gh issue create --title "Actualizar la web: $CAMBIOS" --body "Hay versión nueva y la web ya está preparada en la rama \`propuesta/versiones\`. [Ver los cambios y abrir la petición](https://github.com/$GITHUB_REPOSITORY/compare/main...propuesta/versiones?expand=1). La novedad va con \`publicar: false\` en \`contenido/parte.json\`: escríbela y ponla en \`true\` si quieres que salga."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CAMBIOS: ${{ steps.mira.outputs.cambios }}

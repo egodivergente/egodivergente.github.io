@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://egodivergente.com/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://egodivergente.com/portfolio/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://egodivergente.com/nexus-showcase/</loc>
-    <lastmod>2026-12-10</lastmod>
-  </url>
-  <url>
-    <loc>https://egodivergente.com/noteshot/privacidad/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://egodivergente.com/apk-explorer/privacidad/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://egodivergente.com/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/"/></url>
+<url><loc>https://egodivergente.com/en/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/"/></url>
+<url><loc>https://egodivergente.com/tino/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/tino/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/tino/"/></url>
+<url><loc>https://egodivergente.com/en/tino/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/tino/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/tino/"/></url>
+<url><loc>https://egodivergente.com/noteshot/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/noteshot/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/noteshot/"/></url>
+<url><loc>https://egodivergente.com/en/noteshot/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/noteshot/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/noteshot/"/></url>
+<url><loc>https://egodivergente.com/apk-explorer/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/apk-explorer/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/apk-explorer/"/></url>
+<url><loc>https://egodivergente.com/en/apk-explorer/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/apk-explorer/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/apk-explorer/"/></url>
+<url><loc>https://egodivergente.com/brujula/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/brujula/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/brujula/"/></url>
+<url><loc>https://egodivergente.com/en/brujula/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/brujula/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/brujula/"/></url>
+<url><loc>https://egodivergente.com/nexus/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/nexus/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/nexus/"/></url>
+<url><loc>https://egodivergente.com/en/nexus/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/nexus/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/nexus/"/></url>
+<url><loc>https://egodivergente.com/cine/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/cine/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/film/"/></url>
+<url><loc>https://egodivergente.com/en/film/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/cine/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/film/"/></url>
+<url><loc>https://egodivergente.com/sobre-mi/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/sobre-mi/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/about/"/></url>
+<url><loc>https://egodivergente.com/en/about/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/sobre-mi/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/about/"/></url>
+<url><loc>https://egodivergente.com/parte/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/parte/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/log/"/></url>
+<url><loc>https://egodivergente.com/en/log/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://egodivergente.com/parte/"/><xhtml:link rel="alternate" hreflang="en" href="https://egodivergente.com/en/log/"/></url>
+<url><loc>https://egodivergente.com/nexus-showcase/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://egodivergente.com/noteshot/privacidad/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://egodivergente.com/apk-explorer/privacidad/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
