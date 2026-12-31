@@ -46,13 +46,12 @@ export function inicio(L) {
 </div>
 <figure class="portada__foto">
 <ol class="notas">
-<li class="nota nota--1"><b>1</b> ${T('Diez años de enfermero, en España y en Noruega', 'Ten years a nurse, in Spain and in Norway')}</li>
-<li class="nota nota--2"><b>2</b> ${T('Aquí dentro hay seis apps a la vez', 'Six apps going on in here')}</li>
-<li class="nota nota--3"><b>3</b> ${T('Dos premios por un corto hecho con IA', 'Two awards for a short film made with AI')}</li>
+<li class="nota nota--1">${T('Diez años de enfermero, en España y en Noruega', 'Ten years a nurse, in Spain and in Norway')}</li>
+<li class="nota nota--2">${T('Seis apps en la cabeza a la vez', 'Six apps on my mind at once')}</li>
+<li class="nota nota--3">${T('Dos premios por un corto hecho con IA', 'Two awards for a short film made with AI')}</li>
 </ol>
 <div class="portada__cara">
 <img src="/assets/web/img/retrato-900.webp" srcset="/assets/web/img/retrato-560.webp 560w, /assets/web/img/retrato-900.webp 900w" sizes="(min-width: 60rem) 56vw, 110vw" width="900" height="845" alt="${T('Retrato de Vidal Domínguez en blanco y negro', 'Black and white portrait of Vidal Domínguez')}" fetchpriority="high">
-<span class="marca" style="left:59%;top:41%" aria-hidden="true">1</span><span class="marca" style="left:51%;top:20%" aria-hidden="true">2</span><span class="marca" style="left:28.5%;top:83.5%" aria-hidden="true">3</span>
 </div>
 </figure>
 <i class="borde borde--1" aria-hidden="true"></i>
