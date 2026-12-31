@@ -334,7 +334,7 @@ ${borde(3)}
 ${borde(2)}
 <div class="prosa"><h2>${T('En qué punto está', 'Where it stands')}</h2>
 <p class="grande">${T('Cambia casi cada semana y todavía no se puede descargar. Mientras tanto, cada avance sale en el parte.', 'It changes almost every week and you can’t download it yet. Until then, every step forward goes in the log.')}</p>
-<p class="pro__ir">${boton('/nexus-showcase/', T('El recorrido con todas las pantallas', 'The tour, screen by screen'), 'boton--tinta')}</p></div>
+<p class="pro__ir">${boton('/nexus-showcase/', T('El recorrido con todas las pantallas', 'The tour, screen by screen (in Spanish)'), 'boton--tinta')}</p></div>
 <div>${ficha([['Android', T(`En desarrollo, ${pro('nexus').version}. Kotlin`, `In development, ${pro('nexus').version}. Kotlin`)], ['Windows', T('En desarrollo, versión de prueba de diciembre de 2026', 'In development, December 2026 test build')], [T('Espacios', 'Spaces'), T('Agente, Guion, ArtBox, Cut, Flow y Biblioteca', 'Agent, Script, ArtBox, Cut, Flow and Library')], [T('Código', 'Source'), T('Privado', 'Private')]])}
 <p class="nota-pie">${T('Los nombres y logotipos de los modelos pertenecen a sus empresas. La interfaz está en español.', 'Model names and logos belong to their companies. The interface is in Spanish.')}</p></div>
 </section>

@@ -2,7 +2,7 @@
 
 > Web personal de Vidal Domínguez, enfermero en Madrid que diseña y programa aplicaciones con IA y hace cine de animación. Personal website of Vidal Domínguez, a nurse in Madrid who designs and builds apps with AI and makes animated films.
 
-Todas las páginas existen en español y en inglés. Every page exists in Spanish and English.
+Las páginas principales existen en español y en inglés; el recorrido de Nexus y las políticas de privacidad tienen su propio formato. The main pages exist in Spanish and English; the Nexus screen tour is in Spanish only.
 
 ## Proyectos
 
