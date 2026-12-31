@@ -186,8 +186,10 @@ document.querySelectorAll('[data-probador]').forEach((caja) => {
   copia.addEventListener('click', async () => { try { await navigator.clipboard.writeText(sale.textContent); copia.textContent = caja.dataset.copiado; setTimeout(() => { copia.textContent = rotulo; }, 2000); } catch { getSelection().selectAllChildren(sale); } });
 });
 
-/* ---------- Contacto: copia la frase antes de abrir LinkedIn ---------- */
+/* ---------- Contacto: lleva la frase al correo, o la copia antes de abrir LinkedIn ---------- */
 document.querySelectorAll('[data-recado]').forEach((c) => {
   const t = c.querySelector('textarea'), aviso = c.querySelector('[data-aviso]');
+  const correo = c.querySelector('[data-correo]'), destino = correo.href;
+  correo.addEventListener('click', () => { const x = t.value.trim(); correo.href = x ? `${destino}?body=${encodeURIComponent(x)}` : destino; });
   c.querySelector('[data-envia]').addEventListener('click', () => { if (t.value.trim()) navigator.clipboard?.writeText(t.value.trim()).then(() => { aviso.textContent = c.dataset.copiado; }, () => {}); });
 });

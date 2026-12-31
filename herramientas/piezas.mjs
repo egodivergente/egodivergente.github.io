@@ -21,6 +21,7 @@ export const RUTAS = {
 };
 export const ruta = (id, L) => RUTAS[id][L === 'en' ? 1 : 0];
 
+export const CORREO = 'hola@egodivergente.com';
 export const ENLACES = {
   linkedin: 'https://www.linkedin.com/in/vidal-dominguez-rodriguez/',
   github: 'https://github.com/egodivergente',

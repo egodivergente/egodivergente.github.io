@@ -199,7 +199,10 @@ figcaption { font-size: .95rem; margin-top: .9rem; max-width: 22rem; opacity: .8
 .contacto textarea { display: block; width: 100%; margin: .6rem 0 1.2rem; padding: .3rem 0 .4rem; border: 0; border-bottom: 3px solid var(--tinta); border-radius: 0; background: none; font-family: var(--mano); font-size: clamp(2rem, 3vw, 2.9rem); line-height: 1.05; resize: vertical; field-sizing: content; min-height: 2.4em; }
 .contacto textarea::placeholder { color: rgb(23 17 13 / .72); opacity: 1; }
 .contacto textarea:focus { outline: 0; border-bottom-width: 6px; margin-bottom: calc(1.2rem - 3px); }
+.contacto__ir { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; }
 .contacto__nota { margin-top: .9rem; font-size: 1rem; font-weight: 500; }
+.contacto__correo { font-size: clamp(1.1rem, 6.4vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+.contacto__correo a { display: inline-block; padding: .35em 0; text-decoration-thickness: 3px; text-underline-offset: .16em; }
 .contacto__para { display: grid; gap: 1.5rem; }
 .contacto__para li { font-weight: 500; max-width: 24em; }
 .contacto__para b { display: block; font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: .2rem; }

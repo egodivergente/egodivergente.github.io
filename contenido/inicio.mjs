@@ -1,5 +1,5 @@
 // Portada, en español y en inglés.
-import { pagina, img, movil, clip, estado, boton, ext, ruta, visible, pro, entradas, fecha, ENLACES, ESTADOS, DOMINIO } from '../herramientas/piezas.mjs';
+import { pagina, img, movil, clip, estado, boton, ext, ruta, visible, pro, entradas, fecha, CORREO, ENLACES, ESTADOS, DOMINIO } from '../herramientas/piezas.mjs';
 
 export function parteCorto(L) {
   const vistos = new Set();
@@ -227,9 +227,10 @@ export function contacto(L) {
 <div class="contacto__caja" data-recado data-copiado="${T('Copiado. Pégalo en el mensaje de LinkedIn.', 'Copied. Paste it into your LinkedIn message.')}">
 <label for="recado">${T('Cuéntamelo en una frase', 'Tell me in one sentence')}</label>
 <textarea id="recado" rows="2" placeholder="${T('En mi servicio perdemos media hora al día con…', 'On my ward we lose half an hour a day to…')}"></textarea>
-<p class="contacto__ir"><a class="boton boton--tinta" href="${ENLACES.linkedin}" target="_blank" rel="noopener" data-envia>${T('Copiar y abrir LinkedIn', 'Copy and open LinkedIn')}<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p>
-<p class="contacto__nota" role="status" data-aviso>${T('El texto no sale de tu navegador: lo pegas tú en el mensaje.', 'The text never leaves your browser: you paste it into the message yourself.')}</p>
+<p class="contacto__ir"><a class="boton boton--tinta" href="mailto:${CORREO}" data-correo>${T('Enviar por correo', 'Send it by email')}<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a><a class="enlace" href="${ENLACES.linkedin}" target="_blank" rel="noopener" data-envia>${T('Copiar y abrir LinkedIn', 'Copy and open LinkedIn')}</a></p>
+<p class="contacto__nota" role="status" data-aviso>${T('El texto no sale de tu navegador hasta que envías tú el mensaje.', 'The text stays in your browser until you send the message yourself.')}</p>
 </div>
+<p class="contacto__correo"><a href="mailto:${CORREO}">${CORREO}</a></p>
 <ul class="contacto__para">
 <li><b>${T('Salud digital', 'Digital health')}</b> ${T('Llevar un problema de planta a una herramienta que se use. O revisar la tuya con ojos de enfermero.', 'Turning a problem on the ward into a tool people use. Or reviewing yours with a nurse’s eye.')}</li>
 <li><b>${T('Producto y software', 'Product and software')}</b> ${T('Apps Android, webs, automatizaciones y agentes de IA, del boceto a algo que se instala.', 'Android apps, websites, automation and AI agents, from sketch to something you can install.')}</li>
