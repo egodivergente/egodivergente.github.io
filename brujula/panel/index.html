@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+  <title>BRÚJULA · Consulta</title>
+  <meta name="description" content="Panel de consulta de Brújula, con pacientes inventados.">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="volver" href="/brujula/"><span aria-hidden="true">←</span> Volver a Brújula</a>
+    <p class="marca"><img src="icono.svg" alt="" width="28" height="28">BRÚJULA</p>
+    <nav aria-label="Pacientes"><ul id="pacientes"></ul></nav>
+    <div class="ajustes">
+      <div class="fondo" role="group" aria-label="Fondo">
+        <button type="button" value="claro">Claro</button>
+        <button type="button" value="oscuro">Oscuro</button>
+      </div>
+      <form id="salir" method="post" hidden><button>Salir</button></form>
+    </div>
+  </aside>
+  <main id="principal" aria-busy="true"></main>
+  <footer>Pacientes inventados. Demostración, no es un producto sanitario.</footer>
+  <input id="archivo" type="file" accept=".json,application/json,application/fhir+json" hidden>
+  <p id="aviso" role="status"></p>
+  <noscript>El panel necesita JavaScript.</noscript>
+</body>
+</html>

@@ -16,7 +16,6 @@ export const RUTAS = {
   nexus: ['/nexus/', '/en/nexus/'],
   cine: ['/cine/', '/en/film/'],
   sobre: ['/sobre-mi/', '/en/about/'],
-  parte: ['/parte/', '/en/log/'],
   error: ['/', '/en/'],
 };
 export const ruta = (id, L) => RUTAS[id][L === 'en' ? 1 : 0];
@@ -77,17 +76,8 @@ export const ESTADOS = {
   demo: ['Demostración', 'Demo'],
 };
 export const { proyectos } = json('contenido/proyectos.json');
-export const { entradas } = json('contenido/parte.json');
 export const pro = (id) => proyectos.find((p) => p.id === id);
 export const visible = (id) => pro(id)?.publicar === true;
-
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export function fecha(f, L, corta = false) {
-  const [a, m, d] = f.split('-').map(Number);
-  if (L === 'en') return corta ? `${d} ${MONTHS[m - 1].slice(0, 3)}` : `${d} ${MONTHS[m - 1]} ${a}`;
-  return corta ? `${d} ${MESES[m - 1].slice(0, 3)}` : `${d} de ${MESES[m - 1]} de ${a}`;
-}
 
 export function estado(id, L) {
   const p = pro(id);
@@ -109,7 +99,6 @@ export function pagina(L, id, { titulo, desc, cuerpo, clase = '', ld = [], og = 
     [`${casa}#proyectos`, T('Proyectos', 'Projects'), ''],
     [ruta('cine', L), T('Cine', 'Film'), id === 'cine' ? ' aria-current="page"' : ''],
     [ruta('sobre', L), T('Sobre mí', 'About'), id === 'sobre' ? ' aria-current="page"' : ''],
-    [ruta('parte', L), T('Parte', 'Log'), id === 'parte' ? ' aria-current="page"' : ''],
     [`${casa}#contacto`, T('Contacto', 'Contact'), ''],
   ];
   const otro = `<a class="idioma" href="${L === 'es' ? en : es}" lang="${L === 'es' ? 'en' : 'es'}" hreflang="${L === 'es' ? 'en' : 'es'}" aria-label="${L === 'es' ? 'English version' : 'Versión en español'}">${L === 'es' ? 'EN' : 'ES'}</a>`;
@@ -164,11 +153,11 @@ ${cuerpo}
 <footer class="pie">
 <a class="pie__logo" href="${casa}" aria-label="${T('egodivergente, inicio', 'egodivergente, home')}"><img src="/assets/web/img/logo-claro.svg" width="1257" height="280" alt="" loading="lazy"></a>
 <div class="pie__cols">
-<ul>${['tino', 'noteshot', 'apk-explorer', 'brujula', 'nexus'].filter(visible).map((p) => `<li><a href="${ruta(p, L)}">${pro(p).nombre}</a></li>`).join('')}</ul>
-<ul>${menu.slice(1, 4).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${L === 'es' ? en : es}" lang="${L === 'es' ? 'en' : 'es'}" hreflang="${L === 'es' ? 'en' : 'es'}">${L === 'es' ? 'English' : 'Español'}</a></li></ul>
+<ul>${['tino', 'nexus', 'brujula', 'noteshot', 'apk-explorer'].filter(visible).map((p) => `<li><a href="${ruta(p, L)}">${pro(p).nombre}</a></li>`).join('')}</ul>
+<ul>${menu.slice(1, 3).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="${L === 'es' ? en : es}" lang="${L === 'es' ? 'en' : 'es'}" hreflang="${L === 'es' ? 'en' : 'es'}">${L === 'es' ? 'English' : 'Español'}</a></li></ul>
 <ul><li>${ext(ENLACES.linkedin, 'LinkedIn')}</li><li>${ext(ENLACES.github, 'GitHub')}</li><li>${ext(ENLACES.instagram, 'Instagram')}</li><li>${ext(ENLACES.codigo, T('Código de esta web', 'Source of this website'))}</li></ul>
 </div>
-<p class="pie__fin">© 2026 Vidal Domínguez, Madrid. ${T('Esta web no usa cookies ni te sigue.', 'This website uses no cookies and does not track you.')}</p>
+<p class="pie__fin">© 2027 Vidal Domínguez, Madrid. ${T('Esta web no usa cookies ni te sigue.', 'This website uses no cookies and does not track you.')}</p>
 </footer>
 </body>
 </html>

@@ -6,11 +6,12 @@ Las páginas principales existen en español y en inglés; el recorrido de Nexus
 
 ## Proyectos
 
-- [Tino](https://egodivergente.com/tino/): cambios de turno para equipos de mañana, tarde y noche. Funcionando, con invitación. / [English](https://egodivergente.com/en/tino/)
-- [NoteShot](https://egodivergente.com/noteshot/): capturas con notas numeradas para personas y para IA. Android, gratis, licencia MIT. / [English](https://egodivergente.com/en/noteshot/)
+- [Tino](https://egodivergente.com/tino/): asistente con IA que organiza los turnos de un equipo y busca quién cubre a quién. Funcionando, con invitación. / [English](https://egodivergente.com/en/tino/)
+- [Nexus](https://egodivergente.com/nexus/): estudio de vídeo con IA para Android y Windows, de la idea al montaje. En desarrollo, sin descarga pública. / [English](https://egodivergente.com/en/nexus/)
+- [Brújula](https://egodivergente.com/brujula/): propuesta de intervención JITAI en salud digital sobre chemsex, con app Android y panel de consulta. Trabajo en grupo del Máster en Salud Digital de la UOC, calificado con sobresaliente; la app la desarrolló Vidal. Demostración con datos inventados: no es un producto sanitario y no se ha medido si ayuda a pacientes. / [English](https://egodivergente.com/en/brujula/)
+- [NoteShot](https://egodivergente.com/noteshot/): revisión visual de apps con notas numeradas sobre la captura. Android, gratis, licencia MIT. / [English](https://egodivergente.com/en/noteshot/)
 - [APK Explorer](https://egodivergente.com/apk-explorer/): recorre una app pantalla a pantalla y captura cada una. Android, gratis, licencia MIT. / [English](https://egodivergente.com/en/apk-explorer/)
-- [Brújula](https://egodivergente.com/brujula/): demostración de salud digital sobre chemsex, con datos inventados. No es un producto sanitario ni se ha evaluado. / [English](https://egodivergente.com/en/brujula/)
-- [Nexus](https://egodivergente.com/nexus/): estudio de vídeo con IA para Android y Windows. En desarrollo, sin descarga pública. / [English](https://egodivergente.com/en/nexus/)
+- Ego: sistema propio para que varios equipos y sus agentes de IA trabajen como uno solo. Uso propio, sin descarga.
 
 ## Cine
 
@@ -19,7 +20,6 @@ Las páginas principales existen en español y en inglés; el recorrido de Nexus
 ## Sobre Vidal
 
 - [Sobre mí](https://egodivergente.com/sobre-mi/): trayectoria como enfermero en España y Noruega, formación y forma de trabajar. / [English](https://egodivergente.com/en/about/)
-- [Parte de relevo](https://egodivergente.com/parte/): lo último de cada proyecto, con fecha. / [English](https://egodivergente.com/en/log/)
 
 ## Código
 

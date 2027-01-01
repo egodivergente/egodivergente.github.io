@@ -122,7 +122,7 @@ if (dedo && raton && !quieto) {
 
 /* ---------- Trazos que aparecen al llegar ---------- */
 const alLlegar = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('pinta'); alLlegar.unobserve(e.target); } }), { threshold: 0.3 });
-document.querySelectorAll('.hilo, .relevo, .rumbo').forEach((n) => alLlegar.observe(n.matches('.rumbo') ? n.parentElement : n));
+document.querySelectorAll('.hilo, .esquema, .rumbo').forEach((n) => alLlegar.observe(n.matches('.rumbo') ? n.parentElement : n));
 
 /* ---------- Cabecera: se aparta al bajar y vuelve al subir ---------- */
 const cab = document.querySelector('.cab'); let antes = scrollY;
@@ -172,15 +172,16 @@ document.querySelectorAll('[data-probador]').forEach((caja) => {
     m.addEventListener('click', (e) => { e.stopPropagation(); if (e.detail) filas()[marcas().indexOf(m)].querySelector('input').focus({ preventScroll: true }); });
     m.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -1.5], ArrowDown: [0, 1.5] }[e.key]; if (d) { e.preventDefault(); pon(m, parseFloat(m.style.left) + d[0], parseFloat(m.style.top) + d[1]); } });
   }
+  const quita = (q, m, f) => q.addEventListener('click', () => { m.remove(); f.remove(); escribe(); anade.focus({ preventScroll: true }); });
   function nueva(x, y) {
     if (marcas().length >= 6) return;
     const m = document.createElement('button'); m.type = 'button'; m.className = 'marca'; pon(m, x, y); prepara(m); lienzo.append(m);
     const f = document.createElement('li'), b = document.createElement('b'), i = document.createElement('input'), q = document.createElement('button');
     i.type = 'text'; i.maxLength = 90; i.placeholder = caja.dataset.nueva; i.addEventListener('input', escribe);
-    q.type = 'button'; q.className = 'quita'; q.textContent = '×'; q.setAttribute('aria-label', caja.dataset.quitar); q.addEventListener('click', () => { m.remove(); f.remove(); escribe(); anade.focus({ preventScroll: true }); });
+    q.type = 'button'; q.className = 'quita'; q.textContent = '×'; q.setAttribute('aria-label', caja.dataset.quitar); quita(q, m, f);
     f.append(b, i, q); notas.append(f); escribe(); i.focus({ preventScroll: true });
   }
-  marcas().forEach(prepara); notas.querySelectorAll('input').forEach((i) => i.addEventListener('input', escribe));
+  marcas().forEach((m, i) => { prepara(m); quita(filas()[i].querySelector('.quita'), m, filas()[i]); }); notas.querySelectorAll('input').forEach((i) => i.addEventListener('input', escribe));
   lienzo.addEventListener('click', (e) => { if (!e.target.closest('.marca')) nueva(...donde(e)); });
   anade.addEventListener('click', () => nueva(30 + marcas().length * 9, 24 + marcas().length * 8));
   const copia = caja.querySelector('[data-copia]'), rotulo = copia.textContent;

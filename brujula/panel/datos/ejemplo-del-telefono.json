@@ -1,0 +1,1074 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "timestamp": "2026-12-30T09:27:00Z",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:65138f2d-4029-5722-88bc-b00066aea227",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "animo-medio",
+       "display": "Ánimo medio autoinformado (0-10)"
+      }
+     ],
+     "text": "Ánimo medio autoinformado (0-10)"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": 5.3,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:d66fae15-5038-5aab-b324-4039f8dab855",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "impulso-medio",
+       "display": "Impulso de consumo medio autoinformado (0-10)"
+      }
+     ],
+     "text": "Impulso de consumo medio autoinformado (0-10)"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": 5.8,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:3c15d341-98ad-5ac7-b197-4d3bb4b17421",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "margen-medio",
+       "display": "Margen percibido medio autoinformado (0-10)"
+      }
+     ],
+     "text": "Margen percibido medio autoinformado (0-10)"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": 5.5,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:d5320360-61bd-50e9-a3dc-2066aa621a57",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "dias-con-registro-7d",
+       "display": "Días con registro en los últimos 7 días"
+      }
+     ],
+     "text": "Días con registro en los últimos 7 días"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": 100,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:651b8064-574c-5a73-933d-1602ec62c42c",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "dias-con-registro-desde-inicio",
+       "display": "Días con registro desde el primero"
+      }
+     ],
+     "text": "Días con registro desde el primero"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": 89,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:37c398ce-3c7f-5774-b6b3-982d98b6d3a9",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "registros-totales",
+       "display": "Registros completados"
+      }
+     ],
+     "text": "Registros completados"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 41
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:8c6a90d8-d0db-599b-970c-ef0edf75ea7a",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "pausas-de-calma",
+       "display": "Pausas de calma completadas"
+      }
+     ],
+     "text": "Pausas de calma completadas"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 16
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:13984959-bbdd-56a9-a11d-20131f30ed6f",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "reevaluaciones",
+       "display": "Reevaluaciones tras un momento intenso"
+      }
+     ],
+     "text": "Reevaluaciones tras un momento intenso"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 16
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:0ebd6a74-d0bb-5451-a242-16f40b2743df",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "reevaluaciones-con-menos-impulso",
+       "display": "Reevaluaciones en las que el impulso bajó"
+      }
+     ],
+     "text": "Reevaluaciones en las que el impulso bajó"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 15
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:89789bff-4594-59b1-93e6-eec119029cb7",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "cambio-impulso-tras-momento-intenso",
+       "display": "Cambio medio del impulso tras un momento intenso (puntos)"
+      }
+     ],
+     "text": "Cambio medio del impulso tras un momento intenso (puntos)"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": -2.1,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:45155eb7-48a8-5bbb-9c44-12683522d8e7",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "cambio-margen-tras-momento-intenso",
+       "display": "Cambio medio del margen tras un momento intenso (puntos)"
+      }
+     ],
+     "text": "Cambio medio del margen tras un momento intenso (puntos)"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueQuantity": {
+     "value": 1.4,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:9b31937d-4680-54df-b7cf-975fc86db819",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-recibidos",
+       "display": "Avisos recibidos"
+      }
+     ],
+     "text": "Avisos recibidos"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 17
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:5eba22d1-977b-5e5b-b907-ff219bc4d1a9",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-utiles",
+       "display": "Avisos valorados como útiles"
+      }
+     ],
+     "text": "Avisos valorados como útiles"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 7
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:bb6470ad-c454-5e77-bdb4-80d0eff19b3e",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-inoportunos",
+       "display": "Avisos valorados como en mal momento"
+      }
+     ],
+     "text": "Avisos valorados como en mal momento"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 5
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:44ae5da2-d6f8-57d3-b125-581b117cc9db",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-repetidos",
+       "display": "Avisos valorados como repetidos"
+      }
+     ],
+     "text": "Avisos valorados como repetidos"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 2
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:c2e76d25-e7e6-595c-bc65-95867affa279",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "semana-programa",
+       "display": "Semana del programa (de 12)"
+      }
+     ],
+     "text": "Semana del programa (de 12)"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueInteger": 4
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:fbdaf310-59ce-5ad0-bb0f-4b2b0fda69fe",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "meta",
+       "display": "Meta elegida"
+      }
+     ],
+     "text": "Meta elegida"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueString": "Tomarme una pausa"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:3188b505-a841-5b5d-8d1d-21d539c2a18d",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "primer-registro",
+       "display": "Fecha del primer registro"
+      }
+     ],
+     "text": "Fecha del primer registro"
+    },
+    "effectiveDateTime": "2026-12-30T09:27:00Z",
+    "valueDateTime": "2026-12-02T09:20:00Z"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:dd6d4dad-688d-57be-891f-3ebc2a73faea",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "animo-medio",
+       "display": "Ánimo medio autoinformado (0-10)"
+      }
+     ],
+     "text": "Ánimo medio autoinformado (0-10)"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueQuantity": {
+     "value": 5.4,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f251f894-ca43-50ac-a18b-d6583b22abba",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "impulso-medio",
+       "display": "Impulso de consumo medio autoinformado (0-10)"
+      }
+     ],
+     "text": "Impulso de consumo medio autoinformado (0-10)"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueQuantity": {
+     "value": 5.5,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:287fbb87-d981-5bee-9525-ecfe21d85fb6",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "margen-medio",
+       "display": "Margen percibido medio autoinformado (0-10)"
+      }
+     ],
+     "text": "Margen percibido medio autoinformado (0-10)"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueQuantity": {
+     "value": 5.3,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:98469eef-42fd-5a8e-afd1-2b7a847ee5fa",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "registros-totales",
+       "display": "Registros completados"
+      }
+     ],
+     "text": "Registros completados"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 21
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:ff02f298-852e-5054-a660-26df81bd8e39",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "pausas-de-calma",
+       "display": "Pausas de calma completadas"
+      }
+     ],
+     "text": "Pausas de calma completadas"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 7
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:fba3e82e-820c-51bc-935e-85c7cab1d1ec",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "reevaluaciones",
+       "display": "Reevaluaciones tras un momento intenso"
+      }
+     ],
+     "text": "Reevaluaciones tras un momento intenso"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 8
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:230f7dde-99d7-573d-9630-a694ca0e7eab",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "reevaluaciones-con-menos-impulso",
+       "display": "Reevaluaciones en las que el impulso bajó"
+      }
+     ],
+     "text": "Reevaluaciones en las que el impulso bajó"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 7
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:7410c1a4-a06c-526b-b94a-0dca4600fd38",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "cambio-impulso-tras-momento-intenso",
+       "display": "Cambio medio del impulso tras un momento intenso (puntos)"
+      }
+     ],
+     "text": "Cambio medio del impulso tras un momento intenso (puntos)"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueQuantity": {
+     "value": -2.0,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:7ed6c3b7-be68-58d0-aea4-5c99cdfb0104",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "cambio-margen-tras-momento-intenso",
+       "display": "Cambio medio del margen tras un momento intenso (puntos)"
+      }
+     ],
+     "text": "Cambio medio del margen tras un momento intenso (puntos)"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueQuantity": {
+     "value": 1.5,
+     "unit": "puntos",
+     "system": "http://unitsofmeasure.org",
+     "code": "{score}"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:a31bf13d-0bf1-566b-b296-55feeb6e131e",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-recibidos",
+       "display": "Avisos recibidos"
+      }
+     ],
+     "text": "Avisos recibidos"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 8
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:de5c9f2c-530c-536b-9135-c89eaca4d003",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-utiles",
+       "display": "Avisos valorados como útiles"
+      }
+     ],
+     "text": "Avisos valorados como útiles"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 5
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:8cd431ba-0b44-556c-b6ce-221097a6e64c",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-inoportunos",
+       "display": "Avisos valorados como en mal momento"
+      }
+     ],
+     "text": "Avisos valorados como en mal momento"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 0
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:01412294-a85a-522d-bf9a-8382e8288f65",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "avisos-repetidos",
+       "display": "Avisos valorados como repetidos"
+      }
+     ],
+     "text": "Avisos valorados como repetidos"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueInteger": 1
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:ccde519d-2ae0-5713-bb03-fdb2fd252685",
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "survey",
+        "display": "Survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/brujula/CodeSystem/resumen-pactado",
+       "code": "dias-con-registro",
+       "display": "Días con registro en el periodo"
+      }
+     ],
+     "text": "Días con registro en el periodo"
+    },
+    "effectivePeriod": {
+     "start": "2026-12-16T09:20:00Z",
+     "end": "2026-12-30T09:27:00Z"
+    },
+    "valueQuantity": {
+     "value": 93,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   }
+  }
+ ]
+}

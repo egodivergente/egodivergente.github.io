@@ -9,7 +9,7 @@ for (const f of readdirSync(new URL('contenido/', RAIZ)).filter((x) => x.endsWit
   if (m.inicio) paginas.inicio = m.inicio;
 }
 const guarda = (r, s) => { const u = new URL(r.replace(/^\//, ''), RAIZ); mkdirSync(new URL('.', u), { recursive: true }); writeFileSync(u, s); };
-const publicas = Object.keys(RUTAS).filter((id) => id !== 'error' && paginas[id] && (visible(id) || ['inicio', 'cine', 'sobre', 'parte'].includes(id)));
+const publicas = Object.keys(RUTAS).filter((id) => id !== 'error' && paginas[id] && (visible(id) || ['inicio', 'cine', 'sobre'].includes(id)));
 // La fecha del mapa del sitio solo cambia en las páginas que cambian de verdad.
 const hoy = new Date().toISOString().slice(0, 10);
 const lee = (r) => { const u = new URL(r.replace(/^\//, ''), RAIZ); return existsSync(u) ? readFileSync(u, 'utf8') : ''; };

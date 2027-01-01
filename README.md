@@ -13,17 +13,16 @@ HTML, CSS y JavaScript sin frameworks ni dependencias. GitHub Pages publica lo q
 | Archivo | Para qué |
 | --- | --- |
 | `contenido/proyectos.json` | Qué proyectos se ven, su estado y su versión. Con `"publicar": false` desaparecen de la portada, del pie y del mapa del sitio |
-| `contenido/parte.json` | Las novedades. Una entrada con `"publicar": false` es un borrador |
 | `contenido/inicio.mjs`, `contenido/paginas.mjs` | Los textos y la composición de cada página |
 | `assets/web/` | Estilos, movimiento, demostraciones, fuentes, imágenes y vídeos |
 
-Este repositorio es público: un borrador no sale en la web, pero aquí se puede leer. No escribas nada que no pueda leer cualquiera.
+Este repositorio es público: un proyecto oculto no sale en la web, pero aquí se puede leer. No escribas nada que no pueda leer cualquiera.
 
-No edites los `index.html` a mano: se generan. Son excepción `noteshot/privacidad/`, `apk-explorer/privacidad/` y `portfolio/`.
+No edites los `index.html` a mano: se generan. Son excepción `noteshot/privacidad/`, `apk-explorer/privacidad/`, `portfolio/` y `brujula/panel/`, que es el panel de consulta de Brújula con pacientes inventados.
 
-## Novedades
+## Versiones
 
-La acción `Versiones nuevas` mira cada lunes si NoteShot o APK Explorer han publicado versión. Si la hay, prepara la rama `propuesta/versiones` y abre un aviso; nunca escribe en `main`. Los proyectos privados no se consultan: sus novedades se añaden a `parte.json` como borrador.
+La acción `Versiones nuevas` mira cada lunes si NoteShot o APK Explorer han publicado versión. Si la hay, prepara la rama `propuesta/versiones` y abre un aviso; nunca escribe en `main`. Los proyectos privados no se consultan: su versión se cambia a mano en `contenido/proyectos.json`.
 
 ## La marca
 

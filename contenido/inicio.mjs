@@ -1,19 +1,5 @@
 // Portada, en español y en inglés.
-import { pagina, img, movil, clip, estado, boton, ext, ruta, visible, pro, entradas, fecha, CORREO, ENLACES, ESTADOS, DOMINIO } from '../herramientas/piezas.mjs';
-
-export function parteCorto(L) {
-  const vistos = new Set();
-  return entradas.filter((e) => e.publicar && e.proyecto !== 'web' && visible(e.proyecto) && !vistos.has(e.proyecto) && vistos.add(e.proyecto));
-}
-export function filaParte(e, L, h = 'h3') {
-  const T = (es, en) => (L === 'es' ? es : en), p = pro(e.proyecto), t = e[L];
-  return `<li class="fila">
-<${h}>${p ? p.nombre : T('Esta web', 'This website')}</${h}>
-<time datetime="${e.fecha}">${fecha(e.fecha, L, true)}</time>
-<p>${t.hecho}</p>
-${t.falta ? `<p class="fila__falta"><span>${T('Falta', 'To do')}</span> ${t.falta}</p>` : ''}
-</li>`;
-}
+import { pagina, img, movil, clip, estado, boton, ext, ruta, visible, CORREO, ENLACES, DOMINIO } from '../herramientas/piezas.mjs';
 
 export const persona = {
   '@type': 'Person', '@id': `${DOMINIO}/#vidal`, name: 'Vidal Domínguez', url: `${DOMINIO}/`,
@@ -32,16 +18,39 @@ export const RUMBO = `<svg class="rumbo" viewBox="-200 -200 400 400" aria-hidden
 <text y="-122" text-anchor="middle">N</text><text y="138" text-anchor="middle">S</text><text x="130" y="8" text-anchor="middle">E</text><text x="-130" y="8" text-anchor="middle">O</text>
 <g class="rumbo__aguja"><path d="M0 -128L17 0L0 12L-17 0Z" fill="#e59a3c"/><path d="M0 128L17 0L0 -12L-17 0Z" fill="#efe8da"/><circle r="9" fill="#0b1f27"/></g></svg>`;
 
+/* El logo de Ego y el esquema de cómo se reparte el trabajo. Es genérico a propósito: no describe equipos concretos. */
+const TRAZO_EGO = 'M13,35C23,35 38,31 47,24C54,18 50,10 41,10C26,10 13,23 13,36C13,48 21,54 33,54C41,54 49,50 54,44';
+const LOGO_EGO = `<svg class="ego__logo" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="ego-f" x2="0" y2="1"><stop stop-color="#33456b"/><stop offset="1" stop-color="#1d2740"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#ego-f)"/><path transform="translate(22 22)" d="${TRAZO_EGO}" fill="none" stroke="#e2b85c" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function esquema(L) {
+  const T = (es, en) => (L === 'es' ? es : en);
+  const equipos = [[92, T('Móvil', 'Phone')], [280, T('Servidor', 'Server')], [468, T('Ordenador', 'Computer')]];
+  return `<figure class="esquema">
+<svg viewBox="0 0 560 640" role="img" aria-label="${T('Esquema de Ego: el móvil habla con un servidor central, y el servidor con los agentes de IA de cada equipo', 'Ego diagram: the phone talks to a central server, and the server talks to the AI agents on each machine')}">
+<g class="esquema__hilos" fill="none" stroke-width="9" stroke-linecap="round">
+<path pathLength="1" d="M277 112C283 140 275 164 281 196" stroke="#ff6a00"/>
+<path pathLength="1" d="M206 372C160 408 108 418 94 476" stroke="#0f9ea8"/>
+<path pathLength="1" d="M281 404C275 428 285 448 280 476" stroke="#ff6a00"/>
+<path pathLength="1" d="M354 372C402 406 452 420 466 476" stroke="#0f9ea8"/>
+</g>
+<g class="esquema__caja"><rect x="130" y="8" width="300" height="100" rx="26"/><text x="280" y="52">${T('Mi móvil', 'My phone')}</text><text class="flojo" x="280" y="84">${T('encargos y avisos', 'jobs and alerts')}</text></g>
+<g class="esquema__centro"><rect x="92" y="200" width="376" height="200" rx="46"/><path transform="translate(244 218) scale(1.12)" d="${TRAZO_EGO}" fill="none" stroke="#e2b85c" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><text x="280" y="332">${T('Servidor central', 'Central server')}</text><text class="flojo" x="280" y="366">${T('cola, contexto y permisos', 'queue, context, permissions')}</text></g>
+${equipos.map(([x, t]) => `<g class="esquema__caja"><rect x="${x - 84}" y="480" width="168" height="100" rx="26"/><text x="${x}" y="524">${t}</text><text class="flojo" x="${x}" y="556">${T('agentes', 'agents')}</text></g>`).join('')}
+</svg></figure>`;
+}
+
+export const NOTA_MASTER = (L) => (L === 'es'
+  ? 'Trabajo en grupo del Máster en Salud Digital de la UOC, calificado con <strong>sobresaliente</strong>. La evaluación incluyó la app, que desarrollé yo.'
+  : 'Group project for UOC’s Digital Health master’s, graded <strong>sobresaliente</strong> (outstanding). The assessment included the app, which I built.');
+
 export function inicio(L) {
   const T = (es, en) => (L === 'es' ? es : en), s = L === 'en' ? '-en' : '';
-  const casa = ruta('inicio', L);
 
   const portada = `<section class="portada">
 <canvas class="portada__pintura" aria-hidden="true"></canvas>
 <canvas class="portada__dedo" aria-hidden="true"></canvas>
 <div class="portada__texto">
-<h1>${T('Soy enfermero. <span>Cuando algo me estorba, hago una&nbsp;app.</span>', 'I’m a nurse. <span>When something gets in my way, I build an&nbsp;app.</span>')}</h1>
-<p>${T('Me llamo Vidal Domínguez y vivo en Madrid. Diseño y programo herramientas con IA, empezando por las que echo en falta en el trabajo.', 'My name is Vidal Domínguez and I live in Madrid. I design and code tools with AI, starting with the ones I miss at work.')}</p>
+<h1>${T('Soy enfermero. <span>La app que me falta, la&nbsp;hago.</span>', 'I’m a nurse. <span>When an app is missing, I&nbsp;build&nbsp;it.</span>')}</h1>
+<p>${T('Me llamo Vidal Domínguez y vivo en Madrid. Curso el Máster en Salud Digital de la UOC. Diseño y programo herramientas con IA, empezando por las que echo en falta en el trabajo.', 'My name is Vidal Domínguez and I live in Madrid. I’m taking the Digital Health master’s at UOC. I design and code tools with AI, starting with the ones I miss at work.')}</p>
 <p class="portada__ir">${boton('#proyectos', T('Ver lo que hago', 'See what I make'), 'boton--tinta')}<a class="enlace" href="#contacto">${T('Contacto', 'Contact')}</a></p>
 </div>
 <figure class="portada__foto">
@@ -59,13 +68,13 @@ export function inicio(L) {
 
   const verbos = [
     ['tino', T('cubrir a un compañero', 'cover for a colleague'), 'tino-tres'],
+    ['nexus', T('seguir un caso hasta el final', 'follow a case to the end'), 'nexus-cut-agente'],
+    ['brujula', T('avisar a tiempo', 'call for help in time'), 'brujula-tour-6'],
     ['noteshot', T('dejarlo todo anotado', 'write everything down'), 'noteshot-nota' + s],
     ['apk-explorer', T('hacer la ronda', 'do the rounds'), 'apk-galeria' + s],
-    ['brujula', T('avisar a tiempo', 'call for help in time'), 'brujula-tour-6'],
-    ['nexus', T('seguir un caso hasta el final', 'follow a case to the end'), '/assets/img/m-lanzadera.webp'],
     ['ego', T('pasar el relevo', 'hand over'), null],
   ].filter(([id]) => visible(id));
-  const enl = verbos.map(([id, t, f]) => `<a href="#${id}"${f ? ` data-foto="${f.startsWith('/') ? f : `/assets/web/img/${f}.webp`}"` : ''}>${t}</a>`);
+  const enl = verbos.map(([id, t, f]) => `<a href="#${id}"${f ? ` data-foto="/assets/web/img/${f}.webp"` : ''}>${t}</a>`);
   const lista = enl.slice(0, -1).join(', ') + T(' y ', ' and ') + enl.at(-1);
   const hilo = `<section class="hilo" aria-label="${T('Lo que une mis proyectos', 'What ties my projects together')}">
 <p>${T('En una planta de hospital se aprende a', 'On a hospital ward you learn to')} ${lista}. ${T('Mis proyectos hacen eso mismo, con software.', 'My projects do the same things, in software.')}</p>
@@ -76,14 +85,14 @@ export function inicio(L) {
 <div class="pro__texto">
 <p class="verbo">${T('Cubrir a un compañero', 'Cover for a colleague')}</p>
 <h2 style="view-transition-name:t-tino">Tino</h2>
-<p class="lema">${T('Pides librar un día y te busca quién te lo cubre.', 'Ask for a day off and it finds someone to cover you.')}</p>
-<p>${T('Cada persona del equipo marca qué días necesita librar y cuáles puede trabajar. Tino cruza los calendarios y propone el cambio, también entre tres. Nada es firme hasta que lo aceptan todos.', 'Everyone on the team marks the days they need off and the ones they can work. Tino compares the calendars and proposes the swap, even between three people. Nothing is final until everyone says yes.')}</p>
+<p class="lema">${T('El asistente con IA que te organiza los turnos. Y de paso, la vida.', 'The AI assistant that sorts out your shifts. And, while it’s at it, your life.')}</p>
+<p>${T('Le dices qué día necesitas librar y te busca quién te lo cubre, también con cambios entre tres. Le escribes como a un compañero; las cuentas salen de los calendarios del equipo y de reglas fijas. Nada es firme hasta que lo aceptan todos.', 'Tell him which day you need off and he finds who can cover it, even with three-way swaps. You write to him as you would to a colleague; the maths comes from the team’s calendars and fixed rules. Nothing is final until everyone says yes.')}</p>
 ${estado('tino', L)}
 <p class="pro__ir">${boton(ruta('tino', L), T('Conocer a Tino', 'Meet Tino'), 'boton--tinta')}</p>
 </div>
 <div class="pro__escena">
 ${img('zorro-malote', T('Tino, el zorro de la app, con chaleco de enfermero', 'Tino, the app’s fox, in a nurse’s vest'), { clase: 'zorro' })}
-<figure>${clip(L, { video: 'tino-charla.mp4', cartel: 'cartel-tino', w: 640, h: 1386, movil: true, alt: T('Conversación con Tino: pide librar el sábado 2 de enero y propone un cambio con Ivan y otro entre tres', 'A chat with Tino: asking for Saturday 2 January off, it proposes a swap with Ivan and another between three people') })}
+<figure>${clip(L, { video: 'tino-charla.mp4', cartel: 'cartel-tino', w: 640, h: 1386, movil: true, alt: T('Conversación con Tino: pide librar el sábado 2 de enero y propone un cambio con Ivan y otro entre tres', 'A chat with Tino: asking for Saturday 2 January off, he proposes a swap with Ivan and another between three people') })}
 <figcaption>${T('Grabación de la app con un equipo inventado.', 'Recorded in the app with a made-up team. The app is in Spanish.')}</figcaption></figure>
 </div>
 </article>` : '';
@@ -93,8 +102,8 @@ ${img('zorro-malote', T('Tino, el zorro de la app, con chaleco de enfermero', 'T
 <div class="pro__texto">
 <p class="verbo">${T('Dejarlo todo anotado', 'Write everything down')}</p>
 <h2 style="view-transition-name:t-noteshot">NoteShot</h2>
-<p class="lema">${T('Señala en la pantalla qué hay que cambiar y pásaselo a quien lo arregla.', 'Point at the screen, say what should change and pass it to whoever fixes it.')}</p>
-<p>${T('Capturas, pones números, escribes una nota en cada uno y lo exportas todo junto: a una persona o a una IA. Pruébalo aquí mismo: toca la captura.', 'Take a capture, drop numbers on it, write a note for each one and export the lot, for a person or an AI. Try it right here: tap the capture.')}</p>
+<p class="lema">${T('Revisión visual de apps: cada cambio, señalado en su sitio.', 'Visual review for apps: every change, marked right where it goes.')}</p>
+<p>${T('Capturas la pantalla, pones un número donde algo falla y escribes qué hay que cambiar. Sale una guía en PDF o un ZIP ordenado, listo para quien lo arregla. Pruébalo aquí mismo: toca la captura.', 'Capture the screen, drop a number where something is off and write what should change. Out comes a PDF guide or a tidy ZIP, ready for whoever fixes it. Try it right here: tap the capture.')}</p>
 ${estado('noteshot', L)}
 <p class="pro__ir">${boton('https://github.com/egodivergente/noteshot-app/releases/latest', T('Descargar para Android', 'Download for Android'), 'boton--tinta')}<a class="enlace" href="${ruta('noteshot', L)}">${T('Cómo funciona', 'How it works')}</a></p>
 </div>
@@ -108,7 +117,7 @@ ${probador(L)}
     exportar: T('Revisión antes de compartir', 'Review before sharing'),
   };
   const apk = visible('apk-explorer') ? `<article class="pro pro--apk" id="apk-explorer">
-<i class="borde borde--3" aria-hidden="true"></i>
+<i class="borde borde--2" aria-hidden="true"></i>
 <div class="pro__texto">
 <p class="verbo">${T('Hacer la ronda', 'Do the rounds')}</p>
 <h2 style="view-transition-name:t-apk-explorer">APK Explorer</h2>
@@ -126,43 +135,51 @@ ${estado('apk-explorer', L)}
 <div class="pro__texto">
 <p class="verbo">${T('Avisar a tiempo', 'Call for help in time')}</p>
 <h2 style="view-transition-name:t-brujula">Brújula</h2>
-<p class="lema">${T('Ofrece ayuda en el momento difícil y, si no basta, te pone delante a una persona.', 'It offers help at the hard moment and, if that is not enough, puts a person in front of you.')}</p>
-<p>${T('Es una propuesta para quienes quieren dejar de consumir en contextos de chemsex. Cada aviso enseña la regla que lo produjo y todo se queda en el teléfono. Detrás hay un panel para la consulta, con un servidor sanitario FHIR en Azure.', 'A proposal for people who want to stop using drugs in chemsex settings. Every alert shows the rule behind it, and everything stays on the phone. Behind it sits a dashboard for the clinic, with a FHIR health data server on Azure.')}</p>
+<p class="lema">${T('Propuesta de intervención JITAI en salud digital.', 'A proposal for a JITAI, a <span class="junto">just-in-time</span> intervention in digital health.')}</p>
+<p>${T('Una JITAI es una ayuda que se adapta a la persona y llega en el momento justo. Esta acompaña a quien quiere dejar de consumir en contextos de chemsex: cada aviso enseña la regla que lo produjo y, si no basta, propone hablar con alguien. Con su permiso, la enfermera sigue la evolución desde un panel de consulta.', 'A JITAI is support that adapts to the person and arrives at the right moment. This one is for people who want to stop using drugs in chemsex settings: every alert shows the rule behind it and, if that is not enough, it suggests talking to someone. With their permission, the nurse follows how things are going on a clinic dashboard.')}</p>
+<p>${NOTA_MASTER(L)}</p>
 ${estado('brujula', L)}
-<p class="pro__ir">${boton(ruta('brujula', L), T('Ver cómo decide', 'See how it decides'), 'boton--claro')}</p>
+<p class="pro__ir">${boton(ruta('brujula', L), T('Ver cómo decide', 'See how it decides'), 'boton--tinta')}<a class="enlace" href="/brujula/panel/">${T('Probar el panel', 'Try the dashboard (in Spanish)')}</a></p>
 </div>
 </article>` : '';
 
+  const montaje = [
+    ['agente-inicio', T('Le cuentas la idea al agente', 'Tell the agent your idea')],
+    ['storyboard', T('Ordenas los planos de cada escena', 'Line up the shots in each scene')],
+    ['lanzadera', T('Describes el plano y ves lo que cuesta antes de generarlo', 'Describe the shot and see its cost before generating')],
+    ['biblioteca', T('Encuentras todo lo que has generado', 'Find everything you have generated')],
+    ['cut-timeline', T('Montas en varias pistas', 'Edit across several tracks')],
+    ['cut-agente', T('Pides cambios dentro del editor, y se pueden deshacer', 'Ask for changes inside the editor, and undo them')],
+    ['exportar', T('Exportas en 1080p desde el teléfono', 'Export in 1080p from the phone')],
+  ];
   const nexus = visible('nexus') ? `<article class="pro pro--nexus" id="nexus">
 <i class="borde borde--2" aria-hidden="true"></i>
 <div class="pro__texto">
 <p class="verbo">${T('Seguir un caso hasta el final', 'Follow a case to the end')}</p>
 <h2 style="view-transition-name:t-nexus">Nexus</h2>
-<p class="lema">${T('Del guion al montaje sin cambiar de programa.', 'From script to final cut without switching programs.')}</p>
-<p>${T('Un estudio de vídeo con IA para Android y Windows. Guion, imagen, vídeo, audio y montaje comparten el mismo proyecto, y un agente trabaja dentro de él.', 'A video studio with AI for Android and Windows. Script, image, video, audio and editing share one project, and an agent works inside it.')}</p>
+<p class="lema">${T('De la idea al montaje, en un mismo estudio.', 'From the idea to the final cut, in one studio.')}</p>
+<p>${T('Un estudio de vídeo con IA para Android y Windows. Escribes el guion, generas imagen, vídeo y audio con modelos de varias empresas y lo montas todo en el mismo proyecto. Un agente trabaja contigo de principio a fin.', 'A video studio with AI for Android and Windows. You write the script, generate images, video and audio with models from several companies, and edit it all in the same project. An agent works with you from start to finish.')}</p>
 ${estado('nexus', L)}
-<p class="pro__ir">${boton(ruta('nexus', L), T('Verlo por dentro', 'Look inside'), 'boton--tinta')}</p>
+<p class="pro__ir">${boton(ruta('nexus', L), T('Verlo por dentro', 'Look inside'), 'boton--claro')}<a class="enlace" href="/nexus-showcase/">${T('Todas las pantallas', 'Every screen (in Spanish)')}</a></p>
 </div>
 <div class="pro__escena">
 <div class="pantalla">${img('/assets/img/nexus-desktop.webp', T('Nexus en Windows, con el catálogo de modelos de imagen y vídeo', 'Nexus on Windows, showing the catalogue of image and video models'))}</div>
-${movil('/assets/img/m-lanzadera.webp', T('Nexus en el móvil: un plano listo para generar, con su coste a la vista', 'Nexus on a phone: a shot ready to generate, with its cost in view'))}
+${movil('nexus-cut-clip', T('Editor de Nexus en el móvil, con un clip seleccionado en la línea de tiempo', 'The Nexus editor on a phone, with a clip selected on the timeline'))}
 </div>
+<ol class="ronda" tabindex="0" aria-label="${T('Un vídeo en Nexus, de principio a fin', 'A video in Nexus, start to finish')}">${montaje.map(([n, t]) => `<li>${movil(`nexus-${n}`, '')}<p>${t}</p></li>`).join('')}</ol>
 </article>` : '';
 
   const ego = visible('ego') ? `<article class="ego" id="ego">
+<i class="borde borde--3" aria-hidden="true"></i>
 <div class="ego__texto">
 <p class="verbo">${T('Pasar el relevo', 'Hand over')}</p>
-<h2>Ego</h2>
-<p class="lema">${T('Varios agentes de IA en varios equipos, pasándose el trabajo como en un cambio de turno.', 'Several AI agents on several machines, handing work over like a change of shift.')}</p>
-<p>${T('Lo manejo desde un chat en el móvil. Es para mí, y con él coordino el resto de proyectos. Esta web, por ejemplo: la montó uno de mis agentes desde un teléfono; yo decido qué se publica.', 'I run it from a chat on my phone. It is for my own use, and I coordinate the other projects with it. This website, for instance: one of my agents built it from a phone, and I decide what gets published.')}</p>
+<h2>${LOGO_EGO}Ego</h2>
+<p class="lema">${T('Arquitectura de sistemas e interconectividad.', 'Systems architecture and interconnectivity.')}</p>
+<p>${T('Mi propio sistema para que varios equipos y sus agentes de IA trabajen como uno solo. Encargo algo desde el móvil; el servidor lo reparte, guarda el contexto y me avisa cuando la decisión es mía.', 'My own system for making several machines and their AI agents work as one. I assign something from my phone; the server shares it out, keeps the context and tells me when the decision is mine.')}</p>
+<p>${T('App nativa con Kotlin y Jetpack Compose, servidor en Python con SQLite y un nodo ligero en cada equipo.', 'Native app in Kotlin and Jetpack Compose, server in Python with SQLite, and a light node on each machine.')}</p>
 ${estado('ego', L)}
 </div>
-<ol class="relevo">
-<li><b>${T('Móvil', 'Phone')}</b> ${T('recibe el encargo y lo reparte', 'takes the job and splits it up')}</li>
-<li><b>${T('Servidor', 'Server')}</b> ${T('investiga y guarda el contexto', 'does the research and keeps the context')}</li>
-<li><b>${T('Ordenador', 'Computer')}</b> ${T('hace el trabajo pesado', 'does the heavy lifting')}</li>
-<li><b>${T('Otro móvil', 'Another phone')}</b> ${T('prueba el resultado', 'tests the result')}</li>
-</ol>
+${esquema(L)}
 </article>` : '';
 
   const cine = `<section class="cine" id="cine">
@@ -173,13 +190,6 @@ ${clip(L, { video: 'madrid.mp4', videoMovil: 'madrid-movil.mp4', cartel: 'cartel
 <p>${T('Corto de animación que hice con IA. Mejor película de animación y segundo premio del I Festival Sin Cámara, 2026.', 'An animated short I made with AI. Best animated film and second prize at the first Sin Cámara festival, 2026.')}</p>
 <p class="pro__ir">${boton(ENLACES.madrid, T('Ver el corto', 'Watch the film'), 'boton--claro')}<a class="enlace" href="${ruta('cine', L)}">${T('Más vídeo', 'More film work')}</a></p>
 </div>
-</section>`;
-
-  const filas = parteCorto(L);
-  const parte = `<section class="parte" id="parte">
-<header><h2>${T('Parte de relevo', 'Handover notes')}</h2><p>${T('Al cambiar de turno se deja escrito qué se ha hecho y qué falta. Aquí también.', 'At the end of a shift you write down what was done and what is still to do. Same here.')}</p></header>
-<ul class="filas">${filas.map((e) => filaParte(e, L)).join('')}</ul>
-<p><a class="enlace" href="${ruta('parte', L)}">${T('El parte completo', 'The full log')}</a></p>
 </section>`;
 
   const sobre = `<section class="yo">
@@ -193,26 +203,33 @@ ${clip(L, { video: 'madrid.mp4', videoMovil: 'madrid-movil.mp4', cartel: 'cartel
 
   return pagina(L, 'inicio', {
     titulo: T('Vidal Domínguez, enfermero que hace software | egodivergente', 'Vidal Domínguez, a nurse who builds software | egodivergente'),
-    desc: T('Enfermero en Madrid. Diseño y programo apps con IA: Tino, NoteShot, APK Explorer, Brújula y Nexus. También hago cine de animación.', 'A nurse in Madrid. I design and code apps with AI: Tino, NoteShot, APK Explorer, Brújula and Nexus. I also make animated films.'),
+    desc: T('Enfermero en Madrid. Diseño y programo apps con IA: Tino, Nexus, Brújula, NoteShot y APK Explorer. También hago cine de animación.', 'A nurse in Madrid. I design and code apps with AI: Tino, Nexus, Brújula, NoteShot and APK Explorer. I also make animated films.'),
     clase: 'p-inicio',
     ld: [{ '@graph': [persona, { '@type': 'WebSite', '@id': `${DOMINIO}/#web`, url: `${DOMINIO}/`, name: 'egodivergente', inLanguage: ['es', 'en'], publisher: { '@id': `${DOMINIO}/#vidal` } }] }],
     prisa: `<link rel="preload" as="image" href="/assets/web/img/retrato-900.webp" imagesrcset="/assets/web/img/retrato-560.webp 560w, /assets/web/img/retrato-900.webp 900w" imagesizes="(min-width: 60rem) 56vw, 110vw">\n`,
-    cuerpo: `${portada}\n${hilo}\n<div class="proyectos" id="proyectos">\n${tino}\n${noteshot}\n${apk}\n${brujula}\n${nexus}\n${ego}\n</div>\n${cine}\n${parte}\n${sobre}\n${contacto(L)}`,
+    cuerpo: `${portada}\n${hilo}\n<div class="proyectos" id="proyectos">\n${tino}\n${nexus}\n${brujula}\n${noteshot}\n${apk}\n${ego}\n</div>\n${cine}\n${sobre}\n${contacto(L)}`,
   });
 }
 
-/** Demostración de NoteShot: se marca una captura real y sale el mismo texto que comparte la app. */
+/** Demostración de NoteShot: se marca una captura y sale el mismo texto que comparte la app. La app de plantas es inventada. */
 export function probador(L) {
-  const T = (es, en) => (L === 'es' ? es : en);
-  return `<div class="probador" data-probador data-nueva="${T('Escribe qué cambiarías aquí', 'Write what you would change here')}" data-quitar="${T('Quitar la marca', 'Remove mark')}" data-titulo="${T('Calendario de enero', 'January calendar')}" data-copiado="${T('Copiado', 'Copied')}">
-<div class="probador__lienzo movil" data-lienzo>${img('tino-calendario', T('Calendario de enero en Tino, con las noches en azul y el sábado 16 marcado en rojo', 'January calendar in Tino, with night shifts in blue and Saturday 16 outlined in red'))}
-<button class="marca" type="button" style="left:75%;top:51%" aria-label="${T('Marca 1. Muévela con las flechas', 'Mark 1. Move it with the arrow keys')}">1</button></div>
+  const T = (es, en) => (L === 'es' ? es : en), s = L === 'en' ? '-en' : '';
+  const titulo = T('Mis plantas', 'My plants');
+  const notas = [
+    [88, 18.7, T('Pone 3 y son 2', 'It says 3, it’s 2')],
+    [86, 39.5, T('Alinear este botón', 'Line this button up')],
+    [66, 60, T('Falta la fecha', 'The date is missing')],
+  ];
+  const quitar = T('Quitar la marca', 'Remove mark');
+  return `<div class="probador" data-probador data-nueva="${T('Escribe qué cambiarías aquí', 'Write what you would change here')}" data-quitar="${quitar}" data-titulo="${titulo}" data-copiado="${T('Copiado', 'Copied')}">
+<div class="probador__lienzo movil" data-lienzo>${img('noteshot-plantas' + s, T('App inventada para regar plantas, con tres fallos: un número que no cuadra, un botón descolocado y una fecha que falta', 'A made-up plant watering app with three faults: a number that doesn’t add up, a misplaced button and a missing date'))}
+${notas.map(([x, y], i) => `<button class="marca" type="button" style="left:${x}%;top:${y}%" aria-label="${T(`Marca ${i + 1}. Muévela con las flechas`, `Mark ${i + 1}. Move it with the arrow keys`)}">${i + 1}</button>`).join('')}</div>
 <div class="probador__notas">
-<ol data-notas><li><b>1</b><input type="text" maxlength="90" value="${T('Que se vea mejor este día', 'Make this day easier to spot')}" aria-label="${T('Nota de la marca 1', 'Note for mark 1')}"></li></ol>
+<ol data-notas>${notas.map(([, , n], i) => `<li><b>${i + 1}</b><input type="text" maxlength="90" value="${n}" aria-label="${T(`Nota de la marca ${i + 1}`, `Note for mark ${i + 1}`)}"><button class="quita" type="button" aria-label="${quitar}">×</button></li>`).join('')}</ol>
 <button class="enlace" type="button" data-anade>${T('Añadir una marca', 'Add a mark')}</button>
 <div class="probador__sale"><p>${T('Así le llega a quien lo arregla:', 'This is what the other side gets:')}</p>
-<pre data-sale>1. ${T('Calendario de enero', 'January calendar')}
-   ① ${T('Que se vea mejor este día', 'Make this day easier to spot')}</pre>
+<pre data-sale>1. ${titulo}
+${notas.map(([, , n], i) => `   ${'①②③'[i]} ${n}`).join('\n')}</pre>
 <button class="enlace" type="button" data-copia>${T('Copiar el texto', 'Copy the text')}</button></div>
 </div>
 </div>`;
@@ -223,7 +240,7 @@ export function contacto(L) {
   return `<section class="contacto" id="contacto">
 <canvas class="contacto__pintura" aria-hidden="true"></canvas>
 <div class="contacto__dentro">
-<h2>${T('¿Qué te estorba?', 'What’s in your way?')}</h2>
+<h2>${T('¿Qué te falta?', 'What are you missing?')}</h2>
 <div class="contacto__caja" data-recado data-copiado="${T('Copiado. Pégalo en el mensaje de LinkedIn.', 'Copied. Paste it into your LinkedIn message.')}">
 <label for="recado">${T('Cuéntamelo en una frase', 'Tell me in one sentence')}</label>
 <textarea id="recado" rows="2" placeholder="${T('En mi servicio perdemos media hora al día con…', 'On my ward we lose half an hour a day to…')}"></textarea>

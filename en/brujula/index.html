@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Brújula, help at the hard moment | Vidal Domínguez</title>
-<meta name="description" content="A digital health demo about chemsex: alerts with rules you can read, no Internet and a person at the end. Try the engine on the page.">
+<title>Brújula, a JITAI in digital health | Vidal Domínguez</title>
+<meta name="description" content="A proposal for a JITAI in digital health about chemsex: alerts with rules you can read and a dashboard for the nurse. Try both parts.">
 <link rel="canonical" href="https://egodivergente.com/en/brujula/">
 <link rel="alternate" hreflang="es" href="https://egodivergente.com/brujula/">
 <link rel="alternate" hreflang="en" href="https://egodivergente.com/en/brujula/">
@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="egodivergente">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://egodivergente.com/en/brujula/">
-<meta property="og:title" content="Brújula, help at the hard moment | Vidal Domínguez">
-<meta property="og:description" content="A digital health demo about chemsex: alerts with rules you can read, no Internet and a person at the end. Try the engine on the page.">
+<meta property="og:title" content="Brújula, a JITAI in digital health | Vidal Domínguez">
+<meta property="og:description" content="A proposal for a JITAI in digital health about chemsex: alerts with rules you can read and a dashboard for the nurse. Try both parts.">
 <meta property="og:image" content="https://egodivergente.com/assets/web/og/brujula-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,8 +26,8 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/web/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/web/web.css?v=1c893b8f">
-<script src="/assets/web/web.js?v=b969719f" type="module"></script>
+<link rel="stylesheet" href="/assets/web/web.css?v=e97230f4">
+<script src="/assets/web/web.js?v=e21c0a9c" type="module"></script>
 <script src="/assets/web/demos.js?v=0adfa3c3" type="module"></script>
 
 </head>
@@ -35,21 +35,22 @@
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="cab cab--claro">
 <a class="cab__logo" href="/en/" aria-label="egodivergente, home"><img src="/assets/web/img/logo-claro.svg" width="1257" height="280" alt="egodivergente"></a>
-<nav class="cab__nav" aria-label="Main"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/log/">Log</a><a href="/en/#contacto">Contact</a></nav>
+<nav class="cab__nav" aria-label="Main"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/#contacto">Contact</a></nav>
 <a class="idioma" href="/brujula/" lang="es" hreflang="es" aria-label="Versión en español">ES</a>
 <button class="cab__menu" type="button" popovertarget="menu">Menu</button>
 </header>
 <div class="menu" id="menu" popover>
 <button class="menu__cerrar" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
-<nav aria-label="Menu"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/log/">Log</a><a href="/en/#contacto">Contact</a></nav>
+<nav aria-label="Menu"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/#contacto">Contact</a></nav>
 </div>
 <main id="contenido">
 <section class="alto alto--dos" style="--fondo:#0b1f27;--letra:#f1ece2">
 <div>
 <h1 style="view-transition-name:t-brujula">Brújula</h1>
-<p class="lema">It offers help at the hard moment and, if that is not enough, puts a person in front of you.</p>
-<p>Chemsex is drug use in sexual settings. Brújula is for people who want to stop and know that the hard part is twenty specific minutes on a Friday night, far from any clinic.</p>
+<p class="lema">A proposal for a JITAI, a <span class="junto">just-in-time</span> intervention in digital health.</p>
+<p>A JITAI is support that adapts to the person and arrives at the right moment. This one is for people who want to stop chemsex, drug use in sexual settings: it asks how you are, offers something you can do now and, if that is not enough, suggests talking to your nurse.</p>
 <p class="estado estado--demo"><b>Demo</b> <span>version 1.7.0</span></p>
+<p class="pro__ir"><a class="boton boton--claro" href="/brujula/panel/">Try the clinic dashboard (in Spanish)<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p>
 </div>
 <div class="trio"><div class="movil"><img src="/assets/web/img/brujula-home.webp" width="540" height="1120" alt="Brújula’s main screen, with a needle that leans with the moment" fetchpriority="high" decoding="async"></div><div class="movil"><img src="/assets/web/img/brujula-tour-6.webp" width="540" height="1120" alt="Screen suggesting a talk with the nurse, with emergency numbers within reach" loading="lazy" decoding="async"></div></div>
 </section>
@@ -91,39 +92,45 @@
 <li>A place marked as sensitive never assumes you are going to use.</li>
 <li>It asks for no Internet permission. What you write stays on the phone.</li>
 </ul></div>
-<div class="trio"><div class="movil"><img src="/assets/web/img/brujula-why.webp" width="540" height="1120" alt="The rules in force and the engine’s decision log" loading="lazy" decoding="async"></div><div class="movil"><img src="/assets/web/img/brujula-summary.webp" width="540" height="1120" alt="Summary for the nurse, with made-up data" loading="lazy" decoding="async"></div></div>
+<div class="trio"><div class="movil"><img src="/assets/web/img/brujula-why.webp" width="540" height="1120" alt="The rules in force and the engine’s decision log" loading="lazy" decoding="async"></div><div class="movil"><img src="/assets/web/img/brujula-support.webp" width="540" height="1120" alt="The calm and support screen, with a breathing exercise and the emergency number within reach" loading="lazy" decoding="async"></div></div>
 </section>
 
-<section class="bloque" style="--fondo:#def3ea">
+<section class="bloque consulta" style="--fondo:#def3ea">
 <i class="borde borde--1" aria-hidden="true"></i>
-<div class="prosa"><h2>The other half runs on Azure</h2>
-<p class="grande">If the person wants to, they share their summary as a file. The nurse adds it to their record and sees what has happened since the last visit.</p>
+<div class="prosa"><h2>From the phone to the clinic</h2>
+<p class="grande">The person decides to share their summary. Their nurse adds it to the dashboard and sees what has changed since the last visit.</p>
+<p class="consulta__con">Android app <i>·</i> FHIR R4 <i>·</i> Azure</p></div>
+<div class="consulta__escena">
+<figure class="consulta__movil"><div class="movil"><img src="/assets/web/img/brujula-summary.webp" width="540" height="1120" alt="Summary in the app, with made-up data, ready to share with the nurse" loading="lazy" decoding="async"></div><figcaption>The summary, on the phone.</figcaption></figure>
+<figure class="consulta__panel"><img src="/assets/web/img/brujula-panel.webp" width="1600" height="1075" alt="Clinic dashboard showing how urge, room and mood change for a made-up patient" loading="lazy" decoding="async"><figcaption>The dashboard, at the clinic. Made-up patients.</figcaption></figure>
+</div>
+<div class="prosa"><p>You can try it with made-up patients: open Óscar, add the summary sent from his phone and see what changes. I built the dashboard too.</p>
+<p class="pro__ir"><a class="boton boton--tinta" href="/brujula/panel/">Try the dashboard (in Spanish)<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a></p></div>
 <ul class="lista">
-<li>The data lives in a FHIR R4 server in Azure Health Data Services, the format health systems use to talk to each other.</li>
-<li>The site signs in with an Azure managed identity: no password for that server is stored anywhere.</li>
+<li>The full version keeps its data in a FHIR R4 server in Azure Health Data Services. FHIR is the format health systems use to talk to each other.</li>
+<li>It signs in with an Azure managed identity: no password for that server is stored anywhere.</li>
 <li>It can only read and add test data. It cannot delete or change anything.</li>
-</ul></div>
-<figure><img src="/assets/web/img/brujula-panel.webp" width="1600" height="1075" alt="Clinic dashboard showing how urge, control and mood change for a made-up patient" style="width:100%;max-width:72rem;border-radius:1.1rem;box-shadow:0 0 0 1px #0b1f2722" loading="lazy" decoding="async"></figure>
+</ul>
 </section>
 
 <section class="bloque bloque--dos" style="--fondo:#fffefc">
 <i class="borde borde--3" aria-hidden="true"></i>
 <div class="prosa"><h2>How far it goes</h2>
-<p class="grande">It is a demo. It is not a medical device, no patient uses it, and nobody has measured yet whether it helps.</p>
-<p>I designed and built it myself, as part of UOC’s Digital Health master’s. The next step would be testing it with professionals and with people who have been there.</p></div>
+<p class="grande">It is a demo with made-up data. It is not a medical device, no patient uses it, and whether it helps has not been measured.</p>
+<p>Group project for UOC’s Digital Health master’s, graded <strong>sobresaliente</strong> (outstanding). The assessment included the app, which I built.</p></div>
 <div><dl class="ficha"><dt>Status</dt><dd>Demo with made-up data</dd><dt>Version</dt><dd>1.7.0</dd><dt>App</dt><dd>Kotlin, for Android</dd><dt>Dashboard</dt><dd>Azure App Service with Node and a FHIR R4 server</dd><dt>Source</dt><dd><a href="https://github.com/egodivergente/brujula" rel="noopener">On GitHub, MIT license</a></dd></dl>
 <p class="ayuda">If you are struggling right now, in Spain: <a href="tel:112">112</a> for an emergency and <a href="tel:024">024</a> if you are thinking about harming yourself. Both are free and open at any hour.</p></div>
 </section>
-<a class="sigue" href="/en/nexus/" style="--fondo:#0c1220;--letra:#f4f6fb"><i class="borde borde--2" aria-hidden="true"></i><small>Follow a case to the end</small><strong style="view-transition-name:t-nexus">Nexus</strong></a>
+<a class="sigue" href="/en/noteshot/" style="--fondo:#f3eee9"><i class="borde borde--2" aria-hidden="true"></i><small>Write everything down</small><strong style="view-transition-name:t-noteshot">NoteShot</strong></a>
 </main>
 <footer class="pie">
 <a class="pie__logo" href="/en/" aria-label="egodivergente, home"><img src="/assets/web/img/logo-claro.svg" width="1257" height="280" alt="" loading="lazy"></a>
 <div class="pie__cols">
-<ul><li><a href="/en/tino/">Tino</a></li><li><a href="/en/noteshot/">NoteShot</a></li><li><a href="/en/apk-explorer/">APK Explorer</a></li><li><a href="/en/brujula/">Brújula</a></li><li><a href="/en/nexus/">Nexus</a></li></ul>
-<ul><li><a href="/en/film/">Film</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/log/">Log</a></li><li><a href="/brujula/" lang="es" hreflang="es">Español</a></li></ul>
+<ul><li><a href="/en/tino/">Tino</a></li><li><a href="/en/nexus/">Nexus</a></li><li><a href="/en/brujula/">Brújula</a></li><li><a href="/en/noteshot/">NoteShot</a></li><li><a href="/en/apk-explorer/">APK Explorer</a></li></ul>
+<ul><li><a href="/en/film/">Film</a></li><li><a href="/en/about/">About</a></li><li><a href="/brujula/" lang="es" hreflang="es">Español</a></li></ul>
 <ul><li><a href="https://www.linkedin.com/in/vidal-dominguez-rodriguez/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/egodivergente" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/vidal_dr/" rel="noopener">Instagram</a></li><li><a href="https://github.com/egodivergente/egodivergente.github.io" rel="noopener">Source of this website</a></li></ul>
 </div>
-<p class="pie__fin">© 2026 Vidal Domínguez, Madrid. This website uses no cookies and does not track you.</p>
+<p class="pie__fin">© 2027 Vidal Domínguez, Madrid. This website uses no cookies and does not track you.</p>
 </footer>
 </body>
 </html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>NoteShot, annotated captures for fixing apps | Vidal Domínguez</title>
-<meta name="description" content="Free, open-source Android app. Capture the screen, number what should change, write a note and export it for a person or an AI.">
+<title>NoteShot, visual review for apps | Vidal Domínguez</title>
+<meta name="description" content="Visual review for apps on Android, free and open source. Capture the screen, number what should change, write a note and export it as a PDF or a ZIP.">
 <link rel="canonical" href="https://egodivergente.com/en/noteshot/">
 <link rel="alternate" hreflang="es" href="https://egodivergente.com/noteshot/">
 <link rel="alternate" hreflang="en" href="https://egodivergente.com/en/noteshot/">
@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="egodivergente">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://egodivergente.com/en/noteshot/">
-<meta property="og:title" content="NoteShot, annotated captures for fixing apps | Vidal Domínguez">
-<meta property="og:description" content="Free, open-source Android app. Capture the screen, number what should change, write a note and export it for a person or an AI.">
+<meta property="og:title" content="NoteShot, visual review for apps | Vidal Domínguez">
+<meta property="og:description" content="Visual review for apps on Android, free and open source. Capture the screen, number what should change, write a note and export it as a PDF or a ZIP.">
 <meta property="og:image" content="https://egodivergente.com/assets/web/og/noteshot-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,27 +26,27 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/web/fuentes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/web/web.css?v=1c893b8f">
-<script src="/assets/web/web.js?v=b969719f" type="module"></script>
+<link rel="stylesheet" href="/assets/web/web.css?v=e97230f4">
+<script src="/assets/web/web.js?v=e21c0a9c" type="module"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NoteShot","url":"https://egodivergente.com/en/noteshot/","softwareVersion":"1.2.0","author":{"@id":"https://egodivergente.com/#vidal"},"applicationCategory":"DeveloperApplication","operatingSystem":"Android 10+","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://github.com/egodivergente/noteshot-app/releases/latest","license":"https://opensource.org/license/mit"}</script>
 </head>
 <body class="p-noteshot">
 <a class="saltar" href="#contenido">Skip to content</a>
 <header class="cab">
 <a class="cab__logo" href="/en/" aria-label="egodivergente, home"><img src="/assets/web/img/logo.svg" width="1257" height="280" alt="egodivergente"></a>
-<nav class="cab__nav" aria-label="Main"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/log/">Log</a><a href="/en/#contacto">Contact</a></nav>
+<nav class="cab__nav" aria-label="Main"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/#contacto">Contact</a></nav>
 <a class="idioma" href="/noteshot/" lang="es" hreflang="es" aria-label="Versión en español">ES</a>
 <button class="cab__menu" type="button" popovertarget="menu">Menu</button>
 </header>
 <div class="menu" id="menu" popover>
 <button class="menu__cerrar" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
-<nav aria-label="Menu"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/log/">Log</a><a href="/en/#contacto">Contact</a></nav>
+<nav aria-label="Menu"><a href="/en/#proyectos">Projects</a><a href="/en/film/">Film</a><a href="/en/about/">About</a><a href="/en/#contacto">Contact</a></nav>
 </div>
 <main id="contenido">
 <section class="alto alto--dos" style="--fondo:#f3eee9">
 <div>
 <h1 style="view-transition-name:t-noteshot">NoteShot</h1>
-<p class="lema">Point at the screen, say what should change and pass it to whoever fixes it.</p>
+<p class="lema">Visual review for apps: every change, marked right where it goes.</p>
 <p>Describing a fault in an app takes longer than seeing it. With NoteShot you capture, mark, write two words and send the package.</p>
 <p class="estado estado--descarga"><b>Free download</b> <span>version 1.2.0</span></p>
 <p class="pro__ir"><a class="boton boton--tinta" href="https://github.com/egodivergente/noteshot-app/releases/latest" rel="noopener">Download for Android<svg class="fl" viewBox="0 0 28 18" aria-hidden="true"><path d="M1 10C8 8 17 8.500 25 8.200M17 2C19.500 5 22.500 7 26 8.200C22.500 10 19.500 13 18 16.500"/></svg></a><a href="https://github.com/egodivergente/noteshot-app" class="enlace" rel="noopener">Source code</a></p>
@@ -58,16 +58,18 @@
 <section class="bloque pro--noteshot" style="--fondo:#ff6a00">
 <i class="borde borde--1" aria-hidden="true"></i>
 <div class="prosa"><h2>Try it here</h2>
-<p class="grande">Tap the capture to add a number, drag it and write what you would change. You will see the same text the other person gets.</p></div>
-<div class="probador" data-probador data-nueva="Write what you would change here" data-quitar="Remove mark" data-titulo="January calendar" data-copiado="Copied">
-<div class="probador__lienzo movil" data-lienzo><img src="/assets/web/img/tino-calendario.webp" width="640" height="1386" alt="January calendar in Tino, with night shifts in blue and Saturday 16 outlined in red" loading="lazy" decoding="async">
-<button class="marca" type="button" style="left:75%;top:51%" aria-label="Mark 1. Move it with the arrow keys">1</button></div>
+<p class="grande">This plant app is made up and has three faults. Tap the capture to add a number, drag it and write what you would change. Below is the same text that whoever fixes it will get.</p></div>
+<div class="probador" data-probador data-nueva="Write what you would change here" data-quitar="Remove mark" data-titulo="My plants" data-copiado="Copied">
+<div class="probador__lienzo movil" data-lienzo><img src="/assets/web/img/noteshot-plantas-en.webp" width="640" height="1386" alt="A made-up plant watering app with three faults: a number that doesn’t add up, a misplaced button and a missing date" loading="lazy" decoding="async">
+<button class="marca" type="button" style="left:88%;top:18.7%" aria-label="Mark 1. Move it with the arrow keys">1</button><button class="marca" type="button" style="left:86%;top:39.5%" aria-label="Mark 2. Move it with the arrow keys">2</button><button class="marca" type="button" style="left:66%;top:60%" aria-label="Mark 3. Move it with the arrow keys">3</button></div>
 <div class="probador__notas">
-<ol data-notas><li><b>1</b><input type="text" maxlength="90" value="Make this day easier to spot" aria-label="Note for mark 1"></li></ol>
+<ol data-notas><li><b>1</b><input type="text" maxlength="90" value="It says 3, it’s 2" aria-label="Note for mark 1"><button class="quita" type="button" aria-label="Remove mark">×</button></li><li><b>2</b><input type="text" maxlength="90" value="Line this button up" aria-label="Note for mark 2"><button class="quita" type="button" aria-label="Remove mark">×</button></li><li><b>3</b><input type="text" maxlength="90" value="The date is missing" aria-label="Note for mark 3"><button class="quita" type="button" aria-label="Remove mark">×</button></li></ol>
 <button class="enlace" type="button" data-anade>Add a mark</button>
 <div class="probador__sale"><p>This is what the other side gets:</p>
-<pre data-sale>1. January calendar
-   ① Make this day easier to spot</pre>
+<pre data-sale>1. My plants
+   ① It says 3, it’s 2
+   ② Line this button up
+   ③ The date is missing</pre>
 <button class="enlace" type="button" data-copia>Copy the text</button></div>
 </div>
 </div>
@@ -89,8 +91,8 @@
 
 <section class="bloque bloque--dos bloque--giro" style="--fondo:#f3eee9">
 <i class="borde borde--2" aria-hidden="true"></i>
-<div class="prosa"><h2>An AI can follow it too</h2>
-<p class="grande">A red number on a picture says little to a machine. So the ZIP carries the marks as data, with their position, their note and a crop of each one.</p>
+<div class="prosa"><h2>What’s in the package</h2>
+<p class="grande">As well as the capture, the ZIP carries each mark on its own: its position, its note and a close-up. Whoever opens it goes straight to the spot that needs changing.</p>
 <ul class="paquete">
 <li><code>001.png</code> the capture with its numbers</li>
 <li><code>001-marca2.png</code> a close-up of one mark</li>
@@ -114,11 +116,11 @@
 <footer class="pie">
 <a class="pie__logo" href="/en/" aria-label="egodivergente, home"><img src="/assets/web/img/logo-claro.svg" width="1257" height="280" alt="" loading="lazy"></a>
 <div class="pie__cols">
-<ul><li><a href="/en/tino/">Tino</a></li><li><a href="/en/noteshot/">NoteShot</a></li><li><a href="/en/apk-explorer/">APK Explorer</a></li><li><a href="/en/brujula/">Brújula</a></li><li><a href="/en/nexus/">Nexus</a></li></ul>
-<ul><li><a href="/en/film/">Film</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/log/">Log</a></li><li><a href="/noteshot/" lang="es" hreflang="es">Español</a></li></ul>
+<ul><li><a href="/en/tino/">Tino</a></li><li><a href="/en/nexus/">Nexus</a></li><li><a href="/en/brujula/">Brújula</a></li><li><a href="/en/noteshot/">NoteShot</a></li><li><a href="/en/apk-explorer/">APK Explorer</a></li></ul>
+<ul><li><a href="/en/film/">Film</a></li><li><a href="/en/about/">About</a></li><li><a href="/noteshot/" lang="es" hreflang="es">Español</a></li></ul>
 <ul><li><a href="https://www.linkedin.com/in/vidal-dominguez-rodriguez/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/egodivergente" rel="noopener">GitHub</a></li><li><a href="https://www.instagram.com/vidal_dr/" rel="noopener">Instagram</a></li><li><a href="https://github.com/egodivergente/egodivergente.github.io" rel="noopener">Source of this website</a></li></ul>
 </div>
-<p class="pie__fin">© 2026 Vidal Domínguez, Madrid. This website uses no cookies and does not track you.</p>
+<p class="pie__fin">© 2027 Vidal Domínguez, Madrid. This website uses no cookies and does not track you.</p>
 </footer>
 </body>
 </html>

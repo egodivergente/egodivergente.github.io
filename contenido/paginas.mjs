@@ -1,6 +1,6 @@
 // Páginas interiores, en español y en inglés.
-import { pagina, img, movil, clip, videoLargo, estado, boton, ext, ruta, visible, pro, entradas, ENLACES, DOMINIO } from '../herramientas/piezas.mjs';
-import { probador, contacto, filaParte, persona, RUMBO } from './inicio.mjs';
+import { pagina, img, movil, clip, videoLargo, estado, boton, ext, ruta, visible, pro, ENLACES, DOMINIO } from '../herramientas/piezas.mjs';
+import { probador, contacto, persona, RUMBO, NOTA_MASTER } from './inicio.mjs';
 
 const DESCARGA = (r) => `https://github.com/egodivergente/${r}/releases/latest`;
 const ESPACIO = { noche: '--fondo:#0b1f27;--letra:#f1ece2', turquesa: '--fondo:#0f9ea8', menta: '--fondo:#def3ea', naranja: '--fondo:#ff6a00', blanco: '--fondo:#fffefc', arena: '--fondo:#f3eee9', carbon: '--fondo:#0c1220;--letra:#f4f6fb', negro: '--fondo:#100c0a;--letra:#fffefc', cielo: '--fondo:#070b26;--letra:#fffefc' };
@@ -8,12 +8,12 @@ const borde = (n) => `<i class="borde borde--${n}" aria-hidden="true"></i>`;
 
 /** El siguiente proyecto, al pie de cada página. */
 const SIGUE = {
-  tino: ['noteshot', 'arena', ['Dejarlo todo anotado', 'Write everything down']],
+  tino: ['nexus', 'carbon', ['Seguir un caso hasta el final', 'Follow a case to the end']],
+  nexus: ['brujula', 'noche', ['Avisar a tiempo', 'Call for help in time']],
+  brujula: ['noteshot', 'arena', ['Dejarlo todo anotado', 'Write everything down']],
   noteshot: ['apk-explorer', 'turquesa', ['Hacer la ronda', 'Do the rounds']],
-  'apk-explorer': ['brujula', 'noche', ['Avisar a tiempo', 'Call for help in time']],
-  brujula: ['nexus', 'carbon', ['Seguir un caso hasta el final', 'Follow a case to the end']],
-  nexus: ['cine', 'naranja', ['Lo que sale de todo esto', 'What comes out of it all']],
-  cine: ['tino', 'menta', ['Y además, cubrir a un compañero', 'And also, cover for a colleague']],
+  'apk-explorer': ['cine', 'naranja', ['Y además, hago cine', 'I also make films']],
+  cine: ['tino', 'menta', ['Cubrir a un compañero', 'Cover for a colleague']],
 };
 function sigue(id, L) {
   let [otro, color, verbo] = SIGUE[id];
@@ -58,8 +58,8 @@ function tino(L) {
 <picture class="cielo__foto"><source media="(min-width: 60rem)" srcset="/assets/web/img/tino-noche-1600.webp" width="1600" height="900"><img src="/assets/web/img/tino-noche-720.webp" width="720" height="787" alt="${T('Tino, un zorro con chaleco de enfermero y fonendo, de guardia al anochecer con una porra luminosa', 'Tino, a fox in a nurse’s vest with a stethoscope, on night duty at dusk with a light baton')}" fetchpriority="high"></picture>
 <div class="cielo__texto">
 <h1 class="oculto">Tino</h1>
-<p class="lema">${T('Pides librar un día y te busca quién te lo cubre.', 'Ask for a day off and it finds someone to cover you.')}</p>
-<p>${T('Es una app de turnos para equipos que trabajan mañanas, tardes y noches. Cambiar una guardia por el grupo del trabajo acaba en un lío de mensajes en el que siempre se pierde alguien; aquí lo ve todo el mundo.', 'A shift app for teams that work days, evenings and nights. Swapping a shift in the work group chat ends in a mess of messages where someone always gets lost; here everyone can see it.')}</p>
+<p class="lema">${T('El asistente con IA que te organiza los turnos. Y de paso, la vida.', 'The AI assistant that sorts out your shifts. And, while it’s at it, your life.')}</p>
+<p>${T('Pides librar un día y te busca quién te lo cubre. Cambiar una guardia por el grupo del trabajo acaba en un lío de mensajes en el que siempre se pierde alguien; aquí lo ve todo el mundo.', 'Ask for a day off and he finds someone to cover you. Swapping a shift in the work group chat ends in a mess of messages where someone always gets lost; here everyone can see it.')}</p>
 ${estado('tino', L)}
 </div>
 </section>
@@ -67,7 +67,7 @@ ${estado('tino', L)}
 <section class="bloque bloque--dos" style="${ESPACIO.menta}">
 ${borde(1)}
 <div class="prosa"><h2>${T('Pide tú un día', 'Ask for a day yourself')}</h2>
-<p class="grande">${T('Esto es lo que hace Tino por dentro, en pequeño. Mira quién libra ese día, descarta a quien sale de noche y busca un turno que puedas devolver. Si entre dos no cuadra, prueba con tres.', 'This is what Tino does inside, in miniature. It checks who is off that day, rules out anyone coming off a night and looks for a shift you can give back. If two people don’t fit, it tries three.')}</p>
+<p class="grande">${T('Esto es lo que hace Tino por dentro, en pequeño. Mira quién libra ese día, descarta a quien sale de noche y busca un turno que puedas devolver. Si entre dos no cuadra, prueba con tres.', 'This is what Tino does inside, in miniature. He checks who is off that day, rules out anyone coming off a night and looks for a shift you can give back. If a two-way swap doesn’t work, he tries three.')}</p>
 <p>${T('Semana inventada, y versión reducida hecha para esta página.', 'A made-up week, and a cut-down version built for this page.')}</p></div>
 ${cuadrante(L)}
 </section>
@@ -75,7 +75,7 @@ ${cuadrante(L)}
 <section class="bloque" style="${ESPACIO.menta};padding-top:0">
 <div class="trio">
 ${movil('tino-dia', T('Un sábado en Tino: puedes decir que lo trabajas, que necesitas cambiarlo o que te vendría bien', 'A Saturday in Tino: you can say you will work it, that you need to swap it or that a swap would help'))}
-${movil('tino-propuesta', T('Tino responde a «El sábado 2 de enero»: libran cuatro personas y propone cambiarlo con Ivan', 'Tino answers “Saturday 2 January”: four people are off, and it suggests a swap with Ivan'))}
+${movil('tino-propuesta', T('Tino responde a «El sábado 2 de enero»: libran cuatro personas y propone cambiarlo con Ivan', 'Tino answers “Saturday 2 January”: four people are off, and he suggests a swap with Ivan'))}
 ${movil('tino-tres', T('Tino propone un cambio entre tres: Nerea hace tu turno, Hugo el de Nerea y tú el de Hugo', 'Tino proposes a three-way swap: Nerea takes your shift, Hugo takes hers and you take Hugo’s'))}
 </div>
 <ol class="pasos pasos--tres">
@@ -87,8 +87,8 @@ ${movil('tino-tres', T('Tino propone un cambio entre tres: Nerea hace tu turno, 
 
 <section class="bloque" style="${ESPACIO.naranja}">
 ${borde(3)}
-<div class="prosa"><h2>${T('Un zorro con algo de mala idea', 'A fox with a bit of an attitude')}</h2>
-<p class="grande">${T('Una app de turnos se abre con sueño y a deshora. Por eso contesta alguien con chaleco, café y cara de llevar tres noches seguidas.', 'People open a shift app tired and at odd hours. So the one who answers wears a vest, carries a coffee and looks three nights in.')}</p></div>
+<div class="prosa"><h2>${T('Un zorrillo con algo de mala idea', 'A little fox with a bit of an attitude')}</h2>
+<p class="grande">${T('Una app de turnos se abre con sueño y a deshora. Por eso contesta alguien con chaleco, café y cara de llevar tres noches seguidas.', 'People open a shift app tired and at odd hours. So the one who answers wears a vest, carries a coffee and looks like he’s just worked three nights in a row.')}</p></div>
 <div class="poses">
 <figure>${img('zorro-saliente-cafe', T('Tino bosteza con un café en la mano', 'Tino yawning with a coffee in hand'))}<figcaption>${T('saliente de noche', 'coming off a night')}</figcaption></figure>
 <figure>${img('zorro-tramando', T('Tino se frota las manos, tramando algo', 'Tino rubbing his hands, up to something'))}<figcaption>${T('buscándote un cambio', 'finding you a swap')}</figcaption></figure>
@@ -100,13 +100,13 @@ ${borde(3)}
 <section class="bloque bloque--dos" style="${ESPACIO.blanco}">
 ${borde(1)}
 <div class="prosa"><h2>${T('Cómo está hecho', 'How it’s built')}</h2>
-<p>${T('Hay app para Android y web que se instala en cualquier móvil. Las propuestas salen de reglas y calendarios, así que siempre se puede ver de dónde viene cada una.', 'There is an Android app and a website you can install on any phone. Proposals come from rules and calendars, so you can always see where each one comes from.')}</p>
+<p>${T('Hay app para Android y web que se instala en cualquier móvil. Las propuestas salen de reglas y calendarios, así que siempre se puede ver de dónde viene cada una. La IA se ocupa de entender lo que le escribes.', 'There is an Android app and a website you can install on any phone. Proposals come from rules and calendars, so you can always see where each one comes from. The AI takes care of understanding what you write.')}</p>
 ${ficha([[T('Estado', 'Status'), T('Funcionando. Se entra con la invitación de un equipo', 'Up and running. You join with a team’s invitation')], [T('Versión', 'Version'), pro('tino').version], [T('Hecho con', 'Built with'), T('TypeScript y servidor propio', 'TypeScript and my own server')], [T('Código', 'Source'), T('Privado', 'Private')]])}
 <p class="pro__ir">${boton(ENLACES.linkedin, T('Me interesa para mi equipo', 'Ask about it for my team'), 'boton--tinta')}</p></div>
 <div>${movil('tino-calendario', T('Calendario de enero con las noches en azul y un día pendiente de cambiar en rojo', 'January calendar with night shifts in blue and a day waiting for a swap in red'))}</div>
 </section>
 ${sigue('tino', L)}`;
-  return pagina(L, 'tino', { titulo: T('Tino, cambios de turno sin líos | Vidal Domínguez', 'Tino, shift swaps without the mess | Vidal Domínguez'), desc: T('App de turnos para equipos de mañana, tarde y noche. Pides librar un día y Tino busca quién te cubre, también con cambios entre tres.', 'A shift app for teams working days, evenings and nights. Ask for a day off and Tino finds who can cover you, even with three-way swaps.'), cuerpo, clase: 'p-tino', claro: true, demos: true, ld: [app('tino', L, { applicationCategory: 'BusinessApplication', operatingSystem: 'Android, Web' })] });
+  return pagina(L, 'tino', { titulo: T('Tino, el asistente con IA para tus turnos | Vidal Domínguez', 'Tino, the AI assistant for your shifts | Vidal Domínguez'), desc: T('El asistente con IA que te organiza los turnos y, de paso, la vida. Pides librar un día y Tino busca quién te cubre, también con cambios entre tres.', 'The AI assistant that sorts out your shifts and, while it’s at it, your life. Ask for a day off and Tino finds who can cover you, even with three-way swaps.'), cuerpo, clase: 'p-tino', claro: true, demos: true, ld: [app('tino', L, { applicationCategory: 'BusinessApplication', operatingSystem: 'Android, Web' })] });
 }
 
 /* ---------- NoteShot ---------- */
@@ -115,7 +115,7 @@ function noteshot(L) {
   const cuerpo = `<section class="alto alto--dos" style="${ESPACIO.arena}">
 <div>
 <h1 style="view-transition-name:t-noteshot">NoteShot</h1>
-<p class="lema">${T('Señala en la pantalla qué hay que cambiar y pásaselo a quien lo arregla.', 'Point at the screen, say what should change and pass it to whoever fixes it.')}</p>
+<p class="lema">${T('Revisión visual de apps: cada cambio, señalado en su sitio.', 'Visual review for apps: every change, marked right where it goes.')}</p>
 <p>${T('Explicar por escrito un fallo de una app cuesta más que verlo. Con NoteShot capturas, marcas, escribes dos palabras y mandas el paquete.', 'Describing a fault in an app takes longer than seeing it. With NoteShot you capture, mark, write two words and send the package.')}</p>
 ${estado('noteshot', L)}
 <p class="pro__ir">${boton(DESCARGA('noteshot-app'), T('Descargar para Android', 'Download for Android'), 'boton--tinta')}${ext('https://github.com/egodivergente/noteshot-app', T('Ver el código', 'Source code'), 'enlace')}</p>
@@ -127,7 +127,7 @@ ${estado('noteshot', L)}
 <section class="bloque pro--noteshot" style="${ESPACIO.naranja}">
 ${borde(1)}
 <div class="prosa"><h2>${T('Pruébalo aquí', 'Try it here')}</h2>
-<p class="grande">${T('Toca la captura para añadir un número, arrástralo y escribe qué cambiarías. Verás el mismo texto que recibe la otra persona.', 'Tap the capture to add a number, drag it and write what you would change. You will see the same text the other person gets.')}</p></div>
+<p class="grande">${T('Esta app de plantas es inventada y tiene tres fallos. Toca la captura para añadir un número, arrástralo y escribe qué cambiarías. Debajo sale el mismo texto que recibe quien lo arregla.', 'This plant app is made up and has three faults. Tap the capture to add a number, drag it and write what you would change. Below is the same text that whoever fixes it will get.')}</p></div>
 ${probador(L)}
 </section>
 
@@ -147,8 +147,8 @@ ${movil('noteshot-exportar' + s, T('Exportar como ZIP o como guía en PDF', 'Exp
 
 <section class="bloque bloque--dos bloque--giro" style="${ESPACIO.arena}">
 ${borde(2)}
-<div class="prosa"><h2>${T('Una IA también lo entiende', 'An AI can follow it too')}</h2>
-<p class="grande">${T('Un número rojo en una foto le dice poco a una máquina. Por eso el ZIP lleva las marcas como datos, con su posición, su nota y un recorte de cada una.', 'A red number on a picture says little to a machine. So the ZIP carries the marks as data, with their position, their note and a crop of each one.')}</p>
+<div class="prosa"><h2>${T('Lo que lleva el paquete', 'What’s in the package')}</h2>
+<p class="grande">${T('Además de la captura, el ZIP lleva cada marca por separado: su posición, su nota y un recorte de cerca. Quien lo abre va directo al punto que hay que cambiar.', 'As well as the capture, the ZIP carries each mark on its own: its position, its note and a close-up. Whoever opens it goes straight to the spot that needs changing.')}</p>
 <ul class="paquete">
 <li><code>001.png</code> ${T('la captura con sus números', 'the capture with its numbers')}</li>
 <li><code>001-marca2.png</code> ${T('el recorte de una marca', 'a close-up of one mark')}</li>
@@ -168,7 +168,7 @@ ${borde(1)}
 <p class="pro__ir">${boton(DESCARGA('noteshot-app'), T('Descargar para Android', 'Download for Android'), 'boton--tinta')}</p></div>
 </section>
 ${sigue('noteshot', L)}`;
-  return pagina(L, 'noteshot', { titulo: T('NoteShot, capturas con notas para arreglar apps | Vidal Domínguez', 'NoteShot, annotated captures for fixing apps | Vidal Domínguez'), desc: T('App gratuita y de código abierto para Android. Captura la pantalla, numera lo que hay que cambiar, escribe una nota y expórtalo para una persona o una IA.', 'Free, open-source Android app. Capture the screen, number what should change, write a note and export it for a person or an AI.'), cuerpo, clase: 'p-noteshot', ld: [app('noteshot', L, { applicationCategory: 'DeveloperApplication', operatingSystem: 'Android 10+', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, downloadUrl: DESCARGA('noteshot-app'), license: 'https://opensource.org/license/mit' })] });
+  return pagina(L, 'noteshot', { titulo: T('NoteShot, revisión visual de apps | Vidal Domínguez', 'NoteShot, visual review for apps | Vidal Domínguez'), desc: T('Revisión visual de apps en Android, gratis y de código abierto. Captura la pantalla, numera lo que hay que cambiar, escribe una nota y expórtalo en PDF o ZIP.', 'Visual review for apps on Android, free and open source. Capture the screen, number what should change, write a note and export it as a PDF or a ZIP.'), cuerpo, clase: 'p-noteshot', ld: [app('noteshot', L, { applicationCategory: 'DeveloperApplication', operatingSystem: 'Android 10+', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, downloadUrl: DESCARGA('noteshot-app'), license: 'https://opensource.org/license/mit' })] });
 }
 
 /* ---------- APK Explorer ---------- */
@@ -191,7 +191,7 @@ ${borde(2)}
 <div class="prosa"><h2>${T('La ronda, de principio a fin', 'The round, start to finish')}</h2></div>
 <ol class="tira" tabindex="0" aria-label="${T('Pasos de un recorrido', 'Steps of a run')}">
 <li>${movil('apk-explorar' + s, T('Elegir la app y cuántas pantallas recorrer', 'Choosing the app and how many screens to visit'))}<h3>${T('Eliges la app', 'Pick the app')}</h3><p>${T('Y hasta dónde llega: 6, 12 o 20 pantallas. El camino lo busca ella.', 'And how far it goes: 6, 12 or 20 screens. It finds its own way.')}</p></li>
-<li>${movil('apk-resultados' + s, T('Resultado: 9 capturas y 18 acciones', 'Result: 9 captures and 18 actions'))}<h3>${T('Toca, desliza y vuelve', 'It taps, scrolls and returns')}</h3><p>${T('Apunta cada paso que da. En este recorrido, 9 pantallas y 18 acciones.', 'It logs every step. In this run, 9 screens and 18 actions.')}</p></li>
+<li>${movil('apk-resultados' + s, T('Resultado: 9 capturas; terminó tras 18 acciones seguidas sin pantallas nuevas', 'Result: 9 captures; it finished after 18 actions in a row with no new screens'))}<h3>${T('Toca, desliza y vuelve', 'It taps, scrolls and returns')}</h3><p>${T('Apunta cada paso que da. En este recorrido sacó 9 pantallas y terminó tras 18 acciones seguidas sin ninguna nueva.', 'It logs every step. In this run it captured 9 screens and finished after 18 actions in a row with no new ones.')}</p></li>
 <li>${movil('apk-galeria' + s, T('Las pantallas capturadas, en orden', 'The captured screens, in order'))}<h3>${T('Las tienes todas delante', 'You see them all at once')}</h3><p>${T('En orden y sin repetidas.', 'In order and without repeats.')}</p></li>
 <li>${movil('apk-comparar' + s, T('Comparación del antes y el después de una pantalla', 'Before and after comparison of one screen'))}<h3>${T('Compara con la de ayer', 'Compare with yesterday’s')}</h3><p>${T('El antes y el después de cada pantalla, uno junto al otro.', 'Before and after for each screen, side by side.')}</p></li>
 <li>${movil('apk-exportar' + s, T('Aviso antes de exportar: cuatro capturas con posibles datos personales', 'Warning before exporting: four captures with possible personal data'))}<h3>${T('Avisa antes de compartir', 'It warns you before sharing')}</h3><p>${T('Señala las capturas que podrían llevar datos personales para que decidas qué sale.', 'It flags captures that may contain personal data so you decide what goes out.')}</p></li>
@@ -260,9 +260,10 @@ function brujula(L) {
   const cuerpo = `<section class="alto alto--dos" style="${ESPACIO.noche}">
 <div>
 <h1 style="view-transition-name:t-brujula">Brújula</h1>
-<p class="lema">${T('Ofrece ayuda en el momento difícil y, si no basta, te pone delante a una persona.', 'It offers help at the hard moment and, if that is not enough, puts a person in front of you.')}</p>
-<p>${T('El chemsex es el uso de drogas en contextos sexuales. Brújula está pensada para quien quiere dejarlo y sabe que lo difícil son veinte minutos concretos, un viernes por la noche, lejos de la consulta.', 'Chemsex is drug use in sexual settings. Brújula is for people who want to stop and know that the hard part is twenty specific minutes on a Friday night, far from any clinic.')}</p>
+<p class="lema">${T('Propuesta de intervención JITAI en salud digital.', 'A proposal for a JITAI, a <span class="junto">just-in-time</span> intervention in digital health.')}</p>
+<p>${T('Una JITAI es una ayuda que se adapta a la persona y llega en el momento justo. Esta es para quien quiere dejar el chemsex, el uso de drogas en contextos sexuales: pregunta cómo estás, ofrece algo que puedas hacer ahora y, si no basta, propone hablar con tu enfermera.', 'A JITAI is support that adapts to the person and arrives at the right moment. This one is for people who want to stop chemsex, drug use in sexual settings: it asks how you are, offers something you can do now and, if that is not enough, suggests talking to your nurse.')}</p>
 ${estado('brujula', L)}
+<p class="pro__ir">${boton('/brujula/panel/', T('Probar el panel de consulta', 'Try the clinic dashboard (in Spanish)'), 'boton--claro')}</p>
 </div>
 <div class="trio">${movil('brujula-home', T('Pantalla principal de Brújula, con una aguja que se inclina según el momento', 'Brújula’s main screen, with a needle that leans with the moment'), { prisa: true })}${movil('brujula-tour-6', T('Pantalla que propone hablar con la enfermera y deja a mano el 112 y el 024', 'Screen suggesting a talk with the nurse, with emergency numbers within reach'))}</div>
 </section>
@@ -284,31 +285,37 @@ ${borde(2)}
 <li>${T('Un sitio marcado como sensible nunca da por hecho que vayas a consumir.', 'A place marked as sensitive never assumes you are going to use.')}</li>
 <li>${T('No pide permiso de Internet. Lo que escribes se queda en el teléfono.', 'It asks for no Internet permission. What you write stays on the phone.')}</li>
 </ul></div>
-<div class="trio">${movil('brujula-why', T('Las reglas en vigor y el diario de decisiones del motor', 'The rules in force and the engine’s decision log'))}${movil('brujula-summary', T('Resumen para enfermería, con datos inventados', 'Summary for the nurse, with made-up data'))}</div>
+<div class="trio">${movil('brujula-why', T('Las reglas en vigor y el diario de decisiones del motor', 'The rules in force and the engine’s decision log'))}${movil('brujula-support', T('Pantalla «Calma y apoyo», con un ejercicio de respiración y el 112 a mano', 'The calm and support screen, with a breathing exercise and the emergency number within reach'))}</div>
 </section>
 
-<section class="bloque" style="${ESPACIO.menta}">
+<section class="bloque consulta" style="${ESPACIO.menta}">
 ${borde(1)}
-<div class="prosa"><h2>${T('La otra mitad está en Azure', 'The other half runs on Azure')}</h2>
-<p class="grande">${T('Si la persona quiere, comparte su resumen en un archivo. La enfermera lo añade a su ficha y ve qué ha pasado desde la última consulta.', 'If the person wants to, they share their summary as a file. The nurse adds it to their record and sees what has happened since the last visit.')}</p>
+<div class="prosa"><h2>${T('Del teléfono a la consulta', 'From the phone to the clinic')}</h2>
+<p class="grande">${T('La persona decide compartir su resumen. Su enfermera lo añade al panel y ve qué ha cambiado desde la última visita.', 'The person decides to share their summary. Their nurse adds it to the dashboard and sees what has changed since the last visit.')}</p>
+<p class="consulta__con">${T('App Android', 'Android app')} <i>·</i> FHIR R4 <i>·</i> Azure</p></div>
+<div class="consulta__escena">
+<figure class="consulta__movil">${movil('brujula-summary', T('Resumen en la app, con datos inventados, listo para compartir con la enfermera', 'Summary in the app, with made-up data, ready to share with the nurse'))}<figcaption>${T('El resumen, en el teléfono.', 'The summary, on the phone.')}</figcaption></figure>
+<figure class="consulta__panel">${img('brujula-panel', T('Panel de consulta con la evolución del impulso, el margen y el ánimo de un paciente inventado', 'Clinic dashboard showing how urge, room and mood change for a made-up patient'))}<figcaption>${T('El panel, en la consulta. Pacientes inventados.', 'The dashboard, at the clinic. Made-up patients.')}</figcaption></figure>
+</div>
+<div class="prosa"><p>${T('Puedes probarlo con pacientes inventados: abre a Óscar, añade el resumen que llega de su teléfono y mira qué cambia. También desarrollé yo el panel.', 'You can try it with made-up patients: open Óscar, add the summary sent from his phone and see what changes. I built the dashboard too.')}</p>
+<p class="pro__ir">${boton('/brujula/panel/', T('Probar el panel', 'Try the dashboard (in Spanish)'), 'boton--tinta')}</p></div>
 <ul class="lista">
-<li>${T('Los datos viven en un servidor FHIR R4 de Azure Health Data Services, el formato con el que se entienden los sistemas sanitarios.', 'The data lives in a FHIR R4 server in Azure Health Data Services, the format health systems use to talk to each other.')}</li>
-<li>${T('La web entra con una identidad administrada de Azure: no hay ninguna contraseña de ese servidor guardada.', 'The site signs in with an Azure managed identity: no password for that server is stored anywhere.')}</li>
+<li>${T('La versión completa guarda los datos en un servidor FHIR R4 de Azure Health Data Services. FHIR es el formato con el que se entienden los sistemas sanitarios.', 'The full version keeps its data in a FHIR R4 server in Azure Health Data Services. FHIR is the format health systems use to talk to each other.')}</li>
+<li>${T('Entra con una identidad administrada de Azure: no hay ninguna contraseña de ese servidor guardada.', 'It signs in with an Azure managed identity: no password for that server is stored anywhere.')}</li>
 <li>${T('Solo puede leer y añadir datos de prueba. No puede borrar ni cambiar nada.', 'It can only read and add test data. It cannot delete or change anything.')}</li>
-</ul></div>
-<figure>${img('brujula-panel', T('Panel de consulta con la evolución del impulso, el margen y el ánimo de un paciente inventado', 'Clinic dashboard showing how urge, control and mood change for a made-up patient'), { estilo: 'width:100%;max-width:72rem;border-radius:1.1rem;box-shadow:0 0 0 1px #0b1f2722' })}</figure>
+</ul>
 </section>
 
 <section class="bloque bloque--dos" style="${ESPACIO.blanco}">
 ${borde(3)}
 <div class="prosa"><h2>${T('Hasta dónde llega', 'How far it goes')}</h2>
-<p class="grande">${T('Es una demostración. No es un producto sanitario, no la usa ningún paciente y nadie ha medido todavía si ayuda.', 'It is a demo. It is not a medical device, no patient uses it, and nobody has measured yet whether it helps.')}</p>
-<p>${T('La pensé y la hice yo, dentro del Máster Universitario en Salud Digital de la UOC. El siguiente paso sería evaluarla con profesionales y con personas que han pasado por ahí.', 'I designed and built it myself, as part of UOC’s Digital Health master’s. The next step would be testing it with professionals and with people who have been there.')}</p></div>
+<p class="grande">${T('Es una demostración con datos inventados. No es un producto sanitario, no la usa ningún paciente y no se ha medido si ayuda.', 'It is a demo with made-up data. It is not a medical device, no patient uses it, and whether it helps has not been measured.')}</p>
+<p>${NOTA_MASTER(L)}</p></div>
 <div>${ficha([[T('Estado', 'Status'), T('Demostración con datos inventados', 'Demo with made-up data')], [T('Versión', 'Version'), pro('brujula').version], [T('App', 'App'), T('Kotlin, para Android', 'Kotlin, for Android')], [T('Panel', 'Dashboard'), T('Azure App Service con Node y un servidor FHIR R4', 'Azure App Service with Node and a FHIR R4 server')], [T('Código', 'Source'), ext('https://github.com/egodivergente/brujula', T('En GitHub, licencia MIT', 'On GitHub, MIT license'))]])}
 <p class="ayuda">${T('Si lo estás pasando mal ahora, en España: <a href="tel:112">112</a> para una urgencia y <a href="tel:024">024</a> si piensas en hacerte daño. Los dos son gratuitos y atienden a cualquier hora.', 'If you are struggling right now, in Spain: <a href="tel:112">112</a> for an emergency and <a href="tel:024">024</a> if you are thinking about harming yourself. Both are free and open at any hour.')}</p></div>
 </section>
 ${sigue('brujula', L)}`;
-  return pagina(L, 'brujula', { titulo: T('Brújula, ayuda en el momento difícil | Vidal Domínguez', 'Brújula, help at the hard moment | Vidal Domínguez'), desc: T('Demostración de salud digital sobre chemsex: avisos con reglas que se pueden leer, sin Internet y con una persona al final. Prueba el motor en la página.', 'A digital health demo about chemsex: alerts with rules you can read, no Internet and a person at the end. Try the engine on the page.'), cuerpo, clase: 'p-brujula', claro: true, demos: true });
+  return pagina(L, 'brujula', { titulo: T('Brújula, intervención JITAI en salud digital | Vidal Domínguez', 'Brújula, a JITAI in digital health | Vidal Domínguez'), desc: T('Propuesta de intervención JITAI en salud digital sobre chemsex: avisos con reglas que se pueden leer y un panel para la enfermera. Prueba las dos partes.', 'A proposal for a JITAI in digital health about chemsex: alerts with rules you can read and a dashboard for the nurse. Try both parts.'), cuerpo, clase: 'p-brujula', claro: true, demos: true });
 }
 
 /* ---------- Nexus ---------- */
@@ -317,7 +324,7 @@ function nexus(L) {
   const cuerpo = `<section class="alto nexo" style="${ESPACIO.carbon}">
 <div class="nexo__texto">
 <h1 style="view-transition-name:t-nexus">Nexus</h1>
-<div><p class="lema">${T('Del guion al montaje sin cambiar de programa.', 'From script to final cut without switching programs.')}</p>
+<div><p class="lema">${T('De la idea al montaje, en un mismo estudio.', 'From the idea to the final cut, in one studio.')}</p>
 <p>${T('Hacer un vídeo con IA suele ser bajar archivos de una web para subirlos a otra. Nexus reúne esas herramientas en un solo proyecto, en el móvil y en el ordenador.', 'Making a video with AI usually means downloading files from one website to upload them to another. Nexus brings those tools into one project, on the phone and on the computer.')}</p>
 ${estado('nexus', L)}</div>
 </div>
@@ -328,30 +335,38 @@ ${estado('nexus', L)}</div>
 ${borde(1)}
 <div class="prosa"><h2>${T('Todo el corto en un sitio', 'The whole film in one place')}</h2></div>
 <ul class="tira" tabindex="0" aria-label="${T('Espacios de Nexus', 'Nexus spaces')}">
-<li>${movil('/assets/img/m-agente.webp', T('Agente de Nexus en el móvil', 'The Nexus agent on a phone'))}<h3>${T('Agente', 'Agent')}</h3><p>${T('Un ayudante que ve el proyecto entero y trabaja en él. Lo que cambia en el montaje se puede deshacer.', 'A helper that sees the whole project and works in it. Whatever it changes in the edit can be undone.')}</p></li>
-<li>${movil('/assets/img/m-storyboard.webp', T('Storyboard de una escena', 'Storyboard for a scene'))}<h3>${T('Guion', 'Script')}</h3><p>${T('Escenas, planos y storyboard. Cada plano guarda sus pruebas y la toma elegida.', 'Scenes, shots and storyboard. Each shot keeps its attempts and the chosen take.')}</p></li>
-<li>${movil('/assets/img/m-artbox-imagenes.webp', T('Catálogo de modelos de imagen', 'Catalogue of image models'))}<h3>ArtBox</h3><p>${T('Los modelos de imagen, vídeo y audio de varias empresas, ordenados por lo que quieres conseguir.', 'Image, video and audio models from several companies, sorted by what you want to get done.')}</p></li>
-<li>${movil('/assets/img/m-lanzadera.webp', T('Un plano listo para generar, con su coste estimado', 'A shot ready to generate, with its estimated cost'))}<h3>${T('Lanzadera', 'Launchpad')}</h3><p>${T('Escribes, eliges referencias y ves lo que va a costar antes de darle.', 'Write, pick references and see what it will cost before you press.')}</p></li>
+<li>${movil('nexus-agente-inicio', T('Inicio del agente, con la pregunta «¿Qué quieres crear hoy?»', 'The agent’s start screen, asking what you want to create today'))}<h3>${T('Agente', 'Agent')}</h3><p>${T('Ve el proyecto entero y trabaja en él contigo, desde la primera idea.', 'It sees the whole project and works in it with you, from the first idea.')}</p></li>
+<li>${movil('nexus-storyboard', T('Storyboard de una escena con dos planos', 'Storyboard of a scene with two shots'))}<h3>${T('Guion', 'Script')}</h3><p>${T('Escenas, planos y storyboard. Cada plano guarda sus pruebas y la toma elegida.', 'Scenes, shots and storyboard. Each shot keeps its attempts and the chosen take.')}</p></li>
+<li>${movil('nexus-artbox-video', T('Catálogo de modelos de vídeo de varias empresas', 'Catalogue of video models from several companies'))}<h3>ArtBox</h3><p>${T('Los modelos de imagen, vídeo y audio de varias empresas, con buscador y favoritos.', 'Image, video and audio models from several companies, with search and favourites.')}</p></li>
+<li>${movil('nexus-lanzadera', T('Un plano listo para generar: texto, imagen de origen, duración y 135 créditos estimados', 'A shot ready to generate: prompt, source image, length and an estimate of 135 credits'))}<h3>${T('Lanzadera', 'Launchpad')}</h3><p>${T('Escribes, eliges referencias y ves lo que va a costar antes de generarlo.', 'Write, pick references and see what it will cost before you generate it.')}</p></li>
+<li>${movil('nexus-biblioteca', T('Búsqueda de «Luces Altas» en la biblioteca, con resultados por fecha', 'Searching the library for “Luces Altas”, with results by date'))}<h3>${T('Biblioteca', 'Library')}</h3><p>${T('Todo lo generado, por fecha, con filtros de imagen, vídeo y audio.', 'Everything you have generated, by date, with image, video and audio filters.')}</p></li>
+<li>${movil('nexus-visor', T('Un fotograma de «Luces Altas» abierto en el visor', 'A still from “Luces Altas” open in the viewer'))}<h3>${T('Visor', 'Viewer')}</h3><p>${T('Abres un archivo, lo anotas, lo descargas o lo llevas a la conversación.', 'Open a file, annotate it, download it or take it into the conversation.')}</p></li>
 </ul>
 </section>
 
-<section class="bloque bloque--dos" style="${ESPACIO.carbon}">
+<section class="bloque montaje" style="${ESPACIO.carbon}">
 ${borde(3)}
 <div class="prosa"><h2>${T('Y un editor de verdad al final', 'And a proper editor at the end')}</h2>
-<p class="grande">${T('Varias pistas de vídeo y audio, transiciones, texto y exportación en 1080p, en el propio teléfono. En Windows funciona el mismo motor, con una pantalla ancha para trabajar sentado.', 'Several video and audio tracks, transitions, text and 1080p export, on the phone itself. Windows runs the same engine, with a wide screen for sitting down to work.')}</p></div>
-<figure class="recorte">${img('/assets/img/z-timeline.webp', T('Línea de tiempo de Nexus con dos pistas de vídeo y una de audio de Luces Altas', 'Nexus timeline with two video tracks and one audio track from Luces Altas'))}<figcaption>${T('Montaje de mi videoclip «Luces Altas» en el móvil.', 'Editing my music video “Luces Altas” on a phone.')}</figcaption></figure>
+<p class="grande">${T('Varias pistas de vídeo y audio, transiciones, texto y exportación en 1080p, en el propio teléfono. En Windows funciona el mismo motor de montaje.', 'Several video and audio tracks, transitions, text and 1080p export, on the phone itself. Windows runs the same editing engine.')}</p></div>
+<ul class="tira tira--cuatro" tabindex="0" aria-label="${T('El editor, paso a paso', 'The editor, step by step')}">
+<li>${movil('nexus-cut-timeline', T('Línea de tiempo con dos pistas de vídeo y una de audio', 'Timeline with two video tracks and one audio track'))}<p>${T('Dos pistas de vídeo y el audio, con el cabezal en el segundo 10.', 'Two video tracks and the audio, with the playhead at the 10-second mark.')}</p></li>
+<li>${movil('nexus-cut-clip', T('Un clip seleccionado, con las herramientas para dividirlo, recortarlo o transformarlo', 'A selected clip, with tools to split, trim or transform it'))}<p>${T('Tocas un clip y salen sus herramientas.', 'Tap a clip and its tools come up.')}</p></li>
+<li>${movil('nexus-cut-agente', T('El agente dentro del editor ofrece revisar el montaje, quitar silencios o añadir un título', 'The agent inside the editor offers to review the edit, remove silences or add a title'))}<p>${T('También puedes pedirle el cambio al agente. Todo se puede deshacer.', 'You can also ask the agent for the change. Everything can be undone.')}</p></li>
+<li>${movil('nexus-exportar', T('Exportar el montaje completo a 1920 por 1080', 'Exporting the full edit at 1920 by 1080'))}<p>${T('El montaje entero sale en 1080p y se guarda en la biblioteca.', 'The full edit comes out in 1080p and is saved to the library.')}</p></li>
+</ul>
+<p class="nota-pie">${T('Montaje de mi videoclip «Luces Altas» en el móvil.', 'Editing my music video “Luces Altas” on a phone.')}</p>
 </section>
 
 <section class="bloque bloque--dos" style="${ESPACIO.blanco}">
 ${borde(2)}
 <div class="prosa"><h2>${T('En qué punto está', 'Where it stands')}</h2>
-<p class="grande">${T('Cambia casi cada semana y todavía no se puede descargar. Mientras tanto, cada avance sale en el parte.', 'It changes almost every week and you can’t download it yet. Until then, every step forward goes in the log.')}</p>
+<p class="grande">${T('Está en desarrollo y todavía no se puede descargar. Aquí puedes ver cómo es, pantalla a pantalla.', 'It is in development and you can’t download it yet. Here you can see what it looks like, screen by screen.')}</p>
 <p class="pro__ir">${boton('/nexus-showcase/', T('El recorrido con todas las pantallas', 'The tour, screen by screen (in Spanish)'), 'boton--tinta')}</p></div>
-<div>${ficha([['Android', T(`En desarrollo, ${pro('nexus').version}. Kotlin`, `In development, ${pro('nexus').version}. Kotlin`)], ['Windows', T('En desarrollo, versión de prueba de diciembre de 2026', 'In development, December 2026 test build')], [T('Espacios', 'Spaces'), T('Agente, Guion, ArtBox, Cut, Flow y Biblioteca', 'Agent, Script, ArtBox, Cut, Flow and Library')], [T('Código', 'Source'), T('Privado', 'Private')]])}
+<div>${ficha([['Android', T(`En desarrollo, ${pro('nexus').version}. Kotlin y Compose`, `In development, ${pro('nexus').version}. Kotlin and Compose`)], ['Windows', T('En desarrollo, versión de prueba de diciembre de 2026', 'In development, December 2026 test build')], [T('Espacios', 'Spaces'), T('Agente, Guion, ArtBox, Cut, Flow y Biblioteca', 'Agent, Script, ArtBox, Cut, Flow and Library')], [T('Código', 'Source'), T('Privado', 'Private')]])}
 <p class="nota-pie">${T('Los nombres y logotipos de los modelos pertenecen a sus empresas. La interfaz está en español.', 'Model names and logos belong to their companies. The interface is in Spanish.')}</p></div>
 </section>
 ${sigue('nexus', L)}`;
-  return pagina(L, 'nexus', { titulo: T('Nexus, estudio de vídeo con IA | Vidal Domínguez', 'Nexus, a video studio with AI | Vidal Domínguez'), desc: T('Guion, imagen, vídeo, audio y montaje en un mismo proyecto, con un agente de IA dentro. Para Android y Windows, en desarrollo.', 'Script, image, video, audio and editing in one project, with an AI agent inside. For Android and Windows, in development.'), cuerpo, clase: 'p-nexus', claro: true });
+  return pagina(L, 'nexus', { titulo: T('Nexus, estudio de vídeo con IA | Vidal Domínguez', 'Nexus, a video studio with AI | Vidal Domínguez'), desc: T('De la idea al montaje, en un mismo estudio: guion, imagen, vídeo, audio y edición, con un agente de IA dentro. Para Android y Windows, en desarrollo.', 'From the idea to the final cut, in one studio: script, image, video, audio and editing, with an AI agent inside. For Android and Windows, in development.'), cuerpo, clase: 'p-nexus', claro: true });
 }
 
 /* ---------- Cine ---------- */
@@ -398,7 +413,7 @@ ${sigue('cine', L)}`;
 function sobre(L) {
   const T = (es, en) => (L === 'es' ? es : en);
   const anos = [
-    [T('2026, ahora', '2026, now'), T('Pediatría y oncohematología, de noche', 'Paediatrics and haemato-oncology, on nights'), T('En un hospital de Madrid. Lo compagino con salud laboral.', 'In a Madrid hospital, alongside occupational health.')],
+    [T('Desde 2026', 'Since 2026'), T('Pediatría y oncohematología, de noche', 'Paediatrics and haemato-oncology, on nights'), T('En un hospital de Madrid. Lo compagino con salud laboral.', 'In a Madrid hospital, alongside occupational health.')],
     ['2026', T('Cirugía', 'Surgery'), T('Planta de hospitalización, en el Hospital Vithas La Milagrosa.', 'Inpatient ward at Hospital Vithas La Milagrosa, Madrid.')],
     ['2023 - 2026', T('Consultas', 'Outpatients'), T('En el Hospital Quirónsalud San José. Entre 2024 y 2025, además, geriatría en otro centro.', 'At Hospital Quirónsalud San José, Madrid. Between 2024 and 2025 I also did elderly care elsewhere.')],
     ['2021 - 2023', T('Coordinación de trasplante capilar', 'Hair transplant coordination'), T('Coordinador en la clínica IMEMA.', 'Coordinator at the IMEMA clinic.')],
@@ -417,9 +432,8 @@ function sobre(L) {
 ${borde(2)}
 <h2>${T('Lo que se aprende en un turno', 'What a shift teaches you')}</h2>
 <div class="prosa">
-<p class="grande">${T('En un turno de noche no te lees un manual. Si algo pide cinco pasos, haces tres. Si un aviso suena por todo, dejas de oírlo. Y si una herramienta estorba, vuelves al papel.', 'On a night shift nobody reads the manual. If something takes five steps, you do three. If an alarm goes off for everything, you stop hearing it. And if a tool gets in the way, you go back to paper.')}</p>
+<p class="grande">${T('En un turno de noche no te lees un manual. Si algo pide cinco pasos, haces tres. Si un aviso suena por todo, dejas de oírlo.', 'On a night shift nobody reads the manual. If something takes five steps, you do three. If an alarm goes off for everything, you stop hearing it.')}</p>
 <p class="grande">${T('Diseño con eso en la cabeza. Yo lo llamo la ley del mínimo esfuerzo: que lo correcto sea también lo más fácil de hacer.', 'I design with that in mind. I call it the law of least effort: the right thing should also be the easiest one to do.')}</p>
-<p class="grande">${T('Programo con agentes de IA. Ellos escriben mucho código; yo decido qué se hace, lo pruebo en mis teléfonos y lo tiro si no convence.', 'I code with AI agents. They write a lot of the code; I decide what gets built, try it on my own phones and throw it out if it isn’t good enough.')}</p>
 </div>
 </section>
 
@@ -441,18 +455,6 @@ ${contacto(L)}`;
   return pagina(L, 'sobre', { titulo: T('Sobre mí: Vidal Domínguez, enfermero y desarrollador', 'About Vidal Domínguez, nurse and developer'), desc: T('Diez años de enfermero en España y Noruega. Máster en Salud Digital en curso. Diseño y programo apps con IA desde Madrid.', 'Ten years as a nurse in Spain and Norway. Currently taking a Digital Health master’s. I design and code apps with AI in Madrid.'), cuerpo, clase: 'p-sobre', ld: [{ '@type': 'ProfilePage', url: DOMINIO + ruta('sobre', L), mainEntity: persona }] });
 }
 
-/* ---------- Parte ---------- */
-function parte(L) {
-  const T = (es, en) => (L === 'es' ? es : en);
-  const lista = entradas.filter((e) => e.publicar && (e.proyecto === 'web' || visible(e.proyecto)));
-  const cuerpo = `<section class="parte parte--larga">
-<header><h1>${T('Parte de relevo', 'Handover notes')}</h1><p>${T('Al cambiar de turno se deja escrito qué se ha hecho y qué falta. Aquí también.', 'At the end of a shift you write down what was done and what is still to do. Same here.')}</p></header>
-<ul class="filas">${lista.map((e) => filaParte(e, L, 'h2')).join('')}</ul>
-<p>${T('Mis agentes de IA proponen las entradas; yo elijo cuáles se publican.', 'My AI agents suggest the entries; I choose which ones get published.')}</p>
-</section>`;
-  return pagina(L, 'parte', { titulo: T('Parte de relevo: lo último de cada proyecto | Vidal Domínguez', 'Handover notes: the latest on each project | Vidal Domínguez'), desc: T('Qué ha cambiado y qué falta en Nexus, Tino, NoteShot, APK Explorer, Brújula y Ego.', 'What changed and what is still to do in Nexus, Tino, NoteShot, APK Explorer, Brújula and Ego.'), cuerpo, clase: 'p-parte' });
-}
-
 /* ---------- 404 ---------- */
 function error() {
   const cuerpo = `<section class="alto alto--dos" style="${ESPACIO.menta}">
@@ -467,4 +469,4 @@ function error() {
   return pagina('es', 'error', { titulo: 'Página no encontrada | egodivergente', desc: 'Esta página no existe.', cuerpo, clase: 'p-error' });
 }
 
-export const paginas = { tino, noteshot, 'apk-explorer': apk, brujula, nexus, cine, sobre, parte, error };
+export const paginas = { tino, noteshot, 'apk-explorer': apk, brujula, nexus, cine, sobre, error };
