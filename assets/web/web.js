@@ -35,7 +35,7 @@ function ajusta(lienzo) {
   const e = Math.min(devicePixelRatio || 1, 1.5), { width: w, height: h } = lienzo.getBoundingClientRect();
   lienzo.width = Math.round(w * e); lienzo.height = Math.round(h * e);
   const ctx = lienzo.getContext('2d'); ctx.setTransform(e, 0, 0, e, 0, 0);
-  return { ctx, w, h };
+  return { ctx, w, h, ancho: lienzo.clientWidth };
 }
 function plan(w, h, semilla, { turquesa = false } = {}) {
   const r = azar(semilla), n = Math.max(4, Math.min(7, Math.round(h / 170))), alto = h / n, t = [];
@@ -91,7 +91,8 @@ if (dedo && raton && !quieto) {
   const zona = dedo.parentElement, r = azar(5); let c, haz, ult, vivo = 0, bucle = 0, gasto = 0;
   const nueva = () => { haz = cerdas(74, TURQUESAS, r, 0.4); gasto = 0; };
   zona.addEventListener('pointermove', (e) => {
-    if (!c || c.w !== dedo.clientWidth) c = ajusta(dedo);
+    // Entero con entero: con la pantalla al 125 % `w` lleva decimales y el lienzo se borraba en cada movimiento.
+    if (!c || c.ancho !== dedo.clientWidth) c = ajusta(dedo);
     const q = dedo.getBoundingClientRect(), p = [e.clientX - q.left, e.clientY - q.top], ahora = performance.now();
     if (!ult || ahora - vivo > 160) { ult = p; nueva(); vivo = ahora; return; }
     const dx = p[0] - ult[0], dy = p[1] - ult[1], l = Math.hypot(dx, dy);
