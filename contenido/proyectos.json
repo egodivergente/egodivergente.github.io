@@ -6,6 +6,6 @@
     { "id": "apk-explorer", "nombre": "APK Explorer", "publicar": true, "estado": "descarga", "version": "1.1.0", "fecha": "2026-12-27", "repo": "egodivergente/apk-explorer" },
     { "id": "nexus", "nombre": "Nexus", "publicar": true, "estado": "desarrollo", "version": "1.9.243", "fecha": "2026-12-30" },
     { "id": "ego", "nombre": "Ego", "publicar": true, "estado": "propio", "version": "1.2.1", "fecha": "2026-12-27" },
-    { "id": "brujula", "nombre": "Brújula", "publicar": true, "estado": "demo", "version": "1.6.0", "fecha": "2026-12-27" }
+    { "id": "brujula", "nombre": "Brújula", "publicar": true, "estado": "demo", "version": "1.7.0", "fecha": "2026-12-31" }
   ]
 }

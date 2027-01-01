@@ -26,7 +26,7 @@ for (const id of Object.keys(RUTAS)) if (id !== 'error' && !publicas.includes(id
 if (paginas.error) guarda('/404.html', paginas.error('es'));
 
 const alternas = (id) => ['es', 'en'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${DOMINIO + ruta(id, l)}"/>`).join('');
-const fijas = [['/nexus-showcase/', '2026-12-10'], ['/noteshot/privacidad/', '2026-12-26'], ['/apk-explorer/privacidad/', '2026-12-26']];
+const fijas = [['/nexus-showcase/', '2027-01-01'], ['/noteshot/privacidad/', '2026-12-26'], ['/apk-explorer/privacidad/', '2026-12-26']];
 guarda('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${publicas.flatMap((id) => ['es', 'en'].map((L) => `<url><loc>${DOMINIO + ruta(id, L)}</loc><lastmod>${fechas[ruta(id, L)]}</lastmod>${alternas(id)}</url>`)).join('\n')}
