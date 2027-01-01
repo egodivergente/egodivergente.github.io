@@ -39,8 +39,8 @@ ${equipos.map(([x, t]) => `<g class="esquema__caja"><rect x="${x - 84}" y="480" 
 }
 
 export const NOTA_MASTER = (L) => (L === 'es'
-  ? 'Trabajo en grupo del Máster en Salud Digital de la UOC, calificado con <strong>sobresaliente</strong>. La evaluación incluyó la app, que desarrollé yo.'
-  : 'Group project for UOC’s Digital Health master’s, graded <strong>sobresaliente</strong> (outstanding). The assessment included the app, which I built.');
+  ? 'Proyecto mío, de principio a fin, para el Máster en Salud Digital de la UOC. Calificado con <strong>sobresaliente</strong>, app incluida.'
+  : 'My own project, start to finish, for UOC’s Digital Health master’s. Graded <strong>sobresaliente</strong> (outstanding), app included.');
 
 export function inicio(L) {
   const T = (es, en) => (L === 'es' ? es : en), s = L === 'en' ? '-en' : '';
