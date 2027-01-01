@@ -94,12 +94,24 @@
 <div class="trio"><div class="movil"><img src="/assets/web/img/brujula-why.webp" width="540" height="1120" alt="Las reglas en vigor y el diario de decisiones del motor" loading="lazy" decoding="async"></div><div class="movil"><img src="/assets/web/img/brujula-summary.webp" width="540" height="1120" alt="Resumen para enfermería, con datos inventados" loading="lazy" decoding="async"></div></div>
 </section>
 
+<section class="bloque" style="--fondo:#def3ea">
+<i class="borde borde--1" aria-hidden="true"></i>
+<div class="prosa"><h2>La otra mitad está en Azure</h2>
+<p class="grande">Si la persona quiere, comparte su resumen en un archivo. La enfermera lo añade a su ficha y ve qué ha pasado desde la última consulta.</p>
+<ul class="lista">
+<li>Los datos viven en un servidor FHIR R4 de Azure Health Data Services, el formato con el que se entienden los sistemas sanitarios.</li>
+<li>La web entra con una identidad administrada de Azure: no hay ninguna contraseña de ese servidor guardada.</li>
+<li>Solo puede leer y añadir datos de prueba. No puede borrar ni cambiar nada.</li>
+</ul></div>
+<figure><img src="/assets/web/img/brujula-panel.webp" width="1600" height="1075" alt="Panel de consulta con la evolución del impulso, el margen y el ánimo de un paciente inventado" style="width:100%;max-width:72rem;border-radius:1.1rem;box-shadow:0 0 0 1px #0b1f2722" loading="lazy" decoding="async"></figure>
+</section>
+
 <section class="bloque bloque--dos" style="--fondo:#fffefc">
 <i class="borde borde--3" aria-hidden="true"></i>
 <div class="prosa"><h2>Hasta dónde llega</h2>
 <p class="grande">Es una demostración. No es un producto sanitario, no la usa ningún paciente y nadie ha medido todavía si ayuda.</p>
-<p>Nació de un trabajo en grupo del Máster Universitario en Salud Digital de la UOC, sobre intervenciones que llegan en el momento justo. La app la hice yo. El siguiente paso sería evaluarla con profesionales y con personas que han pasado por ahí.</p></div>
-<div><dl class="ficha"><dt>Estado</dt><dd>Demostración con datos inventados</dd><dt>Versión</dt><dd>1.7.0</dd><dt>Hecha con</dt><dd>Kotlin, para Android</dd><dt>Historia clínica</dt><dd>Resumen en FHIR R4, el formato con el que se entienden los sistemas sanitarios</dd><dt>Código</dt><dd>Privado</dd></dl>
+<p>La pensé y la hice yo, dentro del Máster Universitario en Salud Digital de la UOC. El siguiente paso sería evaluarla con profesionales y con personas que han pasado por ahí.</p></div>
+<div><dl class="ficha"><dt>Estado</dt><dd>Demostración con datos inventados</dd><dt>Versión</dt><dd>1.7.0</dd><dt>App</dt><dd>Kotlin, para Android</dd><dt>Panel</dt><dd>Azure App Service con Node y un servidor FHIR R4</dd><dt>Código</dt><dd>Privado</dd></dl>
 <p class="ayuda">Si lo estás pasando mal ahora, en España: <a href="tel:112">112</a> para una urgencia y <a href="tel:024">024</a> si piensas en hacerte daño. Los dos son gratuitos y atienden a cualquier hora.</p></div>
 </section>
 <a class="sigue" href="/nexus/" style="--fondo:#0c1220;--letra:#f4f6fb"><i class="borde borde--2" aria-hidden="true"></i><small>Seguir un caso hasta el final</small><strong style="view-transition-name:t-nexus">Nexus</strong></a>

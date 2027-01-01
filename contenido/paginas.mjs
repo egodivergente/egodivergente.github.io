@@ -287,12 +287,24 @@ ${borde(2)}
 <div class="trio">${movil('brujula-why', T('Las reglas en vigor y el diario de decisiones del motor', 'The rules in force and the engine’s decision log'))}${movil('brujula-summary', T('Resumen para enfermería, con datos inventados', 'Summary for the nurse, with made-up data'))}</div>
 </section>
 
+<section class="bloque" style="${ESPACIO.menta}">
+${borde(1)}
+<div class="prosa"><h2>${T('La otra mitad está en Azure', 'The other half runs on Azure')}</h2>
+<p class="grande">${T('Si la persona quiere, comparte su resumen en un archivo. La enfermera lo añade a su ficha y ve qué ha pasado desde la última consulta.', 'If the person wants to, they share their summary as a file. The nurse adds it to their record and sees what has happened since the last visit.')}</p>
+<ul class="lista">
+<li>${T('Los datos viven en un servidor FHIR R4 de Azure Health Data Services, el formato con el que se entienden los sistemas sanitarios.', 'The data lives in a FHIR R4 server in Azure Health Data Services, the format health systems use to talk to each other.')}</li>
+<li>${T('La web entra con una identidad administrada de Azure: no hay ninguna contraseña de ese servidor guardada.', 'The site signs in with an Azure managed identity: no password for that server is stored anywhere.')}</li>
+<li>${T('Solo puede leer y añadir datos de prueba. No puede borrar ni cambiar nada.', 'It can only read and add test data. It cannot delete or change anything.')}</li>
+</ul></div>
+<figure>${img('brujula-panel', T('Panel de consulta con la evolución del impulso, el margen y el ánimo de un paciente inventado', 'Clinic dashboard showing how urge, control and mood change for a made-up patient'), { estilo: 'width:100%;max-width:72rem;border-radius:1.1rem;box-shadow:0 0 0 1px #0b1f2722' })}</figure>
+</section>
+
 <section class="bloque bloque--dos" style="${ESPACIO.blanco}">
 ${borde(3)}
 <div class="prosa"><h2>${T('Hasta dónde llega', 'How far it goes')}</h2>
 <p class="grande">${T('Es una demostración. No es un producto sanitario, no la usa ningún paciente y nadie ha medido todavía si ayuda.', 'It is a demo. It is not a medical device, no patient uses it, and nobody has measured yet whether it helps.')}</p>
-<p>${T('Nació de un trabajo en grupo del Máster Universitario en Salud Digital de la UOC, sobre intervenciones que llegan en el momento justo. La app la hice yo. El siguiente paso sería evaluarla con profesionales y con personas que han pasado por ahí.', 'It grew out of a group assignment in UOC’s Digital Health master’s, about interventions that arrive at the right moment. The app is my own work. The next step would be testing it with professionals and with people who have been there.')}</p></div>
-<div>${ficha([[T('Estado', 'Status'), T('Demostración con datos inventados', 'Demo with made-up data')], [T('Versión', 'Version'), pro('brujula').version], [T('Hecha con', 'Built with'), T('Kotlin, para Android', 'Kotlin, for Android')], [T('Historia clínica', 'Health records'), T('Resumen en FHIR R4, el formato con el que se entienden los sistemas sanitarios', 'Summary in FHIR R4, the format health systems use to talk to each other')], [T('Código', 'Source'), T('Privado', 'Private')]])}
+<p>${T('La pensé y la hice yo, dentro del Máster Universitario en Salud Digital de la UOC. El siguiente paso sería evaluarla con profesionales y con personas que han pasado por ahí.', 'I designed and built it myself, as part of UOC’s Digital Health master’s. The next step would be testing it with professionals and with people who have been there.')}</p></div>
+<div>${ficha([[T('Estado', 'Status'), T('Demostración con datos inventados', 'Demo with made-up data')], [T('Versión', 'Version'), pro('brujula').version], [T('App', 'App'), T('Kotlin, para Android', 'Kotlin, for Android')], [T('Panel', 'Dashboard'), T('Azure App Service con Node y un servidor FHIR R4', 'Azure App Service with Node and a FHIR R4 server')], [T('Código', 'Source'), T('Privado', 'Private')]])}
 <p class="ayuda">${T('Si lo estás pasando mal ahora, en España: <a href="tel:112">112</a> para una urgencia y <a href="tel:024">024</a> si piensas en hacerte daño. Los dos son gratuitos y atienden a cualquier hora.', 'If you are struggling right now, in Spain: <a href="tel:112">112</a> for an emergency and <a href="tel:024">024</a> if you are thinking about harming yourself. Both are free and open at any hour.')}</p></div>
 </section>
 ${sigue('brujula', L)}`;

@@ -127,7 +127,7 @@ ${estado('apk-explorer', L)}
 <p class="verbo">${T('Avisar a tiempo', 'Call for help in time')}</p>
 <h2 style="view-transition-name:t-brujula">Brújula</h2>
 <p class="lema">${T('Ofrece ayuda en el momento difícil y, si no basta, te pone delante a una persona.', 'It offers help at the hard moment and, if that is not enough, puts a person in front of you.')}</p>
-<p>${T('Es una propuesta para quienes quieren dejar de consumir en contextos de chemsex. Nació de un trabajo en grupo del Máster en Salud Digital; la app es mía. Cada aviso enseña la regla que lo produjo y todo se queda en el teléfono.', 'A proposal for people who want to stop using drugs in chemsex settings. It grew out of a group assignment in my Digital Health master’s; the app is mine. Every alert shows the rule behind it, and everything stays on the phone.')}</p>
+<p>${T('Es una propuesta para quienes quieren dejar de consumir en contextos de chemsex. Cada aviso enseña la regla que lo produjo y todo se queda en el teléfono. Detrás hay un panel para la consulta, con un servidor sanitario FHIR en Azure.', 'A proposal for people who want to stop using drugs in chemsex settings. Every alert shows the rule behind it, and everything stays on the phone. Behind it sits a dashboard for the clinic, with a FHIR health data server on Azure.')}</p>
 ${estado('brujula', L)}
 <p class="pro__ir">${boton(ruta('brujula', L), T('Ver cómo decide', 'See how it decides'), 'boton--claro')}</p>
 </div>

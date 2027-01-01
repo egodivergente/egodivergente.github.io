@@ -94,12 +94,24 @@
 <div class="trio"><div class="movil"><img src="/assets/web/img/brujula-why.webp" width="540" height="1120" alt="The rules in force and the engine’s decision log" loading="lazy" decoding="async"></div><div class="movil"><img src="/assets/web/img/brujula-summary.webp" width="540" height="1120" alt="Summary for the nurse, with made-up data" loading="lazy" decoding="async"></div></div>
 </section>
 
+<section class="bloque" style="--fondo:#def3ea">
+<i class="borde borde--1" aria-hidden="true"></i>
+<div class="prosa"><h2>The other half runs on Azure</h2>
+<p class="grande">If the person wants to, they share their summary as a file. The nurse adds it to their record and sees what has happened since the last visit.</p>
+<ul class="lista">
+<li>The data lives in a FHIR R4 server in Azure Health Data Services, the format health systems use to talk to each other.</li>
+<li>The site signs in with an Azure managed identity: no password for that server is stored anywhere.</li>
+<li>It can only read and add test data. It cannot delete or change anything.</li>
+</ul></div>
+<figure><img src="/assets/web/img/brujula-panel.webp" width="1600" height="1075" alt="Clinic dashboard showing how urge, control and mood change for a made-up patient" style="width:100%;max-width:72rem;border-radius:1.1rem;box-shadow:0 0 0 1px #0b1f2722" loading="lazy" decoding="async"></figure>
+</section>
+
 <section class="bloque bloque--dos" style="--fondo:#fffefc">
 <i class="borde borde--3" aria-hidden="true"></i>
 <div class="prosa"><h2>How far it goes</h2>
 <p class="grande">It is a demo. It is not a medical device, no patient uses it, and nobody has measured yet whether it helps.</p>
-<p>It grew out of a group assignment in UOC’s Digital Health master’s, about interventions that arrive at the right moment. The app is my own work. The next step would be testing it with professionals and with people who have been there.</p></div>
-<div><dl class="ficha"><dt>Status</dt><dd>Demo with made-up data</dd><dt>Version</dt><dd>1.7.0</dd><dt>Built with</dt><dd>Kotlin, for Android</dd><dt>Health records</dt><dd>Summary in FHIR R4, the format health systems use to talk to each other</dd><dt>Source</dt><dd>Private</dd></dl>
+<p>I designed and built it myself, as part of UOC’s Digital Health master’s. The next step would be testing it with professionals and with people who have been there.</p></div>
+<div><dl class="ficha"><dt>Status</dt><dd>Demo with made-up data</dd><dt>Version</dt><dd>1.7.0</dd><dt>App</dt><dd>Kotlin, for Android</dd><dt>Dashboard</dt><dd>Azure App Service with Node and a FHIR R4 server</dd><dt>Source</dt><dd>Private</dd></dl>
 <p class="ayuda">If you are struggling right now, in Spain: <a href="tel:112">112</a> for an emergency and <a href="tel:024">024</a> if you are thinking about harming yourself. Both are free and open at any hour.</p></div>
 </section>
 <a class="sigue" href="/en/nexus/" style="--fondo:#0c1220;--letra:#f4f6fb"><i class="borde borde--2" aria-hidden="true"></i><small>Follow a case to the end</small><strong style="view-transition-name:t-nexus">Nexus</strong></a>
