@@ -23,6 +23,7 @@ Las páginas principales existen en español y en inglés; el recorrido de Nexus
 
 ## Código
 
+- [Brújula](https://github.com/egodivergente/brujula)
 - [NoteShot](https://github.com/egodivergente/noteshot-app)
 - [APK Explorer](https://github.com/egodivergente/apk-explorer)
 - [Esta web](https://github.com/egodivergente/egodivergente.github.io)
