@@ -180,13 +180,12 @@ ${estado('ego', L)}
 ${esquema(L)}
 </article>` : '';
 
-  const cine = `<section class="cine" id="cine">
-${clip(L, { video: 'madrid.mp4', videoMovil: 'madrid-movil.mp4', cartel: 'cartel-madrid', w: 1280, h: 712, clase: 'cine__video', alt: T('Fragmentos de Madrid, 1936', 'Clips from Madrid, 1936') })}
+  const cine = `<section class="cine cine--obra" id="cine">
+${clip(L, { video: 'danza.mp4', videoMovil: 'danza-movil.mp4', cartel: 'cartel-danza', w: 1920, h: 1080, clase: 'cine__video', suena: true, alt: T('Un hombre baila a contraluz en una nave vacía, en blanco y negro', 'A man dances against the light in an empty warehouse, in black and white') })}
 <div class="cine__texto">
-<h2>Madrid, 1936</h2>
-<p class="lema">${T('Una familia separada por la guerra y un oso de peluche que cruza el mar.', 'A family split by the war, and a teddy bear that crosses the sea.')}</p>
-<p>${T('Corto de animación que hice con IA. Mejor película de animación y segundo premio del I Festival Sin Cámara, 2026.', 'An animated short I made with AI. Best animated film and second prize at the first Sin Cámara festival, 2026.')}</p>
-<p class="pro__ir">${boton(ENLACES.madrid, T('Ver el corto', 'Watch the film'), 'boton--claro')}<a class="enlace" href="${ruta('cine', L)}">${T('Más vídeo', 'More film work')}</a></p>
+<h2>${T('Danza en claroscuro', 'Dance in chiaroscuro')}</h2>
+<p>${T('También hago cine con IA. Mi corto «Madrid, 1936» ganó el premio a la mejor película de animación y el segundo premio del I Festival Sin Cámara, en 2026.', 'I also make films with AI. My short “Madrid, 1936” won best animated film and second prize at the first Sin Cámara festival, in 2026.')}</p>
+<p class="pro__ir">${boton(ruta('cine', L), T('Ver mis cortos', 'See my films'), 'boton--claro')}</p>
 </div>
 </section>`;
 

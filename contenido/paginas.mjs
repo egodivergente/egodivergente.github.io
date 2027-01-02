@@ -19,7 +19,7 @@ const SIGUE = {
 function sigue(id, L) {
   let [otro, color, verbo] = SIGUE[id];
   while (otro !== 'cine' && !visible(otro)) [otro, color, verbo] = SIGUE[otro];
-  const nombre = otro === 'cine' ? 'Madrid, 1936' : pro(otro).nombre;
+  const nombre = otro === 'cine' ? 'Madrid no duerme' : pro(otro).nombre;
   return `<a class="sigue" href="${ruta(otro, L)}" style="${ESPACIO[color]}">${borde(2)}<small>${verbo[L === 'en' ? 1 : 0]}</small><strong${otro === 'cine' ? '' : ` style="view-transition-name:t-${otro}"`}>${nombre}</strong></a>`;
 }
 const app = (id, L, extra) => ({ '@type': 'SoftwareApplication', name: pro(id).nombre, url: DOMINIO + ruta(id, L), softwareVersion: pro(id).version, author: { '@id': `${DOMINIO}/#vidal` }, ...extra });
@@ -374,41 +374,28 @@ ${sigue('nexus', L)}`;
 /* ---------- Cine ---------- */
 function cine(L) {
   const T = (es, en) => (L === 'es' ? es : en);
-  const foto = (n, alt, c = '') => `<li${c ? ` class="${c}"` : ''}>${img(`${n}-1600`, alt, { set: [`${n}-800`], sizes: '(min-width: 60rem) 60vw, 100vw' })}</li>`;
-  const luz = (n, alt, c = '') => `<li${c ? ` class="${c}"` : ''}>${img(`/assets/img/luces-altas-${n}.webp`, alt)}</li>`;
-  const cuerpo = `<section class="cine">
-${clip(L, { video: 'madrid.mp4', videoMovil: 'madrid-movil.mp4', cartel: 'cartel-madrid', w: 1280, h: 712, clase: 'cine__video', alt: T('Fragmentos de Madrid, 1936', 'Clips from Madrid, 1936') })}
+  const obra = (n, titulo, alt, texto) => `<section class="cine cine--obra">
+${clip(L, { video: `${n}.mp4`, videoMovil: `${n}-movil.mp4`, cartel: `cartel-${n}`, w: 1920, h: 1080, clase: 'cine__video', suena: true, alt })}
 <div class="cine__texto">
-<h1>Madrid, 1936</h1>
-<p class="lema">${T('Una familia separada por la guerra y un oso de peluche que cruza el mar.', 'A family split by the war, and a teddy bear that crosses the sea.')}</p>
-<p class="pro__ir">${boton(ENLACES.madrid, T('Ver el corto', 'Watch the film'), 'boton--claro')}${ext(ENLACES.palmares, T('Palmarés del festival', 'Festival awards'), 'enlace')}</p>
+<h2>${titulo}</h2>
+<p>${texto}</p>
 </div>
-</section>
+</section>`;
+  const cuerpo = `<h1 class="oculto">${T('Cine con IA', 'Film with AI')}</h1>
+${obra('noche', 'Madrid no duerme', T('Fragmento de «Madrid no duerme»', 'Excerpt from “Madrid no duerme”'), T('Cortometraje', 'Short film'))}
+${obra('falso', 'Falso paraíso', T('Fragmento de «Falso paraíso»', 'Excerpt from “Falso paraíso”'), T('Cortometraje', 'Short film'))}
+${obra('luces', 'Luces Altas', T('Fragmento de «Luces Altas»', 'Excerpt from “Luces Altas”'), T('Videoclip propio de casi cuatro minutos, ambientado en el Orgullo de Madrid. Es también el material con el que pongo a prueba el editor de Nexus.', 'My own music video, almost four minutes long, set during Pride in Madrid. It is also the footage I use to test the Nexus editor.'))}
 
 <section class="bloque bloque--dos" style="${ESPACIO.negro}">
-<div class="prosa"><h2>${T('Dos premios en el primer festival de cine sin cámara', 'Two awards at the first festival for films without a camera')}</h2></div>
-<div class="prosa"><p class="grande">${T('«Madrid, 1936» ganó el premio a la mejor película de animación y el segundo premio general del I Festival Sin Cámara, en 2026.', '“Madrid, 1936” won best animated film and second prize overall at the first Sin Cámara festival, in 2026.')}</p>
-<p>${T('No hay un solo plano rodado. Las imágenes y el movimiento están generados con IA; la dirección es mía.', 'Not a single shot was filmed. The images and the movement were generated with AI; I directed it.')}</p></div>
-<ul class="fotos">
-${foto('madrid-osito', T('Un hombre y una mujer sostienen un oso de peluche remendado; ella lleva un fajo de cartas', 'A man and a woman hold a mended teddy bear; she carries a bundle of letters'))}
-${foto('madrid-carta', T('Un hombre escribe una carta de noche junto a la ventana', 'A man writes a letter at night by the window'))}
-${foto('madrid-puerto', T('Un hombre mira el puerto desde la cubierta de un barco', 'A man looks at the harbour from the deck of a ship'))}
-${foto('madrid-oso', T('El oso de peluche caído sobre los adoquines', 'The teddy bear lying on the cobbles'), 'medio')}
-${foto('madrid-cartero', T('Puesto de fruta en una calle colonial llena de color', 'A fruit stall on a colourful colonial street'), 'medio')}
-</ul>
-</section>
-
-<section class="bloque" style="${ESPACIO.naranja}">
-${borde(1)}
-<div class="prosa"><h2>Luces Altas</h2>
-<p class="grande">${T('Videoclip propio de casi cuatro minutos, ambientado en el Orgullo de Madrid. Es también el material con el que pongo a prueba el editor de Nexus.', 'My own music video, almost four minutes long, set during Pride in Madrid. It is also the footage I use to test the Nexus editor.')}</p></div>
-<ul class="fotos fotos--luces">
-${luz(0, T('Un hombre mira una calle de Madrid desde su balcón al anochecer', 'A man looks at a Madrid street from his balcony at dusk'), 'medio')}
-${luz(4, T('Un hombre con uniforme de piloto lleva una maleta con un lazo arcoíris entre la gente del Orgullo, en Cibeles', 'A man in a pilot’s uniform wheels a suitcase with a rainbow bow through the Pride crowd at Cibeles'), 'medio')}
-</ul>
+${clip(L, { video: 'madrid36.mp4', videoMovil: 'madrid36-movil.mp4', cartel: 'cartel-madrid36', w: 1920, h: 1080, suena: true, alt: T('Fragmentos de Madrid, 1936', 'Clips from Madrid, 1936') })}
+<div class="prosa"><h2>Madrid, 1936</h2>
+<p class="grande">${T('Una familia separada por la guerra y un oso de peluche que cruza el mar.', 'A family split by the war, and a teddy bear that crosses the sea.')}</p>
+<p>${T('Mejor película de animación y segundo premio general del I Festival Sin Cámara, en 2026.', 'Best animated film and second prize overall at the first Sin Cámara festival, in 2026.')}</p>
+<p>${T('No hay un solo plano rodado. Las imágenes y el movimiento están generados con IA; la dirección es mía.', 'Not a single shot was filmed. The images and the movement were generated with AI; I directed it.')}</p>
+<p class="pro__ir">${boton(ENLACES.madrid, T('Ver el corto', 'Watch the film'), 'boton--claro')}${ext(ENLACES.palmares, T('Palmarés del festival', 'Festival awards'), 'enlace')}</p></div>
 </section>
 ${sigue('cine', L)}`;
-  return pagina(L, 'cine', { titulo: T('Cine con IA: Madrid, 1936 | Vidal Domínguez', 'Film with AI: Madrid, 1936 | Vidal Domínguez'), desc: T('Corto de animación hecho con IA por Vidal Domínguez. Mejor película de animación y segundo premio del I Festival Sin Cámara, 2026.', 'An animated short made with AI by Vidal Domínguez. Best animated film and second prize at the first Sin Cámara festival, 2026.'), cuerpo, clase: 'p-cine', claro: true, ld: [{ '@type': 'Movie', name: 'Madrid, 1936', url: ENLACES.madrid, image: `${DOMINIO}/assets/web/og/cine-${L}.jpg`, genre: 'Animation', dateCreated: '2026', director: persona, award: ['Mejor película de animación, I Festival Sin Cámara 2026', 'Segundo premio, I Festival Sin Cámara 2026'] }] });
+  return pagina(L, 'cine', { titulo: T('Cine con IA: cortos y videoclips | Vidal Domínguez', 'Film with AI: shorts and music videos | Vidal Domínguez'), desc: T('Madrid no duerme, Falso paraíso, Luces Altas y Madrid, 1936, mejor película de animación y segundo premio del I Festival Sin Cámara, 2026.', 'Madrid no duerme, Falso paraíso, Luces Altas and Madrid, 1936, best animated film and second prize at the first Sin Cámara festival, 2026.'), cuerpo, clase: 'p-cine', claro: true, ld: [{ '@type': 'Movie', name: 'Madrid, 1936', url: ENLACES.madrid, image: `${DOMINIO}/assets/web/og/cine-${L}.jpg`, genre: 'Animation', dateCreated: '2026', director: persona, award: ['Mejor película de animación, I Festival Sin Cámara 2026', 'Segundo premio, I Festival Sin Cámara 2026'] }] });
 }
 
 /* ---------- Sobre mí ---------- */

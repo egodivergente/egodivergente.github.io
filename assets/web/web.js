@@ -136,8 +136,19 @@ document.querySelectorAll('video[data-clip]').forEach((v) => {
   const arranca = () => { if (!v.src) v.src = v.dataset.movil && innerWidth / innerHeight < 0.9 ? v.dataset.movil : v.dataset.src; v.play().catch(() => {}); };
   v.addEventListener('play', rotula); v.addEventListener('pause', rotula);
   b.addEventListener('click', () => { parado = !v.paused; parado ? v.pause() : arranca(); });
-  new IntersectionObserver((e) => { e[0].isIntersecting ? parado || arranca() : v.paused || v.pause(); }, { threshold: 0.25 }).observe(v);
+  const s = v.closest('.clip').querySelector('.suena');
+  if (s) {
+    v.addEventListener('volumechange', () => { s.classList.toggle('puesto', !v.muted); s.lastElementChild.textContent = v.muted ? s.dataset.pon : s.dataset.quita; });
+    // Con sonido se ve desde el principio, y solo suena uno.
+    s.addEventListener('click', () => {
+      if (!v.muted) { v.muted = true; return; }
+      calla(v); v.muted = false; v.currentTime = 0; parado = false; arranca();
+    });
+  }
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) { parado || arranca(); return; } v.muted = true; v.paused || v.pause(); }, { threshold: 0.25 }).observe(v);
 });
+function calla(menos) { document.querySelectorAll('video[data-clip]').forEach((v) => { if (v !== menos) v.muted = true; }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) calla(); });
 
 /* ---------- Cut: el editor de Nexus, con el clip corriendo en su visor ---------- */
 document.querySelectorAll('[data-cut]').forEach((c) => {

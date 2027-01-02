@@ -1,6 +1,7 @@
 // Piezas que comparten todas las páginas: cabecera, pie, marcos de móvil, vídeos y etiquetas de estado.
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { icono } from './cut.mjs';
 
 export const RAIZ = new URL('../', import.meta.url);
 export const DOMINIO = 'https://egodivergente.com';
@@ -56,12 +57,13 @@ export function img(n, alt, { clase = '', prisa = false, set = [], sizes = '100v
 export const movil = (n, alt, { clase = '', prisa = false } = {}) =>
   `<div class="movil${clase ? ' ' + clase : ''}">${img(n, alt, { prisa })}</div>`;
 
-/** Vídeo sin sonido que se mueve solo cuando está a la vista, con su botón de pausa. */
-export function clip(L, { video, videoMovil, cartel, alt, w, h, clase = '', movil: enMovil = false }) {
+/** Vídeo que se mueve solo cuando está a la vista, con su botón de pausa. Arranca mudo porque los navegadores no dejan otra cosa; con `suena`, lleva botón de sonido. */
+export function clip(L, { video, videoMovil, cartel, alt, w, h, clase = '', movil: enMovil = false, suena = false }) {
+  const T = (es, en) => (L === 'es' ? es : en);
   const v = `<video muted loop playsinline preload="none" width="${w}" height="${h}" poster="${src(cartel)}" aria-label="${alt}" data-clip${videoMovil ? ` data-movil="/assets/web/video/${videoMovil}"` : ''} data-src="/assets/web/video/${video}"></video>`;
-  return `<div class="clip${enMovil ? ' clip--movil' : ''}${clase ? ' ' + clase : ''}">
+  return `<div class="clip${enMovil ? ' clip--movil' : ''}${suena ? ' clip--suena' : ''}${clase ? ' ' + clase : ''}">
 ${enMovil ? `<div class="movil">${v}</div>` : v}
-<button class="pausa" type="button" data-pausa="${L === 'es' ? 'Pausar' : 'Pause'}" data-sigue="${L === 'es' ? 'Reproducir' : 'Play'}">${L === 'es' ? 'Reproducir' : 'Play'}</button>
+${suena ? `<div class="clip__mandos"><button class="suena" type="button" data-pon="${T('Poner sonido', 'Turn sound on')}" data-quita="${T('Quitar sonido', 'Turn sound off')}">${icono('mudo', 'no')}${icono('suena', 'si')}<span>${T('Poner sonido', 'Turn sound on')}</span></button>` : ''}<button class="pausa" type="button" data-pausa="${T('Pausar', 'Pause')}" data-sigue="${T('Reproducir', 'Play')}">${T('Reproducir', 'Play')}</button>${suena ? '</div>' : ''}
 </div>`;
 }
 

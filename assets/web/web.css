@@ -104,6 +104,12 @@ p { text-wrap: pretty; }
 .clip--movil .pausa { position: static; display: block; margin: .7rem 0 0; padding: .3rem 0; background: none; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .28em; }
 .clip--movil + figcaption { margin-top: .1rem; }
 .pausa { position: absolute; right: .8rem; bottom: .8rem; z-index: 2; min-height: 2.75rem; padding: .3rem 1rem; border: 0; border-radius: 99px; background: rgb(23 17 13 / .82); color: #fff; font-size: .92rem; font-weight: 600; cursor: pointer; }
+.clip__mandos { position: absolute; right: .8rem; bottom: .8rem; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.clip__mandos .pausa { position: static; }
+.suena { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .3rem 1.1rem .3rem .85rem; border: 0; border-radius: 99px; background: #fffefc; color: var(--tinta); font-size: .92rem; font-weight: 700; cursor: pointer; }
+.suena svg { width: 1.35rem; height: 1.35rem; fill: currentColor; } .suena .si, .suena.puesto .no { display: none; } .suena.puesto .si { display: block; }
+.suena.puesto { background: var(--naranja); }
+.suena:active, .pausa:active { transform: scale(.97); }
 figcaption { font-size: .95rem; margin-top: .9rem; max-width: 22rem; opacity: .82; }
 
 .pro--tino { --fondo: var(--menta); overflow: visible; }
@@ -172,6 +178,26 @@ figcaption { font-size: .95rem; margin-top: .9rem; max-width: 22rem; opacity: .8
   .cine__video .pausa { top: 1.2rem; bottom: auto; }
 }
 .cine__texto { padding: 45vh var(--lado) clamp(5rem, 7vw, 6rem); max-width: 60rem; }
+/* Cada obra: el vídeo manda y el título se queda en la esquina. En el móvil se ve entero, sin recortar los lados. */
+.cine__texto { pointer-events: none; } .cine__texto > * { pointer-events: auto; }
+.cine--obra { min-height: min(100svh, 56.25vw); }
+.cine--obra + .cine--obra { border-top: 1px solid rgb(255 254 252 / .14); }
+.cine--obra .cine__video::after { background: linear-gradient(to top, rgb(16 12 10 / .82), rgb(16 12 10 / .3) 30%, transparent 55%); }
+.cine--obra .cine__texto { padding-block: 12rem clamp(1.4rem, 2.6vw, 2.6rem); max-width: min(46rem, 62vw); }
+.cine--obra h2 { font-size: clamp(2.6rem, 5.4vw, 5.8rem); letter-spacing: -.05em; line-height: .9; }
+.cine--obra .cine__texto > p { margin-top: .8rem; }
+.cine--obra .clip__mandos { right: var(--lado); bottom: clamp(1.4rem, 2.6vw, 2.6rem); }
+@media (max-width: 47.99rem) {
+  .cine--obra { min-height: 0; display: block; }
+  .cine--obra .cine__video { position: relative; inset: auto; z-index: auto; }
+  .cine--obra .cine__video video { height: auto; aspect-ratio: 16 / 9; }
+  .cine--obra .cine__video::after { content: none; }
+  .clip--suena .clip__mandos { position: static; justify-content: flex-start; margin-top: .9rem; }
+  .cine--obra .clip__mandos { padding-inline: var(--lado); }
+  .cine--obra .pausa, .clip--suena .pausa { background: rgb(255 254 252 / .16); }
+  .cine--obra .cine__texto { padding: 1.5rem var(--lado) 3rem; max-width: none; }
+}
+.clip--suena video { width: 100%; }
 .cine .lema { max-width: 24em; }
 .cine__texto > p:not(.lema) { max-width: 34em; }
 
@@ -429,5 +455,5 @@ figcaption { font-size: .95rem; margin-top: .9rem; max-width: 22rem; opacity: .8
   @view-transition { navigation: none; }
 }
 @media print {
-  .cab, .menu, .pie, .contacto, .pausa { display: none; } body { font-size: 11pt; }
+  .cab, .menu, .pie, .contacto, .pausa, .suena { display: none; } body { font-size: 11pt; }
 }
