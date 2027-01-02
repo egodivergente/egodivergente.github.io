@@ -138,8 +138,9 @@ document.querySelectorAll('video[data-clip]').forEach((v) => {
   b.addEventListener('click', () => { parado = !v.paused; parado ? v.pause() : arranca(); });
   const s = v.closest('.clip').querySelector('.suena');
   if (s) {
-    v.addEventListener('volumechange', () => { s.classList.toggle('puesto', !v.muted); s.lastElementChild.textContent = v.muted ? s.dataset.pon : s.dataset.quita; });
-    // Con sonido se ve desde el principio, y solo suena uno.
+    v.addEventListener('volumechange', () => { v.loop = v.muted; s.classList.toggle('puesto', !v.muted); s.lastElementChild.textContent = v.muted ? s.dataset.pon : s.dataset.quita; });
+    // Con sonido se ve una vez, de principio a fin, y vuelve a su portada; solo suena uno.
+    v.addEventListener('ended', () => { parado = true; v.load(); v.muted = true; }); // en este orden: load() borra los avisos pendientes
     s.addEventListener('click', () => {
       if (!v.muted) { v.muted = true; return; }
       calla(v); v.muted = false; v.currentTime = 0; parado = false; arranca();
