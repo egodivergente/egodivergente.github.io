@@ -139,6 +139,56 @@ document.querySelectorAll('video[data-clip]').forEach((v) => {
   new IntersectionObserver((e) => { e[0].isIntersecting ? parado || arranca() : v.paused || v.pause(); }, { threshold: 0.25 }).observe(v);
 });
 
+/* ---------- Cut: el editor de Nexus, con el clip corriendo en su visor ---------- */
+document.querySelectorAll('[data-cut]').forEach((c) => {
+  const q = (s) => c.querySelector(s), v = q('video'), pista = q('.cut__pista'), linea = q('.cut__linea'), play = q('.cut__play'), [seg, cuadro] = q('.cut__reloj').children;
+  const D = +c.dataset.dura, F = +c.dataset.fps, luz = q('canvas').getContext('2d'), dos = (n) => String(n).padStart(2, '0');
+  let t = +c.dataset.t, parado = quieto || navigator.connection?.saveData === true, va = 0, n = 0, coge = null, pide = null;
+  const ilumina = (de) => { try { luz.drawImage(de, 0, 0, 32, 18); } catch { /* aún sin imagen */ } };
+  const pon = () => {
+    pista.style.transform = `translate3d(${(-t / D) * 100}%, 0, 0)`;
+    const f = Math.floor(t * F + 0.01), s = `00:${dos(Math.floor(f / F))}`; if (seg.textContent !== s) seg.textContent = s; cuadro.textContent = `·${dos(f % F)}`;
+  };
+  const dice = () => { linea.setAttribute('aria-valuenow', t.toFixed(2)); linea.setAttribute('aria-valuetext', seg.textContent); };
+  const carga = () => { if (v.src) return; v.preload = 'auto'; v.src = v.dataset.movil && innerWidth < 768 ? v.dataset.movil : v.dataset.src; v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once: true }); };
+  const mira = () => { if (!v.seeking && v.readyState > 1 && !coge?.mueve) t = v.currentTime; pon(); };
+  const centro = (x) => (Math.floor(x * F + 0.01) + 0.5) / F; // a mitad del fotograma, para que el navegador no enseñe el anterior
+  const anda = () => { mira(); if (n++ % 6 === 0) ilumina(v); va = requestAnimationFrame(anda); };
+  const arranca = () => { carga(); v.play().catch(() => {}); };
+  const para = () => { parado = true; if (v.paused) return; v.pause(); mira(); };
+  const estado = () => { const si = !v.paused; c.classList.toggle('marcha', si); play.setAttribute('aria-label', si ? play.dataset.pausa : play.dataset.sigue); cancelAnimationFrame(va); if (si) va = requestAnimationFrame(anda); else { mira(); dice(); } };
+  const ve = (x) => { t = Math.max(0, Math.min(D - 1 / F, x)); pon(); carga(); if (v.seeking || v.readyState < 1) pide = centro(t); else v.currentTime = centro(t); };
+  v.addEventListener('play', estado); v.addEventListener('pause', estado);
+  v.addEventListener('seeked', () => { if (pide !== null) { v.currentTime = pide; pide = null; } else if (v.paused) ilumina(v); });
+  const cartel = new Image(); cartel.onload = () => { if (v.readyState < 2) ilumina(cartel); }; cartel.src = v.poster;
+  play.addEventListener('click', () => { parado = !v.paused; parado ? v.pause() : arranca(); });
+  c.querySelectorAll('[data-paso]').forEach((b) => b.addEventListener('click', () => { para(); ve(t + b.dataset.paso / F); dice(); }));
+  q('[data-suena]').addEventListener('click', (e) => { v.muted = !v.muted; c.classList.toggle('suena', !v.muted); e.currentTarget.setAttribute('aria-pressed', String(!v.muted)); if (!v.muted && v.paused) { parado = false; arranca(); } });
+  q('[data-todo]').addEventListener('click', (e) => { const si = c.classList.toggle('cut--todo'); e.currentTarget.setAttribute('aria-pressed', String(si)); c.style.removeProperty('--pps'); if (si) c.style.setProperty('--pps', 86 * Math.min(1, (linea.clientWidth * 0.47 * D) / (pista.offsetWidth * Math.max(t, D - t)))); });
+  q('[data-grande]').addEventListener('click', () => {
+    carga(); if (v.requestFullscreen) { v.requestFullscreen().catch(() => {}); return; }
+    const abre = () => { try { v.webkitEnterFullscreen(); } catch { /* el iPhone aún no lo permite */ } };
+    v.readyState ? abre() : v.addEventListener('loadedmetadata', abre, { once: true });
+  });
+  linea.addEventListener('pointerdown', (e) => { if (e.button) return; coge = { x: e.clientX, t, sigue: !v.paused, mueve: false, en: e.target.closest('.cut__clip') }; });
+  linea.addEventListener('pointermove', (e) => { if (!coge) return; if (!e.buttons && !coge.mueve) { coge = null; return; } const dx = e.clientX - coge.x; if (!coge.mueve) { if (Math.abs(dx) < 5) return; coge.mueve = true; linea.setPointerCapture(e.pointerId); v.pause(); } ve(coge.t - (dx / pista.offsetWidth) * D); });
+  const suelta = (e) => {
+    if (!coge) return; const g = coge; coge = null;
+    if (g.mueve) { if (g.sigue) arranca(); else dice(); return; }
+    if (e.type !== 'pointerup') return;
+    const filas = [...c.querySelectorAll('.cut__v1, .cut__a1')].map((f) => [...f.children]), k = g.en && !g.en.classList.contains('elegido') ? [...g.en.parentNode.children].indexOf(g.en) : -1;
+    const juntos = filas[0].length === filas[1].length; // vídeo y sonido enlazados, como en la app
+    filas.forEach((f) => f.forEach((x, i) => x.classList.toggle('elegido', i === k && (juntos || x === g.en))));
+  };
+  linea.addEventListener('pointerup', suelta); linea.addEventListener('pointercancel', suelta);
+  linea.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; const d = { ArrowLeft: t - 1 / F, ArrowRight: t + 1 / F, ArrowDown: t - 1, ArrowUp: t + 1, PageDown: t - 1, PageUp: t + 1, Home: 0, End: D }[e.key]; if (d === undefined) return; e.preventDefault(); para(); ve(d); dice(); });
+  if (!quieto) {
+    c.classList.add('espera');
+    new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); c.classList.replace('espera', 'llega'); setTimeout(() => c.classList.remove('llega'), 2600); }, { threshold: 0.6 }).observe(linea);
+  }
+  new IntersectionObserver((e) => { e[0].isIntersecting ? parado || coge || arranca() : v.paused || v.pause(); }, { threshold: 0.3 }).observe(v);
+});
+
 /* ---------- El hilo: al pasar por un verbo asoma su proyecto ---------- */
 if (raton && !quieto) {
   const f = new Image(); f.className = 'asoma'; f.alt = ''; let x = 0, y = 0, px = 0, py = 0, va = 0;

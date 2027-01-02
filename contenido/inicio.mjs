@@ -1,5 +1,6 @@
 // Portada, en español y en inglés.
 import { pagina, img, movil, clip, estado, boton, ext, ruta, visible, CORREO, ENLACES, DOMINIO } from '../herramientas/piezas.mjs';
+import { cut } from '../herramientas/cut.mjs';
 
 export const persona = {
   '@type': 'Person', '@id': `${DOMINIO}/#vidal`, name: 'Vidal Domínguez', url: `${DOMINIO}/`,
@@ -162,10 +163,7 @@ ${estado('brujula', L)}
 ${estado('nexus', L)}
 <p class="pro__ir">${boton(ruta('nexus', L), T('Verlo por dentro', 'Look inside'), 'boton--claro')}<a class="enlace" href="/nexus-showcase/">${T('Todas las pantallas', 'Every screen (in Spanish)')}</a></p>
 </div>
-<div class="pro__escena">
-<div class="pantalla">${img('/assets/img/nexus-desktop.webp', T('Nexus en Windows, con el catálogo de modelos de imagen y vídeo', 'Nexus on Windows, showing the catalogue of image and video models'))}</div>
-${movil('nexus-cut-clip', T('Editor de Nexus en el móvil, con un clip seleccionado en la línea de tiempo', 'The Nexus editor on a phone, with a clip selected on the timeline'))}
-</div>
+${cut(L, 'noche')}
 <ol class="ronda" tabindex="0" aria-label="${T('Un vídeo en Nexus, de principio a fin', 'A video in Nexus, start to finish')}">${montaje.map(([n, t]) => `<li>${movil(`nexus-${n}`, '')}<p>${t}</p></li>`).join('')}</ol>
 </article>` : '';
 

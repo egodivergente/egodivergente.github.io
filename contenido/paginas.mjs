@@ -1,5 +1,6 @@
 // Páginas interiores, en español y en inglés.
 import { pagina, img, movil, clip, videoLargo, estado, boton, ext, ruta, visible, pro, ENLACES, DOMINIO } from '../herramientas/piezas.mjs';
+import { cut } from '../herramientas/cut.mjs';
 import { probador, contacto, persona, RUMBO, NOTA_MASTER } from './inicio.mjs';
 
 const DESCARGA = (r) => `https://github.com/egodivergente/${r}/releases/latest`;
@@ -348,6 +349,7 @@ ${borde(1)}
 ${borde(3)}
 <div class="prosa"><h2>${T('Y un editor de verdad al final', 'And a proper editor at the end')}</h2>
 <p class="grande">${T('Varias pistas de vídeo y audio, transiciones, texto y exportación en 1080p, en el propio teléfono. En Windows funciona el mismo motor de montaje.', 'Several video and audio tracks, transitions, text and 1080p export, on the phone itself. Windows runs the same editing engine.')}</p></div>
+${cut(L, 'madrid36')}
 <ul class="tira tira--cuatro" tabindex="0" aria-label="${T('El editor, paso a paso', 'The editor, step by step')}">
 <li>${movil('nexus-cut-timeline', T('Línea de tiempo con dos pistas de vídeo y una de audio', 'Timeline with two video tracks and one audio track'))}<p>${T('Dos pistas de vídeo y el audio, con el cabezal en el segundo 10.', 'Two video tracks and the audio, with the playhead at the 10-second mark.')}</p></li>
 <li>${movil('nexus-cut-clip', T('Un clip seleccionado, con las herramientas para dividirlo, recortarlo o transformarlo', 'A selected clip, with tools to split, trim or transform it'))}<p>${T('Tocas un clip y salen sus herramientas.', 'Tap a clip and its tools come up.')}</p></li>
@@ -362,7 +364,7 @@ ${borde(2)}
 <div class="prosa"><h2>${T('En qué punto está', 'Where it stands')}</h2>
 <p class="grande">${T('Está en desarrollo y todavía no se puede descargar. Aquí puedes ver cómo es, pantalla a pantalla.', 'It is in development and you can’t download it yet. Here you can see what it looks like, screen by screen.')}</p>
 <p class="pro__ir">${boton('/nexus-showcase/', T('El recorrido con todas las pantallas', 'The tour, screen by screen (in Spanish)'), 'boton--tinta')}</p></div>
-<div>${ficha([['Android', T(`En desarrollo, ${pro('nexus').version}. Kotlin y Compose`, `In development, ${pro('nexus').version}. Kotlin and Compose`)], ['Windows', T('En desarrollo, versión de prueba de diciembre de 2026', 'In development, December 2026 test build')], [T('Espacios', 'Spaces'), T('Agente, Guion, ArtBox, Cut, Flow y Biblioteca', 'Agent, Script, ArtBox, Cut, Flow and Library')], [T('Código', 'Source'), T('Privado', 'Private')]])}
+<div>${ficha([['Android', T(`En desarrollo, ${pro('nexus').version}. Kotlin y Compose`, `In development, ${pro('nexus').version}. Kotlin and Compose`)], ['Windows', T('En desarrollo, versión de prueba de diciembre de 2026', 'In development, December 2026 test build')], [T('Espacios', 'Spaces'), T('Agente, Guion, ArtBox, Cut y Biblioteca', 'Agent, Script, ArtBox, Cut and Library')], [T('Código', 'Source'), T('Privado', 'Private')]])}
 <p class="nota-pie">${T('Los nombres y logotipos de los modelos pertenecen a sus empresas. La interfaz está en español.', 'Model names and logos belong to their companies. The interface is in Spanish.')}</p></div>
 </section>
 ${sigue('nexus', L)}`;
